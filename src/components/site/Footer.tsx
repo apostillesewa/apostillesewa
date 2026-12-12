@@ -128,7 +128,10 @@ export function Footer() {
 
         <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Apostille Sewa. All rights reserved.</p>
-          <p>Registered document legalization facilitator · Kathmandu</p>
+          <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <Link to="/privacy" className="hover:text-foreground">Privacy Policy</Link>
+            <span>Registered document legalization facilitator · Kathmandu</span>
+          </p>
         </div>
       </div>
     </footer>
@@ -180,6 +183,10 @@ function NewsletterForm() {
           </button>
         </div>
       )}
+      <p className="mt-1.5 text-[11px] text-muted-foreground">
+        Occasional embassy updates only. See our{" "}
+        <Link to="/privacy" className="underline hover:text-foreground">Privacy Policy</Link>.
+      </p>
       {state === "err" && <p className="mt-1 text-[11px] text-destructive">Couldn't subscribe. Try again.</p>}
     </form>
   );

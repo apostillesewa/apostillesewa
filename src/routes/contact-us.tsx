@@ -287,7 +287,7 @@ function ContactForm() {
         Submit Inquiry <ArrowRight className="h-4 w-4" />
       </button>
       <p className="text-center text-[11px] text-muted-foreground">
-        We never share your information. Reviewed by a human agent.
+        We never share your information. Reviewed by a human agent. See our <Link to="/privacy" className="underline hover:text-foreground">Privacy Policy</Link>.
       </p>
     </form>
   );

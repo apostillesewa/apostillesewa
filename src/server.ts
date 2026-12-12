@@ -68,6 +68,8 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    // Make Cloudflare bindings (e.g. env.KV) reachable from server functions.
+    (globalThis as { __cfEnv?: unknown }).__cfEnv = env;
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

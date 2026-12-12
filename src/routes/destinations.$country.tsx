@@ -15,6 +15,7 @@ const DOC_TYPES = [
 ];
 
 import { WHATSAPP_NUMBER, SITE_URL } from "@/lib/contact";
+import { submitInquiry } from "@/lib/inquiries.functions";
 
 const CHECKLIST: Record<string, { step: string; detail: string; icon: typeof Stamp }[]> = {
   default: [
@@ -174,8 +175,21 @@ function CountryPage() {
                     </div>
 
                     <form
-                      onSubmit={(e) => {
+                      onSubmit={async (e) => {
                         e.preventDefault();
+                        try {
+                          await submitInquiry({
+                            data: {
+                              name,
+                              phone,
+                              country: country.name,
+                              message: `Reserved ${country.name} slot. Document: ${docType || "To be confirmed"}`,
+                              source: "country",
+                            },
+                          });
+                        } catch {
+                          /* still show the WhatsApp step */
+                        }
                         setSubmitted(true);
                       }}
                       className="mt-5 space-y-3"

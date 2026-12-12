@@ -10,5 +10,13 @@
   },
   "observability": {
     "enabled": true
-  }
+  },
+  // Lead storage (contact form, NRN Desk, screening, newsletter).
+  // Read in code as env.KV — see src/lib/lead-store.server.ts
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "8848d3bec31b49b882e11e2a3dcec7e1"
+    }
+  ]
 }

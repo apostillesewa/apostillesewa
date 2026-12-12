@@ -19,7 +19,7 @@ export const COUNTRIES: Country[] = [
   { slug: "germany", code: "DE", name: "Germany", region: "Schengen", featured: true, keywords: ["germany"], note: "Required for: Student & Blue Card Visas. Includes: MOFA + Anabin recognition guidance." },
   { slug: "croatia", code: "HR", name: "Croatia", region: "Schengen", featured: true, keywords: ["croatia"], note: "Required for: Seasonal & Work Permits. Includes: Full MOFA + Embassy Stamping." },
   { slug: "malta", code: "MT", name: "Malta", region: "Schengen", featured: true, keywords: ["malta"], note: "Required for: Single Permit Applications. Includes: MOFA + Apostille verification." },
-  { slug: "portugal", code: "PT", name: "Portugal", region: "Schengen", featured: true, keywords: ["portugal"], note: "Required for: Job-Seeker & D7 Visas. Includes: MOFA + Apostille for SEF." },
+  { slug: "portugal", code: "PT", name: "Portugal", region: "Schengen", featured: true, keywords: ["portugal"], note: "Required for: Job-Seeker & D7 Visas. Includes: MOFA + Apostille for AIMA." },
   { slug: "cyprus", code: "CY", name: "Cyprus", region: "EU (non-Schengen)", featured: true, keywords: ["cyprus"], note: "Required for: Work & Student Permits. Includes: Full MOFA + Embassy Stamping." },
   { slug: "austria", code: "AT", name: "Austria", region: "Schengen", keywords: ["austria"], note: "Document legalization for Red-White-Red Card and work applications." },
   { slug: "belgium", code: "BE", name: "Belgium", region: "Schengen", keywords: ["belgium"], note: "Document legalization for Belgian visa applications." },

@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { saveLead, listLeads, setLeadStatus } from "./lead-store.server";
 
 const InquiryInput = z.object({
   name: z.string().trim().min(1).max(200),
@@ -15,15 +16,30 @@ const InquiryInput = z.object({
 export const submitInquiry = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => InquiryInput.parse(d))
   .handler(async ({ data }) => {
-    const { error } = await supabaseAdmin.from("inquiries").insert({
+    const record = {
       name: data.name,
       email: data.email || null,
       phone: data.phone || null,
       country: data.country || null,
       message: data.message || null,
       source: data.source,
-    });
-    if (error) throw new Error(error.message);
+    };
+
+    // 1) Primary store: Cloudflare KV (env.KV). Returns null when KV isn't bound (local dev).
+    let kvLead: Awaited<ReturnType<typeof saveLead>> = null;
+    try {
+      kvLead = await saveLead(record);
+    } catch (e) {
+      console.error("KV lead save failed", e);
+    }
+
+    // 2) Mirror to Supabase (keeps the existing admin dashboard working).
+    //    Reuse the KV id so the two copies merge into one row in the admin list.
+    const { error } = await supabaseAdmin
+      .from("inquiries")
+      .insert({ ...(kvLead ? { id: kvLead.id } : {}), ...record });
+    if (error && !kvLead) throw new Error(error.message); // both stores failed
+    if (error) console.error("Supabase mirror failed", error.message);
     return { ok: true };
   });
 
@@ -48,7 +64,30 @@ export const listInquiries = createServerFn({ method: "GET" })
       .order("created_at", { ascending: false })
       .limit(500);
     if (error) throw new Error(error.message);
-    return data ?? [];
+    const rows = data ?? [];
+    // Merge leads that only exist in KV (e.g. Supabase was down) — KV wins on status.
+    let kvRows: Awaited<ReturnType<typeof listLeads>> = [];
+    try {
+      kvRows = await listLeads(500);
+    } catch (e) {
+      console.error("KV list failed", e);
+    }
+    const byId = new Map(rows.map((r) => [r.id, r]));
+    for (const l of kvRows) {
+      byId.set(l.id, {
+        ...(byId.get(l.id) ?? {}),
+        id: l.id,
+        name: l.name,
+        email: l.email,
+        phone: l.phone,
+        country: l.country,
+        message: l.message,
+        source: l.source,
+        status: l.status,
+        created_at: l.createdAt,
+      } as (typeof rows)[number]);
+    }
+    return [...byId.values()].sort((a, b) => b.created_at.localeCompare(a.created_at));
   });
 
 export const updateInquiryStatus = createServerFn({ method: "POST" })
@@ -65,6 +104,12 @@ export const updateInquiryStatus = createServerFn({ method: "POST" })
       .from("inquiries")
       .update({ status: data.status })
       .eq("id", data.id);
-    if (error) throw new Error(error.message);
+    let kvOk = false;
+    try {
+      kvOk = await setLeadStatus(data.id, data.status);
+    } catch (e) {
+      console.error("KV status update failed", e);
+    }
+    if (error && !kvOk) throw new Error(error.message);
     return { ok: true };
   });

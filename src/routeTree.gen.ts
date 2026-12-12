@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SuccessRouteImport } from './routes/success'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SigninRouteImport } from './routes/signin'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ParentCareRouteImport } from './routes/parent-care'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ContactUsRouteImport } from './routes/contact-us'
@@ -41,6 +42,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const SigninRoute = SigninRouteImport.update({
   id: '/signin',
   path: '/signin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ParentCareRoute = ParentCareRouteImport.update({
@@ -124,6 +130,7 @@ export interface FileRoutesByFullPath {
   '/contact-us': typeof ContactUsRoute
   '/login': typeof LoginRoute
   '/parent-care': typeof ParentCareRoute
+  '/privacy': typeof PrivacyRoute
   '/signin': typeof SigninRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/success': typeof SuccessRoute
@@ -143,6 +150,7 @@ export interface FileRoutesByTo {
   '/contact-us': typeof ContactUsRoute
   '/login': typeof LoginRoute
   '/parent-care': typeof ParentCareRoute
+  '/privacy': typeof PrivacyRoute
   '/signin': typeof SigninRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/success': typeof SuccessRoute
@@ -164,6 +172,7 @@ export interface FileRoutesById {
   '/contact-us': typeof ContactUsRoute
   '/login': typeof LoginRoute
   '/parent-care': typeof ParentCareRoute
+  '/privacy': typeof PrivacyRoute
   '/signin': typeof SigninRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/success': typeof SuccessRoute
@@ -185,6 +194,7 @@ export interface FileRouteTypes {
     | '/contact-us'
     | '/login'
     | '/parent-care'
+    | '/privacy'
     | '/signin'
     | '/sitemap.xml'
     | '/success'
@@ -204,6 +214,7 @@ export interface FileRouteTypes {
     | '/contact-us'
     | '/login'
     | '/parent-care'
+    | '/privacy'
     | '/signin'
     | '/sitemap.xml'
     | '/success'
@@ -224,6 +235,7 @@ export interface FileRouteTypes {
     | '/contact-us'
     | '/login'
     | '/parent-care'
+    | '/privacy'
     | '/signin'
     | '/sitemap.xml'
     | '/success'
@@ -245,6 +257,7 @@ export interface RootRouteChildren {
   ContactUsRoute: typeof ContactUsRoute
   LoginRoute: typeof LoginRoute
   ParentCareRoute: typeof ParentCareRoute
+  PrivacyRoute: typeof PrivacyRoute
   SigninRoute: typeof SigninRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SuccessRoute: typeof SuccessRoute
@@ -279,6 +292,13 @@ declare module '@tanstack/react-router' {
       path: '/signin'
       fullPath: '/signin'
       preLoaderRoute: typeof SigninRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/parent-care': {
@@ -408,6 +428,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactUsRoute: ContactUsRoute,
   LoginRoute: LoginRoute,
   ParentCareRoute: ParentCareRoute,
+  PrivacyRoute: PrivacyRoute,
   SigninRoute: SigninRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SuccessRoute: SuccessRoute,
