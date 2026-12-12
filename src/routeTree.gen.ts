@@ -12,14 +12,17 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SuccessRouteImport } from './routes/success'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SigninRouteImport } from './routes/signin'
+import { Route as ParentCareRouteImport } from './routes/parent-care'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ContactUsRouteImport } from './routes/contact-us'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as NrnDeskIndexRouteImport } from './routes/nrn-desk.index'
 import { Route as DestinationsIndexRouteImport } from './routes/destinations.index'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as NrnDeskServiceRouteImport } from './routes/nrn-desk.$service'
 import { Route as DestinationsCountryRouteImport } from './routes/destinations.$country'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
@@ -38,6 +41,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const SigninRoute = SigninRouteImport.update({
   id: '/signin',
   path: '/signin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ParentCareRoute = ParentCareRouteImport.update({
+  id: '/parent-care',
+  path: '/parent-care',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -64,6 +72,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NrnDeskIndexRoute = NrnDeskIndexRouteImport.update({
+  id: '/nrn-desk/',
+  path: '/nrn-desk/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DestinationsIndexRoute = DestinationsIndexRouteImport.update({
   id: '/destinations/',
   path: '/destinations/',
@@ -77,6 +90,11 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
 const ServicesSlugRoute = ServicesSlugRouteImport.update({
   id: '/services/$slug',
   path: '/services/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NrnDeskServiceRoute = NrnDeskServiceRouteImport.update({
+  id: '/nrn-desk/$service',
+  path: '/nrn-desk/$service',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DestinationsCountryRoute = DestinationsCountryRouteImport.update({
@@ -105,6 +123,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/contact-us': typeof ContactUsRoute
   '/login': typeof LoginRoute
+  '/parent-care': typeof ParentCareRoute
   '/signin': typeof SigninRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/success': typeof SuccessRoute
@@ -112,15 +131,18 @@ export interface FileRoutesByFullPath {
   '/admin/login': typeof AdminLoginRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/destinations/$country': typeof DestinationsCountryRoute
+  '/nrn-desk/$service': typeof NrnDeskServiceRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/destinations/': typeof DestinationsIndexRoute
+  '/nrn-desk/': typeof NrnDeskIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact-us': typeof ContactUsRoute
   '/login': typeof LoginRoute
+  '/parent-care': typeof ParentCareRoute
   '/signin': typeof SigninRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/success': typeof SuccessRoute
@@ -128,9 +150,11 @@ export interface FileRoutesByTo {
   '/admin/login': typeof AdminLoginRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/destinations/$country': typeof DestinationsCountryRoute
+  '/nrn-desk/$service': typeof NrnDeskServiceRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/blog': typeof BlogIndexRoute
   '/destinations': typeof DestinationsIndexRoute
+  '/nrn-desk': typeof NrnDeskIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -139,6 +163,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact-us': typeof ContactUsRoute
   '/login': typeof LoginRoute
+  '/parent-care': typeof ParentCareRoute
   '/signin': typeof SigninRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/success': typeof SuccessRoute
@@ -146,9 +171,11 @@ export interface FileRoutesById {
   '/admin/login': typeof AdminLoginRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/destinations/$country': typeof DestinationsCountryRoute
+  '/nrn-desk/$service': typeof NrnDeskServiceRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/destinations/': typeof DestinationsIndexRoute
+  '/nrn-desk/': typeof NrnDeskIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -157,6 +184,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact-us'
     | '/login'
+    | '/parent-care'
     | '/signin'
     | '/sitemap.xml'
     | '/success'
@@ -164,15 +192,18 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/blog/$slug'
     | '/destinations/$country'
+    | '/nrn-desk/$service'
     | '/services/$slug'
     | '/blog/'
     | '/destinations/'
+    | '/nrn-desk/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/contact-us'
     | '/login'
+    | '/parent-care'
     | '/signin'
     | '/sitemap.xml'
     | '/success'
@@ -180,9 +211,11 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/blog/$slug'
     | '/destinations/$country'
+    | '/nrn-desk/$service'
     | '/services/$slug'
     | '/blog'
     | '/destinations'
+    | '/nrn-desk'
   id:
     | '__root__'
     | '/'
@@ -190,6 +223,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact-us'
     | '/login'
+    | '/parent-care'
     | '/signin'
     | '/sitemap.xml'
     | '/success'
@@ -197,9 +231,11 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/blog/$slug'
     | '/destinations/$country'
+    | '/nrn-desk/$service'
     | '/services/$slug'
     | '/blog/'
     | '/destinations/'
+    | '/nrn-desk/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -208,15 +244,18 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactUsRoute: typeof ContactUsRoute
   LoginRoute: typeof LoginRoute
+  ParentCareRoute: typeof ParentCareRoute
   SigninRoute: typeof SigninRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SuccessRoute: typeof SuccessRoute
   AdminLoginRoute: typeof AdminLoginRoute
   BlogSlugRoute: typeof BlogSlugRoute
   DestinationsCountryRoute: typeof DestinationsCountryRoute
+  NrnDeskServiceRoute: typeof NrnDeskServiceRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   DestinationsIndexRoute: typeof DestinationsIndexRoute
+  NrnDeskIndexRoute: typeof NrnDeskIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -240,6 +279,13 @@ declare module '@tanstack/react-router' {
       path: '/signin'
       fullPath: '/signin'
       preLoaderRoute: typeof SigninRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/parent-care': {
+      id: '/parent-care'
+      path: '/parent-care'
+      fullPath: '/parent-care'
+      preLoaderRoute: typeof ParentCareRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -277,6 +323,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/nrn-desk/': {
+      id: '/nrn-desk/'
+      path: '/nrn-desk'
+      fullPath: '/nrn-desk/'
+      preLoaderRoute: typeof NrnDeskIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/destinations/': {
       id: '/destinations/'
       path: '/destinations'
@@ -296,6 +349,13 @@ declare module '@tanstack/react-router' {
       path: '/services/$slug'
       fullPath: '/services/$slug'
       preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nrn-desk/$service': {
+      id: '/nrn-desk/$service'
+      path: '/nrn-desk/$service'
+      fullPath: '/nrn-desk/$service'
+      preLoaderRoute: typeof NrnDeskServiceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/destinations/$country': {
@@ -347,15 +407,18 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ContactUsRoute: ContactUsRoute,
   LoginRoute: LoginRoute,
+  ParentCareRoute: ParentCareRoute,
   SigninRoute: SigninRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SuccessRoute: SuccessRoute,
   AdminLoginRoute: AdminLoginRoute,
   BlogSlugRoute: BlogSlugRoute,
   DestinationsCountryRoute: DestinationsCountryRoute,
+  NrnDeskServiceRoute: NrnDeskServiceRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   DestinationsIndexRoute: DestinationsIndexRoute,
+  NrnDeskIndexRoute: NrnDeskIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

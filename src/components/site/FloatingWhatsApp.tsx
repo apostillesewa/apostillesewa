@@ -2,7 +2,9 @@ import { useState } from "react";
 import { MessageCircle, X } from "lucide-react";
 import { WHATSAPP_BASE } from "@/lib/contact";
 
-export function FloatingWhatsApp() {
+export function FloatingWhatsApp({
+  message = "🇵🇱 Heading to Europe? Let's check your documents on WhatsApp.",
+}: { message?: string } = {}) {
   const [open, setOpen] = useState(true);
 
   return (
@@ -18,7 +20,7 @@ export function FloatingWhatsApp() {
           </button>
           <div className="relative">
             <p className="pr-4 text-sm font-medium leading-snug text-foreground">
-              🇵🇱 Heading to Europe? Let's check your documents on WhatsApp.
+              {message}
             </p>
             <p className="mt-1 text-xs text-muted-foreground">Avg. reply &lt; 3 min</p>
           </div>

@@ -9,7 +9,7 @@ const InquiryInput = z.object({
   phone: z.string().trim().max(30).optional().or(z.literal("")),
   country: z.string().trim().max(60).optional().or(z.literal("")),
   message: z.string().trim().max(2000).optional().or(z.literal("")),
-  source: z.enum(["contact", "screening", "country", "path-finder", "newsletter"]).default("contact"),
+  source: z.enum(["contact", "screening", "country", "path-finder", "newsletter", "nrn-desk"]).default("contact"),
 });
 
 export const submitInquiry = createServerFn({ method: "POST" })

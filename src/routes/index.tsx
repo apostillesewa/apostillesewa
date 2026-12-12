@@ -10,6 +10,7 @@ import { ScreeningCTA } from "@/components/site/ScreeningCTA";
 import { Footer } from "@/components/site/Footer";
 import { MobileTabBar } from "@/components/site/MobileTabBar";
 import { LatestArticles } from "@/components/site/LatestArticles";
+import { NepalisAbroad } from "@/components/site/NepalisAbroad";
 
 
 export const Route = createFileRoute("/")({
@@ -43,6 +44,7 @@ function Index() {
         <AuthorityStrip />
         <Process />
         <Destinations />
+        <NepalisAbroad />
         <ScreeningCTA />
 
         <LatestArticles />

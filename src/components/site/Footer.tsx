@@ -12,7 +12,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-background">
       <div className="mx-auto max-w-7xl px-6 py-14">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
+        <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-[1.4fr_1fr_1fr_1fr_1fr_1fr]">
 
           <div>
             <Link to="/" className="flex items-center gap-2.5" aria-label="Apostille Sewa — Home">
@@ -22,8 +22,8 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              Nepal's specialized document legalization and embassy verification service for
-              individuals moving to Europe for work or study.
+              Nepal's document legalization and NRN support service — for people moving abroad and
+              Nepalis already living there.
             </p>
             <NewsletterForm />
           </div>
@@ -47,6 +47,15 @@ export function Footer() {
               { label: "Portugal", to: "/destinations/portugal" },
               { label: "Cyprus", to: "/destinations/cyprus" },
               { label: "All destinations →", to: "/destinations" },
+            ]}
+          />
+          <FooterCol
+            title="Nepalis Abroad"
+            items={[
+              { label: "NRN Desk", to: "/nrn-desk" },
+              { label: "Power of Attorney", to: "/nrn-desk/power-of-attorney" },
+              { label: "Property & Land", to: "/nrn-desk/property-land" },
+              { label: "Parent Care", to: "/parent-care" },
             ]}
           />
           <div>

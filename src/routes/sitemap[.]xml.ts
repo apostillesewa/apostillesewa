@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { COUNTRIES } from "@/components/site/Destinations";
 import { listPublishedPostsBundled } from "@/lib/blog-bundled";
+import { NRN_SERVICES } from "@/lib/nrn-config";
 
 
 
@@ -37,6 +38,13 @@ export const Route = createFileRoute("/sitemap.xml")({
             changefreq: "monthly" as const,
             priority: "0.8",
           })),
+          { path: "/nrn-desk", changefreq: "monthly", priority: "0.9" },
+          ...NRN_SERVICES.map((s) => ({
+            path: `/nrn-desk/${s.slug}`,
+            changefreq: "monthly" as const,
+            priority: "0.8",
+          })),
+          { path: "/parent-care", changefreq: "monthly", priority: "0.9" },
           ...COUNTRIES.map((c) => ({
             path: `/destinations/${c.slug}`,
             changefreq: "monthly" as const,

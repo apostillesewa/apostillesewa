@@ -9,6 +9,8 @@ import {
   Building2,
   FileCheck2,
   ShieldCheck,
+  FileSignature,
+  HeartHandshake,
 } from "lucide-react";
 import { Logo } from "./Logo";
 import { WHATSAPP_BASE } from "@/lib/contact";
@@ -24,6 +26,11 @@ const SERVICES: ServiceItem[] = [
   { label: "Document Verification", to: "/services/document-verification", description: "Pre-submission integrity check", icon: FileCheck2 },
 ];
 
+const NEPALIS_ABROAD: ServiceItem[] = [
+  { label: "NRN Desk", to: "/nrn-desk", description: "Handle Nepal paperwork from abroad", icon: FileSignature },
+  { label: "Parent Care", to: "/parent-care", description: "Trusted care manager for parents in Nepal", icon: HeartHandshake },
+];
+
 const DESTINATIONS: DestinationItem[] = [
   ...COUNTRIES.filter((c) => c.featured).map((c) => ({ label: c.name, slug: c.slug })),
 ];
@@ -32,8 +39,8 @@ export function Header() {
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openMenu, setOpenMenu] = useState<"services" | "destinations" | null>(null);
-  const [mobileAccordion, setMobileAccordion] = useState<"services" | "destinations" | null>(null);
+  const [openMenu, setOpenMenu] = useState<"services" | "destinations" | "abroad" | null>(null);
+  const [mobileAccordion, setMobileAccordion] = useState<"services" | "destinations" | "abroad" | null>(null);
   const navRef = useRef<HTMLDivElement | null>(null);
 
   // Close dropdowns on outside click
@@ -62,7 +69,7 @@ export function Header() {
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
         <Logo />
 
-        <nav ref={navRef} className="hidden items-center gap-1 lg:flex">
+        <nav ref={navRef} className="hidden items-center gap-0.5 lg:flex xl:gap-1">
           <DropdownButton
             label="Services"
             open={openMenu === "services"}
@@ -113,6 +120,32 @@ export function Header() {
             </div>
           </DropdownButton>
 
+          <DropdownButton
+            label="Nepalis Abroad"
+            open={openMenu === "abroad"}
+            onToggle={() => setOpenMenu(openMenu === "abroad" ? null : "abroad")}
+          >
+            <div className="grid w-[19rem] grid-cols-1 gap-1 p-3">
+              {NEPALIS_ABROAD.map((s) => (
+                <button
+                  key={s.to}
+                  onClick={() => go(s.to)}
+                  className="flex items-start gap-3 rounded-lg p-3 text-left transition-colors hover:bg-muted"
+                >
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+                    <s.icon className="h-4 w-4" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold text-foreground">{s.label}</span>
+                    <span className="mt-0.5 block text-[11px] leading-snug text-muted-foreground">
+                      {s.description}
+                    </span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </DropdownButton>
+
           <NavLink to="/blog">Insights</NavLink>
           <NavLink to="/about">About Us</NavLink>
           <NavLink to="/contact-us">Contact</NavLink>
@@ -130,7 +163,7 @@ export function Header() {
               <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
             </span>
             <MessageCircle className="h-4 w-4" />
-            <span className="hidden md:inline">Chat with an Expert</span>
+            <span className="hidden whitespace-nowrap md:inline lg:hidden xl:inline">Chat with an Expert</span>
           </a>
 
           <button
@@ -181,6 +214,26 @@ export function Header() {
               ))}
             </MobileAccordion>
 
+            <MobileAccordion
+              label="Nepalis Abroad"
+              open={mobileAccordion === "abroad"}
+              onToggle={() => setMobileAccordion(mobileAccordion === "abroad" ? null : "abroad")}
+            >
+              {NEPALIS_ABROAD.map((s) => (
+                <button
+                  key={s.to}
+                  onClick={() => go(s.to)}
+                  className="flex w-full items-start gap-2.5 rounded-md px-3 py-2.5 text-left text-sm font-medium text-foreground hover:bg-muted"
+                >
+                  <s.icon className="mt-0.5 h-3.5 w-3.5 text-primary" />
+                  <span>
+                    {s.label}
+                    <span className="block text-[11px] font-normal text-muted-foreground">{s.description}</span>
+                  </span>
+                </button>
+              ))}
+            </MobileAccordion>
+
             <MobileLink to="/blog">Insights</MobileLink>
             <MobileLink to="/about">About Us</MobileLink>
             <MobileLink to="/contact-us">Contact</MobileLink>
@@ -204,7 +257,7 @@ function NavLink({ to, children }: { to: string; children: React.ReactNode }) {
   return (
     <Link
       to={to}
-      className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+      className="whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground xl:px-3"
       activeProps={{ className: "text-foreground" }}
     >
       {children}
@@ -228,7 +281,7 @@ function DropdownButton({
       <button
         onClick={onToggle}
         aria-expanded={open}
-        className="inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        className="inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2.5 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground xl:px-3"
       >
         {label}
         <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
