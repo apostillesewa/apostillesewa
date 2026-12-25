@@ -74,7 +74,9 @@ export default {
     const url = new URL(request.url);
     const slug = url.pathname.match(/^\/blog\/([^/]+)\/?$/)?.[1];
     if (slug && BLOG_REDIRECTS[slug]) {
-      return Response.redirect(`${url.origin}/blog/${BLOG_REDIRECTS[slug]}${url.search}`, 301);
+      const to = BLOG_REDIRECTS[slug];
+      const path = to.startsWith("/") ? to : `/blog/${to}`;
+      return Response.redirect(`${url.origin}${path}${url.search}`, 301);
     }
     try {
       const handler = await getServerEntry();

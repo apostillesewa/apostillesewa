@@ -5,4 +5,7 @@ export const BLOG_REDIRECTS: Record<string, string> = {
   "portugal-aima-trc-document-legalization-nepal": "portugal-pcc-legalization-nepal-aima-vfs-guide",
   "croatia-document-legalization-delhi-embassy-nep": "moving-nepal-to-croatia-pcc-degree-legalization-guide",
   "moving-eu-country-to-slovenia-pcc-passport-legalization-nepal": "slovenia-apostille-pcc-trc-legalization-nepal",
+  // Old addresses Search Console reports as "Not found". A leading "/" means a non-blog page.
+  "portugal-pcc-legalization-nepal-mofa-vfs-delhi-guide": "portugal-pcc-legalization-nepal-aima-vfs-guide",
+  "canada-express-entry-nepali-documents-legalization-guide": "/services/wes-canada-eca",
 };
