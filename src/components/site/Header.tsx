@@ -158,12 +158,8 @@ export function Header() {
             href={buildWhatsAppUrl(GENERAL_WA_MESSAGE)}
             target="_blank"
             rel="noreferrer"
-            className="group hidden items-center gap-2.5 rounded-lg bg-foreground px-4 py-2.5 text-sm font-semibold text-background shadow-elegant transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:inline-flex"
+            className="group hidden items-center gap-2 rounded-xl bg-success px-4 py-2.5 text-sm font-bold text-success-foreground shadow-elegant transition hover:bg-success-hover sm:inline-flex"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
-            </span>
             <MessageCircle className="h-4 w-4" />
             <span className="hidden whitespace-nowrap md:inline lg:hidden xl:inline">Free document check</span>
           </a>

@@ -9,7 +9,7 @@ const FEATURED = ALL.filter((c) => c.featured);
 export function Destinations() {
   return (
     <section id="destinations" className="scroll-mt-24 border-b border-border bg-[var(--surface)]">
-      <div className="mx-auto max-w-7xl px-6 py-20">
+      <div className="mx-auto max-w-7xl section-y px-4 sm:px-6">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-xl">
             <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
@@ -30,7 +30,7 @@ export function Destinations() {
               key={c.slug}
               to="/destinations/$country"
               params={{ country: c.slug }}
-              className="group flex flex-col rounded-2xl border border-border bg-card p-6 shadow-elegant transition-all hover:-translate-y-1 hover:border-primary/30"
+              className="group flex flex-col rounded-2xl border border-border bg-card p-6 shadow-elegant transition-all hover:-translate-y-0.5 hover:border-primary/30"
             >
               <div className="flex items-center justify-between">
                 <span className="flex h-12 w-16 items-center justify-center overflow-hidden rounded-md border border-border bg-background shadow-sm">

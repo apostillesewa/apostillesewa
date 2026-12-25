@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", "Kohinoor Devanagari", "Nirmala UI", sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -33,8 +33,10 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-surface: var(--surface);
-  --shadow-elegant: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.10);
-  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 12px 32px -16px rgba(15, 23, 42, 0.12);
+  --color-ink: var(--ink);
+  --color-success-hover: var(--success-hover);
+  --shadow-elegant: 0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 16px -10px rgba(15, 23, 42, 0.12);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 16px 40px -24px rgba(15, 23, 42, 0.18);
   --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
 }
 
@@ -43,24 +45,32 @@
   70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
 }
 
+/* Vertical rhythm shared by homepage sections */
+@utility section-y {
+  padding-block: 3.5rem;
+  @media (min-width: 64rem) { padding-block: 5rem; }
+}
+
 :root {
-  --radius: 0.625rem;
+  --radius: 0.75rem;                                   /* buttons rounded-xl, cards rounded-2xl */
+  --ink: oklch(0.22 0.05 262);                        /* primary navy */
   --background: oklch(1 0 0);                          /* #FFFFFF */
   --surface: oklch(0.984 0.003 247.858);              /* #F8F9FA */
-  --foreground: oklch(0.279 0.041 260.031);           /* #1E293B slate */
+  --foreground: var(--ink);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.279 0.041 260.031);
+  --card-foreground: var(--ink);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.279 0.041 260.031);
+  --popover-foreground: var(--ink);
   --primary: oklch(0.546 0.215 262.881);              /* #2563EB royal blue */
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.279 0.041 260.031);
+  --secondary-foreground: var(--ink);
   --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
+  --muted-foreground: oklch(0.49 0.042 257);
   --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.279 0.041 260.031);
-  --success: oklch(0.696 0.17 162.48);                /* #10B981 emerald */
+  --accent-foreground: var(--ink);
+  --success: oklch(0.508 0.118 165.6);                /* #047857, readable with white text */
+  --success-hover: oklch(0.432 0.095 166.9);          /* #065F46 */
   --success-foreground: oklch(1 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(1 0 0);
@@ -79,4 +89,19 @@
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
   h1, h2, h3, h4 { letter-spacing: -0.02em; }
+}
+
+@layer base {
+  :focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  :lang(ne) { line-height: 1.75; letter-spacing: 0; }
+  html { -webkit-tap-highlight-color: transparent; }
+}
+
+/* On phones and tablets the bottom bar already offers WhatsApp, so the round button steps aside. */
+@media (max-width: 63.999rem) {
+  body:has([data-contact-bar]) [data-whatsapp-fab] { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

@@ -18,6 +18,18 @@ export const TEAM: { name: string; role: string; experience: string; photo?: str
   // { name: "...", role: "Checks Gulf files", experience: "..." },
 ];
 
+// Homepage proof. Leave empty until you can show where each number comes from.
+export const PROOF = {
+  // Copied from the public profiles on 2026-12-25. Update monthly.
+  googleRating: "4.9",
+  googleReviews: "7",
+  reviewsUrl: "https://www.google.com/search?q=Apostille+Sewa#lrd=0x39eb191a4289a843:0x8e5db08f8a11fd1d,1,,,,",
+  trustpilotRating: "3.8",
+  trustpilotReviews: "2",
+  documentsProcessed: "", // e.g. "1,200+"
+  replyTime: "", // e.g. "Usually replies within 30 minutes, Sun–Fri"
+};
+
 export const REGISTRATION = ""; // company registration number
 export const OFFICE_ADDRESS = ""; // full street address
 
@@ -31,3 +43,10 @@ export function publishedTrustPages(): TrustPage[] {
   ];
   return pages.filter((p) => p.ready).map(({ to, label }) => ({ to, label }));
 }
+
+export const REVIEW_LINKS = {
+  google: "https://search.google.com/local/writereview?placeid=ChIJQ6iJQhoZ6zkRHf0Rio-wXY4",
+  trustpilot: "https://www.trustpilot.com/evaluate/apostillesewa.com",
+  trustpilotProfile: "https://www.trustpilot.com/review/apostillesewa.com",
+  page: "https://apostillesewa.com/review",
+};

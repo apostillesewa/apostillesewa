@@ -7,8 +7,8 @@ export function LatestArticles() {
   if (!posts.length) return null;
 
   return (
-    <section className="border-t border-border bg-background">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+    <section className="border-y border-border bg-background">
+      <div className="mx-auto max-w-7xl section-y px-4 sm:px-6">
         <div className="flex items-end justify-between gap-4">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-primary">
@@ -32,19 +32,17 @@ export function LatestArticles() {
               key={p.slug}
               to="/blog/$slug"
               params={{ slug: p.slug }}
-              className="group flex flex-col rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:shadow-elegant"
+              className="group flex flex-col rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-0.5 hover:shadow-elegant"
             >
               {p.category && (
                 <span
-                  className="inline-flex w-fit items-center rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider"
-                  style={{ backgroundColor: "rgba(26,92,255,0.1)", color: "#1A5CFF" }}
+                  className="inline-flex w-fit items-center rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary"
                 >
                   {p.category}
                 </span>
               )}
               <h3
-                className="mt-3 text-base font-bold leading-snug transition-colors group-hover:text-[#1A5CFF]"
-                style={{ color: "#111827" }}
+                className="mt-3 text-base font-bold leading-snug text-ink transition-colors group-hover:text-primary"
               >
                 {p.title}
               </h3>

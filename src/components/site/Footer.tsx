@@ -162,6 +162,7 @@ export function Footer() {
           <p>© {new Date().getFullYear()} Apostille Sewa. All rights reserved.</p>
           <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <Link to="/privacy" className="hover:text-foreground">Privacy Policy</Link>
+            <Link to="/review" className="hover:text-foreground">Leave a review</Link>
             {publishedTrustPages().map((t) => (
               <Link key={t.to} to={t.to} className="hover:text-foreground">{t.label}</Link>
             ))}

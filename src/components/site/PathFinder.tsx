@@ -67,8 +67,8 @@ export function PathFinder() {
 
   return (
     <>
-      <div className="relative rounded-2xl border border-border bg-card p-7 shadow-card">
-        <div className="absolute -top-3 left-7 inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-primary-foreground">
+      <div className="relative rounded-2xl border border-ink/10 bg-card p-4 pt-6 shadow-card sm:p-7">
+        <div className="absolute -top-3 left-4 inline-flex items-center gap-1.5 rounded-full bg-ink sm:left-7 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-primary-foreground">
           Path-Finder
         </div>
 
@@ -79,16 +79,16 @@ export function PathFinder() {
           Four quick choices.
         </p>
 
-        <div className="mt-6 space-y-5">
+        <div className="mt-4 space-y-4 sm:mt-6 sm:space-y-5">
           <Field step={1} icon={<MapPin className="h-4 w-4" />} label="Where are you now?">
-            <Choices name="Where are you now?" options={["In Nepal", "Abroad"]} value={place} onChange={setPlace} />
+            <Choices name="Where are you now?" columns="grid-cols-2" options={["In Nepal", "Abroad"]} value={place} onChange={setPlace} />
           </Field>
 
-          <Field step={2} icon={<FileText className="h-4 w-4" />} label="Select Document Type">
+          <Field step={2} icon={<FileText className="h-4 w-4" />} label="Your document">
             <select
               value={doc}
               onChange={(e) => setDoc(e.target.value)}
-              className="w-full appearance-none rounded-lg border border-input bg-background px-3.5 py-3 text-sm font-medium text-foreground outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/15"
+              className="w-full appearance-none h-12 rounded-xl border border-input bg-background px-3.5 text-base font-medium text-foreground outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/15"
             >
               <option value="">— Choose document —</option>
               {DOC_TYPES.map((d) => (
@@ -97,11 +97,11 @@ export function PathFinder() {
             </select>
           </Field>
 
-          <Field step={3} icon={<MapPin className="h-4 w-4" />} label="Select Destination Country">
+          <Field step={3} icon={<MapPin className="h-4 w-4" />} label="Destination country">
             <select
               value={country}
               onChange={(e) => setCountry(e.target.value)}
-              className="w-full appearance-none rounded-lg border border-input bg-background px-3.5 py-3 text-sm font-medium text-foreground outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/15"
+              className="w-full appearance-none h-12 rounded-xl border border-input bg-background px-3.5 text-base font-medium text-foreground outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/15"
             >
               <option value="">— Choose country —</option>
               {GROUPS.map((g) => (
@@ -116,17 +116,22 @@ export function PathFinder() {
           </Field>
 
           <Field step={4} icon={<ClipboardList className="h-4 w-4" />} label="Why do you need it?">
-            <Choices name="Why do you need it?" options={Object.keys(PURPOSES)} value={purpose} onChange={setPurpose} />
+            <Choices name="Why do you need it?" columns="grid-cols-4" options={Object.keys(PURPOSES)} value={purpose} onChange={setPurpose} />
           </Field>
 
-          <button
-            disabled={!valid}
-            onClick={() => setOpen(true)}
-            className="group flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3.5 text-sm font-semibold text-primary-foreground shadow-elegant transition-all hover:bg-primary/92 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
-          >
-            See Steps &amp; Documents
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </button>
+          <div>
+            <button
+              disabled={!valid}
+              onClick={() => setOpen(true)}
+              className="group flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-base font-bold text-primary-foreground shadow-elegant transition hover:bg-ink disabled:cursor-not-allowed disabled:bg-primary/10 disabled:text-primary disabled:shadow-none"
+            >
+              See Steps &amp; Documents
+              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" />
+            </button>
+            <p className="mt-1.5 h-4 text-center text-xs text-muted-foreground" aria-live="polite">
+              {valid ? "" : `${[place, doc, country, purpose].filter(Boolean).length} of 4 chosen`}
+            </p>
+          </div>
 
           <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs font-semibold text-primary">
             <Link to="/services/$slug" params={{ slug: "mea-apostille-india" }} className="underline">I studied in India</Link>
@@ -156,7 +161,7 @@ function Field({
 }) {
   return (
     <div>
-      <div className="mb-2 flex items-center gap-2">
+      <div className="mb-1.5 flex items-center gap-2">
         <span className="flex h-5 w-5 items-center justify-center rounded-md bg-primary/10 text-[11px] font-bold text-primary">
           {step}
         </span>
@@ -170,12 +175,12 @@ function Field({
   );
 }
 
-function Choices({ name, options, value, onChange }: { name: string; options: string[]; value: string; onChange: (v: string) => void }) {
+function Choices({ name, columns, options, value, onChange }: { name: string; columns: string; options: string[]; value: string; onChange: (v: string) => void }) {
   return (
-    <div role="group" aria-label={name} className="flex flex-wrap gap-2">
+    <div role="group" aria-label={name} className={`grid gap-2 ${columns}`}>
       {options.map((o) => (
         <button key={o} type="button" aria-pressed={value === o} onClick={() => onChange(o)}
-          className={`min-h-12 flex-1 rounded-lg border px-3 text-sm font-semibold ${value === o ? "border-primary bg-primary text-primary-foreground" : "border-input bg-background text-foreground"}`}>
+          className={`min-h-12 rounded-xl border px-1.5 text-sm font-semibold transition ${value === o ? "border-primary bg-primary text-primary-foreground" : "border-input bg-background text-ink hover:border-primary/50"}`}>
           {o}
         </button>
       ))}

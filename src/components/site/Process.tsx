@@ -10,7 +10,7 @@ const steps = [
 export function Process() {
   return (
     <section id="process" className="scroll-mt-24 border-b border-border bg-background">
-      <div className="mx-auto max-w-7xl px-6 py-20">
+      <div className="mx-auto max-w-7xl section-y px-4 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
             How it works
@@ -23,11 +23,11 @@ export function Process() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:gap-6 lg:grid-cols-4">
           {steps.map((s, i) => (
             <div
               key={s.title}
-              className="group relative rounded-2xl border border-border bg-card p-7 shadow-elegant transition-all hover:-translate-y-1 hover:border-primary/30"
+              className="group relative rounded-2xl border border-border bg-card p-6 shadow-elegant transition-all hover:border-primary/30"
             >
               <div className="absolute right-6 top-6 text-[42px] font-bold leading-none text-primary/8">
                 0{i + 1}

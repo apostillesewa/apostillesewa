@@ -70,7 +70,7 @@ function PostPage() {
   const message = `Hi Apostille Sewa, I read "${post.title}" and want a free document check.`;
 
   return (
-    <div className="min-h-screen bg-background pb-16 lg:pb-0">
+    <div className="min-h-screen bg-background pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
       <Header />
       <article className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16">
         <Link to="/blog" className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground hover:text-foreground">

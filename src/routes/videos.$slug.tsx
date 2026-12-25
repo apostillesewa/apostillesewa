@@ -42,7 +42,7 @@ export const Route = createFileRoute("/videos/$slug")({
 function VideoPage() {
   const { video: v } = Route.useLoaderData();
   return (
-    <div className="min-h-screen bg-background pb-16 lg:pb-0">
+    <div className="min-h-screen bg-background pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
       <Header />
       <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
         <h1 className="text-2xl font-bold text-foreground">{v.title}</h1>

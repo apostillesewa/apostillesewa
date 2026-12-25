@@ -98,7 +98,7 @@ const SECTIONS: { h: string; body: React.ReactNode }[] = [
 
 function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-background pb-16 lg:pb-0">
+    <div className="min-h-screen bg-background pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
       <Header />
       <main>
         <section className="border-b border-border bg-[var(--surface)]">

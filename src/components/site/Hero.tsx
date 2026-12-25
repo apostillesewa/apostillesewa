@@ -1,11 +1,12 @@
 import { useEffect, useRef } from "react";
-import { MessageCircle, MapPin, Clock, FileCheck2 } from "lucide-react";
+import { MessageCircle, MapPin, Clock, FileCheck2, Plane, Globe2, Home, Star } from "lucide-react";
+import { PROOF, REVIEW_LINKS } from "@/lib/company";
 import { buildWhatsAppUrl, GENERAL_WA_MESSAGE } from "@/lib/contact";
 import { waTrackProps } from "@/lib/whatsapp-track";
 import { Link } from "@tanstack/react-router";
 import { PathFinder } from "./PathFinder";
 
-const CHOICE = "flex min-h-12 items-center justify-center rounded-lg border border-border bg-card px-2 py-2 text-foreground hover:border-primary";
+const CHOICE = "flex min-h-[4.5rem] flex-col items-center justify-center gap-1.5 rounded-xl border border-ink/15 bg-card px-2 py-2.5 text-[13px] font-bold leading-tight text-ink shadow-elegant transition hover:border-primary hover:bg-primary/5 active:bg-primary/10 sm:text-sm [&>svg]:h-5 [&>svg]:w-5 [&>svg]:text-primary";
 const FEATURABLE_SRC = "https://featurable.com/assets/bundle.js";
 
 export function Hero() {
@@ -54,14 +55,34 @@ export function Hero() {
             "radial-gradient(circle at 78% 45%, rgba(37,99,235,0.10), transparent 55%), radial-gradient(circle at 12% 10%, rgba(37,99,235,0.04), transparent 50%), radial-gradient(circle at 100% 100%, rgba(16,185,129,0.05), transparent 55%)",
         }}
       />
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-8 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-24">
-        <div className="flex flex-col justify-center">
-          <h1 className="text-3xl font-bold leading-[1.12] tracking-tight text-foreground sm:text-5xl">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-7 sm:px-6 sm:py-14 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-16">
+        <div className="flex flex-col lg:pt-6">
+          <div className="mb-4 flex flex-wrap gap-2">
+            {PROOF.googleRating && PROOF.googleReviews && (
+              <a href={PROOF.reviewsUrl} target="_blank" rel="noreferrer" className={RATING_PILL}>
+                <GoogleG />
+                <span>{PROOF.googleRating}</span>
+                <Stars rating={Number(PROOF.googleRating)} />
+                <span className="font-semibold">{PROOF.googleReviews} Google reviews</span>
+              </a>
+            )}
+            {PROOF.trustpilotRating && PROOF.trustpilotReviews && (
+              <a href={REVIEW_LINKS.trustpilotProfile} target="_blank" rel="noreferrer" className={RATING_PILL}>
+                <Star className="h-4 w-4 shrink-0 fill-[#00b67a] text-[#00b67a]" aria-hidden />
+                <span>{PROOF.trustpilotRating}</span>
+                <span className="font-semibold">Trustpilot, {PROOF.trustpilotReviews} reviews</span>
+              </a>
+            )}
+          </div>
+          <h1 className="text-[2rem] font-extrabold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[3.25rem]">
             Document attestation and{" "}
-            <span className="text-primary">embassy legalization</span> in Nepal
+            <span className="underline decoration-primary/40 decoration-[0.09em] underline-offset-[0.14em] [text-decoration-skip-ink:none]">
+              embassy legalization
+            </span>{" "}
+            in Nepal
           </h1>
 
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
             For the UAE, Gulf, Europe, Japan and more. We check your document free, then handle
             Ministry of Education, MOFA and embassy steps.
           </p>
@@ -71,31 +92,35 @@ export function Hero() {
             target="_blank"
             rel="noreferrer"
             {...waTrackProps("home-hero", "free-check")}
-            className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-success px-6 py-4 text-base font-bold text-success-foreground shadow-elegant sm:w-fit"
+            className="mt-6 flex min-h-[3.75rem] w-full max-w-xl items-center justify-center gap-2.5 rounded-xl bg-success px-5 py-3 text-center text-[1.05rem] font-bold text-success-foreground shadow-[0_10px_24px_-12px_rgba(4,120,87,0.7)] transition hover:-translate-y-0.5 hover:bg-success-hover active:translate-y-0"
           >
-            <MessageCircle className="h-5 w-5" /> Send a photo for a free check
+            <MessageCircle className="h-5 w-5 shrink-0" /> Send a photo for a free check
           </a>
-          <p className="mt-2 text-sm text-muted-foreground" lang="ne">
+          <p className="mt-2.5 max-w-xl text-center text-[13px] font-semibold text-ink">
+            Free check · No payment needed · Checked by a person
+          </p>
+          {PROOF.replyTime && <p className="max-w-xl text-center text-[13px] text-muted-foreground">{PROOF.replyTime}</p>}
+          <p className="mt-1 max-w-xl text-center text-sm text-muted-foreground" lang="ne">
             कागजातको फोटो WhatsApp गर्नुहोस्, निःशुल्क जाँच
           </p>
-          <nav aria-label="Choose your situation" className="mt-4 grid max-w-xl grid-cols-3 gap-2 text-center text-sm font-semibold">
-            <Link to="/destinations" hash="gulf" className={CHOICE}>Going to the Gulf</Link>
-            <Link to="/destinations" hash="europe" className={CHOICE}>Going to Europe</Link>
-            <Link to="/services/$slug" params={{ slug: "attestation-from-abroad" }} className={CHOICE}>Already abroad</Link>
+
+          <nav aria-label="Choose your situation" className="mt-5 grid max-w-xl grid-cols-3 gap-2.5 text-center">
+            <Link to="/destinations" hash="gulf" className={CHOICE}><Plane aria-hidden />Going to the Gulf</Link>
+            <Link to="/destinations" hash="europe" className={CHOICE}><Globe2 aria-hidden />Going to Europe</Link>
+            <Link to="/services/$slug" params={{ slug: "attestation-from-abroad" }} className={CHOICE}><Home aria-hidden />Already abroad</Link>
           </nav>
-          <a href="#path-finder" className="mt-3 text-sm font-semibold text-primary underline">
+          <a href="#path-finder" className="mt-2 inline-flex min-h-11 items-center self-start text-sm font-semibold text-primary underline underline-offset-4">
             See the steps for my country
           </a>
 
-          <p className="mt-6 rounded-lg border border-border bg-[var(--surface)] p-3 text-sm text-foreground/80">
-            Asked for an "apostille"? Nepal does not issue one. We tell you what is accepted instead.
-          </p>
-
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border pt-5">
+          <div className="mt-3 flex max-w-xl flex-wrap items-center gap-x-5 gap-y-2.5 border-t border-border pt-4">
             <TrustBadge icon={<MapPin className="h-4 w-4 text-primary" />} label="Kathmandu office" />
             <TrustBadge icon={<Clock className="h-4 w-4 text-primary" />} label="Sun–Fri, 9 AM – 6 PM" />
             <TrustBadge icon={<FileCheck2 className="h-4 w-4 text-success" />} label="Scan sent before originals" />
           </div>
+          <p className="mt-4 max-w-xl rounded-xl border border-border bg-surface p-3.5 text-sm text-ink/80">
+            Asked for an "apostille"? Nepal does not issue one. We tell you what is accepted instead.
+          </p>
         </div>
 
         <div id="path-finder" className="scroll-mt-24 lg:pl-4">
@@ -106,6 +131,36 @@ export function Hero() {
         </div>
       </div>
     </section>
+  );
+}
+
+const RATING_PILL =
+  "inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-bold text-ink shadow-elegant transition hover:border-primary";
+
+function Stars({ rating }: { rating: number }) {
+  const row = (tone: string) => (
+    <span className={`flex w-max ${tone}`}>
+      {[0, 1, 2, 3, 4].map((i) => <Star key={i} className="h-4 w-4 shrink-0 fill-current" />)}
+    </span>
+  );
+  return (
+    <span aria-hidden className="relative inline-block">
+      {row("text-border")}
+      <span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${(rating / 5) * 100}%` }}>
+        {row("text-amber-400")}
+      </span>
+    </span>
+  );
+}
+
+function GoogleG() {
+  return (
+    <svg viewBox="0 0 48 48" className="h-4 w-4 shrink-0" aria-hidden>
+      <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z" />
+      <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.4-4.1 6.9-10.2 6.9-17.700z" />
+      <path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.700s.3-3.200.8-4.700l-7.9-6.1C1 16.5 0 20.1 0 24s1 7.500 2.6 10.800l7.9-6.100z" />
+      <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.800l-7.7-6c-2.1 1.400-4.9 2.300-8.2 2.300-6.300 0-11.6-4.1-13.5-9.800l-7.9 6.1C6.5 42.6 14.6 48 24 48z" />
+    </svg>
   );
 }
 

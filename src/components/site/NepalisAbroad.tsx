@@ -33,7 +33,7 @@ const CARDS = [
 export function NepalisAbroad() {
   return (
     <section id="nepalis-abroad" className="scroll-mt-24 border-b border-border bg-background">
-      <div className="mx-auto max-w-7xl px-6 py-20">
+      <div className="mx-auto max-w-7xl section-y px-4 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">For Nepalis Abroad</span>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
@@ -46,7 +46,7 @@ export function NepalisAbroad() {
             <Link
               key={c.to}
               to={c.to}
-              className="group flex flex-col rounded-2xl border border-border bg-card p-7 shadow-elegant transition-all hover:-translate-y-1 hover:border-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:p-8"
+              className="group flex flex-col rounded-2xl border border-border bg-card p-7 shadow-elegant transition-all hover:-translate-y-0.5 hover:border-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:p-8"
             >
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <c.icon className="h-6 w-6" aria-hidden />

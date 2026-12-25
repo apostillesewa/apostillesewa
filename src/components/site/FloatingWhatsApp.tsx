@@ -1,42 +1,23 @@
-import { useState } from "react";
-import { MessageCircle, X } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { buildWhatsAppUrl, GENERAL_WA_MESSAGE } from "@/lib/contact";
 
 export function FloatingWhatsApp({
   message = "Send a photo of your document for a free check.",
   waMessage = GENERAL_WA_MESSAGE,
 }: { message?: string; waMessage?: string } = {}) {
-  const [open, setOpen] = useState(true);
-
   return (
-    <div className="fixed bottom-20 right-6 z-50 flex items-end gap-3 lg:bottom-6">
-      {open && (
-        <div className="hidden max-w-xs animate-fade-in items-start gap-3 rounded-2xl border border-border bg-card p-4 shadow-card sm:flex">
-          <button
-            onClick={() => setOpen(false)}
-            className="absolute right-2 top-2 rounded-md p-1 text-muted-foreground hover:bg-muted"
-            aria-label="Dismiss"
-          >
-            <X className="h-3.5 w-3.5" />
-          </button>
-          <div className="relative">
-            <p className="pr-4 text-sm font-medium leading-snug text-foreground">
-              {message}
-            </p>
-          </div>
-        </div>
-      )}
+    <div data-whatsapp-fab className="fixed bottom-6 right-4 z-30 lg:right-6">
       <a
         href={buildWhatsAppUrl(waMessage)}
         target="_blank"
         rel="noreferrer"
-        className="relative flex h-14 w-14 items-center justify-center rounded-full bg-success text-success-foreground shadow-card transition-transform hover:scale-105 animate-pulse-dot"
+        className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-success text-success-foreground shadow-card transition hover:bg-success-hover"
         aria-label="Chat on WhatsApp"
       >
         <MessageCircle className="h-6 w-6" strokeWidth={2.25} />
-        <span className="absolute -top-1 -right-1 flex h-3 w-3">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
-          <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-background bg-success" />
+        {/* Shown on hover or keyboard focus only, so it never covers the page. */}
+        <span className="pointer-events-none absolute right-full mr-3 hidden w-60 rounded-2xl border border-border bg-card p-3 text-sm font-medium leading-snug text-ink shadow-card group-hover:block group-focus-visible:block">
+          {message}
         </span>
       </a>
     </div>

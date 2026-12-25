@@ -12,6 +12,7 @@ import {
 } from "@/lib/github-blog.functions";
 import { listInquiries, updateInquiryStatus } from "@/lib/inquiries.functions";
 import { listSubscribers } from "@/lib/newsletter.functions";
+import { reviewRequestUrl } from "@/lib/review-request";
 import { LogoMark } from "@/components/site/Logo";
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -493,6 +494,12 @@ function InquiriesPanel() {
                       <option value="in_progress">In progress</option>
                       <option value="closed">Closed</option>
                     </select>
+                    {i.status === "closed" && i.phone && reviewRequestUrl(i.phone) && (
+                      <a href={reviewRequestUrl(i.phone)!} target="_blank" rel="noreferrer"
+                        className="mt-2 block text-xs font-semibold text-primary hover:underline">
+                        Ask for a review
+                      </a>
+                    )}
                   </td>
                   <td className="hidden px-4 py-3 text-xs text-muted-foreground md:table-cell">{new Date(i.created_at).toLocaleString()}</td>
                 </tr>

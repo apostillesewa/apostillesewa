@@ -15,7 +15,7 @@ export function trustHead(path: Page["to"], title: string, description: string) 
 
 export function TrustLayout({ heading, page, children }: { heading: string; page: string; children: ReactNode }) {
   return (
-    <div className="min-h-screen bg-background pb-16 lg:pb-0">
+    <div className="min-h-screen bg-background pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
       <Header />
       <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
         <h1 className="text-3xl font-bold tracking-tight text-foreground">{heading}</h1>

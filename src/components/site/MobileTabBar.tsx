@@ -9,11 +9,12 @@ export function MobileTabBar({ waMessage = GENERAL_WA_MESSAGE }: { waMessage?: s
   return (
     <nav
       aria-label="Quick contact"
-      className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 lg:hidden"
+      data-contact-bar
+      className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1fr_2.2fr] gap-2 border-t border-border bg-background px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-6px_20px_-14px_rgba(15,23,42,0.35)] lg:hidden"
     >
       <a
         href={`tel:${PHONE_E164}`}
-        className="flex items-center justify-center gap-2 py-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
+        className="flex h-14 items-center justify-center gap-2 rounded-xl border border-border text-sm font-semibold text-ink active:bg-muted"
       >
         <Phone className="h-4 w-4 text-primary" />
         Call
@@ -22,9 +23,9 @@ export function MobileTabBar({ waMessage = GENERAL_WA_MESSAGE }: { waMessage?: s
         href={buildWhatsAppUrl(waMessage)}
         target="_blank"
         rel="noreferrer"
-        className="flex items-center justify-center gap-2 border-l border-border bg-success py-3.5 text-sm font-semibold text-success-foreground transition-colors hover:bg-success/92"
+        className="flex h-14 items-center justify-center gap-2 rounded-xl bg-success text-base font-bold text-success-foreground active:bg-success-hover"
       >
-        <MessageCircle className="h-4 w-4" />
+        <MessageCircle className="h-5 w-5" />
         Free check
       </a>
     </nav>
