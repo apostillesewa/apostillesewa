@@ -50,7 +50,7 @@ You don't need to leave Spain, and you don't need to send your original document
 - **On-ground representation in New Delhi** — our team manages embassy queues, daily slot limits, and submission at the Consular Section directly
 - **Formal Power of Attorney handling** — so third-party submission is never a rejection risk
 - **Built-in sworn translation** — Traducción Jurada completed and ready for Extranjería, no separate vendor needed
-- **A guaranteed processing SLA** — typically 10–18 business days, protecting your PCC's validity window
+- **A target timeline** — typically 10–18 business days, not guaranteed, protecting your PCC's validity window
 
 ## Conclusion & Call to Action
 

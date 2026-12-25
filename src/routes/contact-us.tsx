@@ -64,7 +64,7 @@ function ContactPage() {
               Contact our Kathmandu Legalization Desk
             </h1>
             <p className="mt-3 max-w-2xl text-base text-muted-foreground">
-              Reach a consular agent directly — we typically reply on WhatsApp within 3 minutes
+              Reach a consular agent directly — message us on WhatsApp
               during operational hours.
             </p>
           </div>

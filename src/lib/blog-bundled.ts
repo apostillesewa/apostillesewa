@@ -1,38 +1,31 @@
-// Public blog reads: bundled markdown files from src/content/blogs/*.md.
-// Vite inlines these as raw strings at build time. No runtime GitHub API
-// calls, no token, no CORS — the public /blog pages always render.
+// Public blog reads from src/content/blogs/*.md.
+// Only titles and summaries go into the shared bundle (see vite-plugin-blog-meta.ts).
+// Each article body is a separate chunk that loads when that article is opened.
 // Admin writes still go through src/lib/github-blog.functions.ts (Octokit).
 
 import { normalizePost, type BlogPost } from "./blog-frontmatter";
+import { BLOG_REDIRECTS } from "./redirects";
 
-const RAW_FILES = import.meta.glob("../content/blogs/*.md", {
-  query: "?raw",
+const META = import.meta.glob("../content/blogs/*.md", {
+  query: "?meta",
   import: "default",
   eager: true,
-}) as Record<string, string>;
+}) as Record<string, Omit<BlogPost, "body">>;
 
-function slugFromPath(path: string): string {
-  return path.replace(/^.*\/([^/]+)\.md$/, "$1");
-}
-
-let cache: BlogPost[] | null = null;
-function allPosts(): BlogPost[] {
-  if (cache) return cache;
-  cache = Object.entries(RAW_FILES).map(([path, raw]) =>
-    normalizePost(slugFromPath(path), raw),
-  );
-  return cache;
-}
+const BODIES = import.meta.glob("../content/blogs/*.md", {
+  query: "?raw",
+  import: "default",
+}) as Record<string, () => Promise<string>>;
 
 export function listPublishedPostsBundled() {
-  return allPosts()
-    .filter((p) => p.status === "published")
-    .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))
-    .map(({ body: _b, ...rest }) => rest);
+  return Object.values(META)
+    .filter((p) => p.status === "published" && !BLOG_REDIRECTS[p.slug])
+    .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
 }
 
-export function getPublishedPostBundled(slug: string): BlogPost | null {
-  const p = allPosts().find((x) => x.slug === slug);
-  if (!p || p.status !== "published") return null;
-  return p;
+export async function getPublishedPostBundled(slug: string): Promise<BlogPost | null> {
+  const load = BODIES[`../content/blogs/${slug}.md`];
+  if (!load) return null;
+  const p = normalizePost(slug, await load());
+  return p.status === "published" ? p : null;
 }

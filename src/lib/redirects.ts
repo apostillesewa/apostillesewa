@@ -1,0 +1,8 @@
+// Permanent (301) redirects for overlapping articles. Delete a line to restore the old page.
+export const BLOG_REDIRECTS: Record<string, string> = {
+  "pcc-legalization-lithuania-nepal-denmark-route": "lithuania-pcc-legalization-nepal-new-delhi-route",
+  "bulgaria-work-visa-nepal-apostille-attestation-guide": "pcc-slc-legalization-bulgarian-embassy-delhi-nepal",
+  "portugal-aima-trc-document-legalization-nepal": "portugal-pcc-legalization-nepal-aima-vfs-guide",
+  "croatia-document-legalization-delhi-embassy-nep": "moving-nepal-to-croatia-pcc-degree-legalization-guide",
+  "moving-eu-country-to-slovenia-pcc-passport-legalization-nepal": "slovenia-apostille-pcc-trc-legalization-nepal",
+};

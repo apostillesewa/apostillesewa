@@ -20,7 +20,7 @@ export function Destinations() {
             </h2>
           </div>
           <p className="max-w-sm text-sm text-muted-foreground">
-            Embassy-specific workflows maintained by agents who file weekly in Kathmandu.
+            Route, documents and guides for the Gulf, Europe and the UK.
           </p>
         </div>
 

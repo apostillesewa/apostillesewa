@@ -124,6 +124,5 @@ Do not leave your bike purchase or sale legally incomplete. Ensure your vehicle 
 **Contact Apostille Sewa today for fast document assistance:**
 
 - 📱 **WhatsApp:** [+977 982-7689960](https://wa.me/9779827689960)
-- 📱 **WhatsApp:** [+977 982-9997364](https://wa.me/9779829997364)
 - 📧 **Email:** [apostillesewa@gmail.com](mailto:apostillesewa@gmail.com)
 - 🌐 **Website:** [www.apostillesewa.com](https://www.apostillesewa.com)

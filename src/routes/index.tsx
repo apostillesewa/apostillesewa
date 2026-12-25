@@ -16,13 +16,17 @@ import { NepalisAbroad } from "@/components/site/NepalisAbroad";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Apostille Sewa — Fast Apostille & Embassy Legalization in Nepal" },
+      { title: "Nepal Document Attestation & Legalization | Apostille Sewa" },
       {
         name: "description",
         content:
-          "Expert MOFA attestation, PCC, and European embassy legalization from Kathmandu. 100% acceptance guarantee for Poland, Germany, Croatia, Malta, Portugal, Cyprus.",
+          "MOFA, UAE and embassy attestation from Kathmandu or from abroad. WhatsApp a photo of your document for a free check before you pay.",
       },
+      { property: "og:title", content: "Nepal Document Attestation & Legalization | Apostille Sewa" },
+      { property: "og:url", content: "https://apostillesewa.com/" },
+      { property: "og:image", content: "https://apostillesewa.com/og-image.jpg" },
     ],
+    links: [{ rel: "canonical", href: "https://apostillesewa.com/" }],
   }),
   component: Index,
 });

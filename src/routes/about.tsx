@@ -4,6 +4,8 @@ import { Footer } from "@/components/site/Footer";
 import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
 import { ShieldCheck, Users, MapPin, Award, ArrowRight } from "lucide-react";
 
+import { SITE_URL } from "@/lib/contact";
+
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
@@ -11,11 +13,12 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "Apostille Sewa is a Kathmandu-based visa-support agency specializing in MOFA attestation, apostille, and embassy legalization for individuals moving to Europe.",
+          "Apostille Sewa is a Kathmandu-based visa-support agency specializing in MOFA attestation, and embassy legalization for people going to the Gulf, Europe and beyond.",
       },
       { property: "og:title", content: "About Apostille Sewa" },
-      { property: "og:description", content: "Kathmandu's specialist document legalization agency for European destinations." },
+      { property: "og:description", content: "Kathmandu's specialist document legalization agency for the Gulf and Europe." },
     ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/about` }],
   }),
   component: AboutPage,
 });
@@ -24,22 +27,22 @@ const PILLARS = [
   {
     icon: ShieldCheck,
     title: "Legally Accountable",
-    body: "Registered facilitator with a verifiable paper trail at every stage — notary, MOFA, embassy.",
+    body: "A written record of every stage: notary, MOFA and embassy.",
   },
   {
     icon: Users,
     title: "Human Caseworkers",
-    body: "Every file is managed by a named consular agent — not a chatbot. Average reply under 3 minutes.",
+    body: "Every file is managed by a named consular agent — not a chatbot. Reachable on WhatsApp.",
   },
   {
     icon: MapPin,
     title: "Based in Kathmandu",
-    body: "Walk-in hub minutes from the MOFA Consular Department. Most embassies filed in-person, same week.",
+    body: "Walk in, or send documents by courier.",
   },
   {
     icon: Award,
-    title: "8,500+ Documents Cleared",
-    body: "Trusted by students, professionals, and SMEs heading to Poland, Germany, Croatia, Malta, Portugal, and Cyprus.",
+    title: "Gulf and Europe",
+    body: "For students, workers, families and companies.",
   },
 ];
 
@@ -54,12 +57,12 @@ function AboutPage() {
               About Apostille Sewa
             </span>
             <h1 className="mt-3 text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl">
-              A specialist desk for Nepali documents heading to Europe.
+              A specialist desk for Nepali documents going abroad.
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               Apostille Sewa is a Kathmandu-based visa-support agency. We focus on one thing only:
               moving Nepali academic, civil, and commercial documents through Notary, the Ministry
-              of Foreign Affairs (MOFA), and European embassy legalization — cleanly, on the first
+              of Foreign Affairs (MOFA), and embassy legalization — cleanly, on the first
               attempt.
             </p>
           </div>

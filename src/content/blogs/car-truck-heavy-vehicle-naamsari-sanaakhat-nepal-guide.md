@@ -139,7 +139,6 @@ Do not leave high-value automobile transactions legally incomplete. Protect your
 **Contact Apostille Sewa for professional document and legalization support:**
 
 * 📱 **WhatsApp:** [+977 982-7689960](https://wa.me/9779827689960)
-* 📱 **WhatsApp:** [+977 982-9997364](https://wa.me/9779829997364)
 * 📧 **Email:** [apostillesewa@gmail.com](mailto:apostillesewa@gmail.com)
 * 🌐 **Website:** [www.apostillesewa.com](https://www.apostillesewa.com)
 

@@ -59,7 +59,7 @@ To ensure your translated civil documents are legally valid abroad, follow this 
 
 Apostille Sewa handles complete civil document translation, Notary certification, and MOFA Tripureshwor attestation so your documents pass embassy inspection without delay.
 
-- **100% Embassy & VFS-Compliant Civil Document Translations**
+- **Embassy and VFS-Ready Civil Document Translations**
 - **Precise BS-to-AD Calendar Conversions & Name Alignment Checks**
 - **Express Notary & MOFA Attestation Packages in Kathmandu**
 

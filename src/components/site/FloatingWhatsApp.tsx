@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { MessageCircle, X } from "lucide-react";
-import { WHATSAPP_BASE } from "@/lib/contact";
+import { buildWhatsAppUrl, GENERAL_WA_MESSAGE } from "@/lib/contact";
 
 export function FloatingWhatsApp({
-  message = "🌍 Heading to Europe? Let's check your documents on WhatsApp.",
-}: { message?: string } = {}) {
+  message = "Send a photo of your document for a free check.",
+  waMessage = GENERAL_WA_MESSAGE,
+}: { message?: string; waMessage?: string } = {}) {
   const [open, setOpen] = useState(true);
 
   return (
@@ -22,12 +23,11 @@ export function FloatingWhatsApp({
             <p className="pr-4 text-sm font-medium leading-snug text-foreground">
               {message}
             </p>
-            <p className="mt-1 text-xs text-muted-foreground">Avg. reply &lt; 3 min</p>
           </div>
         </div>
       )}
       <a
-        href={WHATSAPP_BASE}
+        href={buildWhatsAppUrl(waMessage)}
         target="_blank"
         rel="noreferrer"
         className="relative flex h-14 w-14 items-center justify-center rounded-full bg-success text-success-foreground shadow-card transition-transform hover:scale-105 animate-pulse-dot"

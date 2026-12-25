@@ -57,7 +57,7 @@ Coordinating a multi-country authentication chain between Kathmandu and New Delh
 
 * **Full Remote Handling via POA:** We manage your PCC through MoFA Kathmandu, secure diplomatic courier transit to India, cross-verification at the Embassy of Nepal in New Delhi, and final submission at VFS Delhi—without you ever leaving Portugal.
 * **90-Day Freshness Monitoring:** We track your document's validity timeline to ensure all diplomatic stamps are completed well before the 90-day deadline expires.
-* **Pre-Submission Document Audit:** Our team reviews your stamps, name spellings, and passport details for free prior to dispatch to guarantee 100% compliance with VFS and AIMA standards.
+* **Pre-Submission Document Audit:** Our team reviews your stamps, name spellings, and passport details for free prior to dispatch against the requirements of VFS and AIMA standards.
 
 ---
 
@@ -66,6 +66,6 @@ Coordinating a multi-country authentication chain between Kathmandu and New Delh
 Don't risk VFS rejections or missed AIMA appointment deadlines over missing diplomatic stamps or incorrect legalization advice. If you are currently in Portugal and need a freshly legalized Nepali PCC, reach out to Apostille Sewa today for a free document audit and hassle-free remote processing.
 
 💬 **Contact Us for a Free Consultation:**
-* **WhatsApp:** +977 982-7689960 / +977 982-9997364
+* **WhatsApp:** +977 982-7689960 / +977 982-768-9960
 * **Email:** apostillesewa@gmail.com
 * **Location:** Kathmandu Hub, Nepal

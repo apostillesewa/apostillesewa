@@ -145,7 +145,7 @@ function NrnServicePage() {
                   {...waTrackProps(page, `${service.slug}-reply-time`)}
                   className="mt-3 block text-center text-[11px] text-muted-foreground hover:text-foreground"
                 >
-                  Avg. agent reply &lt; 3 min
+                  Reply during office hours
                 </a>
               </div>
             </aside>

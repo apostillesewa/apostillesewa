@@ -1,21 +1,10 @@
-import { PackageCheck, FileSearch, Truck } from "lucide-react";
+import { MessageCircle, ClipboardList, FileSearch, Truck } from "lucide-react";
 
 const steps = [
-  {
-    icon: PackageCheck,
-    title: "Secure Handover",
-    body: "Drop off your physical documents at our Kathmandu hub or send them via a tracked secure domestic courier.",
-  },
-  {
-    icon: FileSearch,
-    title: "Expert Processing",
-    body: "Our team handles verification steps at Notary, MOFA (Consular Dept), and your destination Embassy.",
-  },
-  {
-    icon: Truck,
-    title: "Tracked Delivery",
-    body: "Collect your stamped originals at our hub, or get them delivered to your address with a secure digital scan sent in advance.",
-  },
+  { icon: MessageCircle, title: "Free check", body: "Send a photo of your document on WhatsApp with the destination country." },
+  { icon: ClipboardList, title: "Checklist and quote", body: "You get the steps, documents and cost in writing before you pay." },
+  { icon: FileSearch, title: "Filing with updates", body: "We handle verification, MOFA and embassy steps and tell you where the file is." },
+  { icon: Truck, title: "Scan, then originals", body: "You get a scan first, then collect the originals in Kathmandu or receive them by courier." },
 ];
 
 export function Process() {
@@ -24,17 +13,17 @@ export function Process() {
       <div className="mx-auto max-w-7xl px-6 py-20">
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">
-            The 3-Step Hands-Off Process
+            How it works
           </span>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            How We Secure Your European Document Legalization
+            Four steps from photo to stamped document
           </h2>
           <p className="mt-4 text-base text-muted-foreground">
-            A single, accountable workflow — from notary to embassy stamp — managed end-to-end.
+            One contact from the first check to the final return.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <div
               key={s.title}

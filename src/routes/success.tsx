@@ -8,6 +8,7 @@ import { WHATSAPP_BASE } from "@/lib/contact";
 export const Route = createFileRoute("/success")({
   head: () => ({
     meta: [
+      { name: "robots", content: "noindex" },
       { title: "Request Received — Apostille Sewa" },
       { name: "description", content: "Your legalization request has been filed with our active desk." },
     ],

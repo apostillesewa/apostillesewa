@@ -1,0 +1,186 @@
+// Content for /services/{slug}. Do not add fees or timelines that the desk has not confirmed.
+
+export type ServiceContent = {
+  slug: string;
+  title: string;
+  h1: string;
+  metaTitle: string;
+  description: string;
+  intro: string;
+  documents: string[];
+  steps: string[];
+  pitfalls: string[];
+  note?: string;
+  related: { label: string; to: string }[];
+};
+
+const MOFA = { label: "MOFA attestation", to: "/services/mofa-attestation" };
+const EMB = { label: "Embassy legalization", to: "/services/embassy-legalization" };
+const PCC = { label: "PCC authentication", to: "/services/pcc-authentication" };
+const UAE = { label: "UAE document attestation", to: "/destinations/uae" };
+
+export const SERVICES: ServiceContent[] = [
+  {
+    slug: "mofa-attestation",
+    title: "MOFA Attestation",
+    h1: "MOFA attestation in Nepal",
+    metaTitle: "MOFA Attestation in Nepal",
+    description: "Ministry of Foreign Affairs attestation in Kathmandu for degrees, certificates, PCC and business documents. Free document check on WhatsApp.",
+    intro: "Most Nepali documents need attestation by the Ministry of Foreign Affairs before a foreign embassy or authority will look at them.",
+    documents: ["Academic certificates and transcripts", "Birth, marriage and relationship certificates", "Police Clearance Certificate", "Powers of attorney and company documents"],
+    steps: ["Send a photo for a free check.", "Complete any notary, board or Ministry of Education verification.", "File the online application and the originals at the Consular Services Department.", "Receive a scan, then the originals."],
+    pitfalls: ["Going to MOFA before the source authority has verified the document.", "Names or dates that do not match the passport."],
+    related: [EMB, PCC, UAE],
+  },
+  {
+    slug: "embassy-legalization",
+    title: "Embassy Legalization",
+    h1: "Embassy legalization from Nepal",
+    metaTitle: "Embassy Legalization from Nepal",
+    description: "Embassy attestation and legalization for Nepali documents, filed in Kathmandu or New Delhi depending on the country.",
+    intro: "After MOFA, many countries require their own embassy or consulate to legalize the document. Some file in Kathmandu, some in New Delhi, and some do not legalize at all.",
+    documents: ["MOFA-attested originals", "Passport copy", "Translation where the mission asks for it", "Purpose of use, such as a visa or admission letter"],
+    steps: ["Tell us the country and visa type.", "We confirm where the file is submitted and what it must contain.", "Prepare MOFA attestation and translation.", "Submit, track and return the documents."],
+    pitfalls: ["Assuming every country files in Kathmandu.", "Germany no longer legalizes Nepali documents."],
+    related: [MOFA, { label: "All destinations", to: "/destinations" }],
+  },
+  {
+    slug: "pcc-authentication",
+    title: "PCC Authentication",
+    h1: "Police clearance (PCC) attestation in Nepal",
+    metaTitle: "PCC Attestation and Legalization in Nepal",
+    description: "Get your Nepal Police Clearance Certificate attested at MOFA and legalized for visa use, also while you are abroad.",
+    intro: "A Police Clearance Certificate is usually valid for a limited time, so the order of steps matters.",
+    documents: ["Original PCC from Nepal Police", "Citizenship copy", "Passport copy", "Authorization letter if someone applies for you"],
+    steps: ["Check the PCC details against your passport.", "MOFA attestation.", "Embassy legalization where the destination needs it.", "Scan and courier."],
+    pitfalls: ["Letting the PCC expire while waiting for an embassy appointment."],
+    related: [MOFA, EMB, UAE],
+  },
+  {
+    slug: "document-verification",
+    title: "Document Verification",
+    h1: "Free document check before you file",
+    metaTitle: "Free Document Check Before Attestation",
+    description: "Send a photo of your document on WhatsApp. We check names, stamps and the required chain before you pay for attestation.",
+    intro: "A pre-filing check of your document, not an official verification by any authority.",
+    documents: ["A clear photo of each document, front and back", "Your destination country and visa type"],
+    steps: ["Send the photos on WhatsApp.", "We check names, dates, stamps and translation needs.", "You get the list of steps for your case."],
+    pitfalls: ["Cropped or blurred photos that hide stamps."],
+    related: [MOFA, EMB],
+  },
+  {
+    slug: "mea-apostille-india",
+    title: "MEA Apostille (Indian Documents)",
+    h1: "Indian documents for Nepali students: MEA apostille or attestation",
+    metaTitle: "MEA Apostille for Nepali Students Who Studied in India",
+    description: "Studied in India? Whether you need an MEA apostille or normal attestation depends on the country where you will use the document.",
+    intro: "India issues an apostille for use in Apostille Convention countries. Nepal is not one of them, so an apostilled Indian document is not automatically accepted in Nepal.",
+    documents: ["Original Indian degree, mark sheets or certificates", "Passport copy", "The country and institution that asked for the document"],
+    steps: ["Tell us where the document will be used.", "For an Apostille Convention country: state or HRD attestation, then MEA apostille.", "For other countries: normal attestation and the destination mission.", "For use in Nepal: we check the current requirement, including UGC equivalence."],
+    pitfalls: ["Paying for an apostille when the destination needs normal attestation."],
+    note: "Source: India's Ministry of External Affairs, mea.gov.in/apostille-menu.htm",
+    related: [{ label: "Degree equivalence", to: "/services/degree-equivalence" }, MOFA, EMB],
+  },
+  {
+    slug: "attestation-from-abroad",
+    title: "Attestation From Abroad",
+    h1: "Attest your Nepali documents while you are abroad",
+    metaTitle: "Attest Nepali Documents From Abroad",
+    description: "Living in the Gulf, Europe or elsewhere? A representative in Nepal can handle attestation and courier the documents to you.",
+    intro: "You do not always need to travel. What a representative may do depends on the document and the office.",
+    documents: ["Scans of the documents and passport", "Signed authorization letter or power of attorney, as the office requires", "Courier address"],
+    steps: ["Free check by WhatsApp.", "We tell you which authority letter is needed.", "You courier originals or a relative hands them over.", "We file, send scans and courier the originals."],
+    pitfalls: ["Sending originals before confirming that a representative is accepted."],
+    related: [{ label: "Documents and records (NRN Desk)", to: "/nrn-desk/documents-records" }, MOFA, UAE],
+  },
+  {
+    slug: "neb-certificate",
+    title: "NEB Certificate",
+    h1: "NEB certificate application help",
+    metaTitle: "NEB Certificate Application Help",
+    description: "Help with Grade 10 and 12 certificates from the National Examinations Board, including for use abroad.",
+    intro: "Foreign employers and universities often ask for the board certificate, not only the mark sheet.",
+    documents: ["Mark sheets and symbol number", "Citizenship or passport copy", "Authorization letter if someone applies for you"],
+    steps: ["Tell us the certificate and exam year.", "We confirm the application route and whether you must appear.", "Apply, then verify and attest if needed."],
+    pitfalls: ["Name spelling that differs from the passport."],
+    related: [{ label: "University certificates", to: "/services/university-certificate" }, MOFA],
+  },
+  {
+    slug: "university-certificate",
+    title: "University Certificate",
+    h1: "TU, KU and university certificate help",
+    metaTitle: "TU Graduation Certificate Application Help",
+    description: "Transcripts and graduation certificates from Tribhuvan, Kathmandu and other Nepali universities, including from abroad.",
+    intro: "Each university has its own forms and rules on who may apply for you.",
+    documents: ["Transcript or mark sheets", "Registration number", "Citizenship or passport copy", "Authorization letter if required"],
+    steps: ["Tell us the university and programme.", "We confirm the documents and whether a representative is accepted.", "Apply, then attest for your destination."],
+    pitfalls: ["Ordering only a transcript when the employer asked for the degree certificate."],
+    related: [{ label: "WES and Canada ECA", to: "/services/wes-canada-eca" }, { label: "NEB certificate", to: "/services/neb-certificate" }, MOFA],
+  },
+  {
+    slug: "degree-equivalence",
+    title: "Degree Equivalence",
+    h1: "Foreign degree equivalence in Nepal (UGC)",
+    metaTitle: "Degree Equivalence Through UGC Nepal",
+    description: "Help preparing a foreign degree equivalence application to the University Grants Commission.",
+    intro: "New applications for foreign degree equivalence go to the University Grants Commission. School-level certificates go to the Curriculum Development Centre.",
+    documents: ["Degree certificate and transcripts", "Passport copy", "Attestations the current UGC checklist asks for"],
+    steps: ["Check the current UGC checklist.", "Prepare and attest documents.", "Apply on the UGC portal. The decision is UGC's."],
+    pitfalls: ["Following an old Tribhuvan University process."],
+    note: "Portal: ugcequivalence.edu.np",
+    related: [{ label: "Indian documents", to: "/services/mea-apostille-india" }, MOFA],
+  },
+  {
+    slug: "commercial-document-legalization",
+    title: "Commercial Documents",
+    h1: "Commercial document legalization in Nepal",
+    metaTitle: "Commercial Document Attestation in Nepal",
+    description: "Attestation and legalization of invoices, certificates of origin, board resolutions, powers of attorney and tender documents.",
+    intro: "For companies that need Nepali business documents accepted abroad.",
+    documents: ["Company registration and PAN/VAT", "Board resolution or authorization", "The invoice, certificate or contract", "Destination country requirement"],
+    steps: ["Send scans and the destination.", "We map the chain: notary, chamber or ministry, MOFA, embassy.", "File and return."],
+    pitfalls: ["UAE commercial invoices and certificates of origin use a separate electronic system (eDAS 2.0)."],
+    related: [{ label: "Corporate legalization guide", to: "/blog/corporate-commercial-document-legalization-nepal" }, EMB, UAE],
+  },
+  {
+    slug: "wes-canada-eca",
+    title: "WES / Canada ECA Support",
+    h1: "WES and Canada ECA document support",
+    metaTitle: "WES Canada ECA Documents From Nepal",
+    description: "Help collecting and sending academic documents for WES and other Canada ECA applications from Nepal.",
+    intro: "We help with the Nepal-side documents. The assessment is done by WES or the organization you choose.",
+    documents: ["WES reference number and required-documents list", "Degree and transcripts", "Passport copy"],
+    steps: ["Share your required-documents list.", "Request transcripts from your institution.", "The institution sends them in the way WES requires.", "Track until WES marks them received."],
+    pitfalls: ["Sending documents yourself when WES requires them from the institution."],
+    related: [{ label: "University certificates", to: "/services/university-certificate" }, MOFA],
+  },
+  {
+    slug: "vfs-attestation-support",
+    title: "VFS Submission Support",
+    h1: "VFS document submission support",
+    metaTitle: "VFS Attestation Support in Nepal",
+    description: "Preparation for document services handled through VFS, such as UAE attestation and Italy's Declaration of Value.",
+    intro: "Apostille Sewa is not VFS Global and is not affiliated with it. We prepare your documents and guide the submission.",
+    documents: ["Original documents", "MOFA attestation where required", "Passport copy", "Application or appointment confirmation"],
+    steps: ["Free check.", "Verification and MOFA attestation.", "Online application or appointment.", "Submission and return."],
+    pitfalls: ["Booking an appointment before the documents are attested."],
+    related: [UAE, { label: "Italy", to: "/destinations/italy" }, MOFA],
+  },
+  {
+    slug: "health-professional-documents",
+    title: "Health Professional Documents",
+    h1: "Nursing and health professional documents for abroad",
+    metaTitle: "Nursing Council Verification Letter Nepal",
+    description: "Nursing Council verification letters, Medical Council good standing and transcripts for health professionals going abroad.",
+    intro: "Foreign regulators usually want proof directly from your council and college.",
+    documents: ["Council registration certificate", "Academic certificates and transcripts", "Passport copy", "The destination regulator's checklist"],
+    steps: ["Share the regulator's checklist.", "Request the council letter and transcripts.", "Attest where required.", "Send as the regulator instructs."],
+    pitfalls: ["Letting a time-limited good standing letter expire."],
+    note: "Nursing Council verification requirements: nnc.org.np/page/verification",
+    related: [{ label: "University certificates", to: "/services/university-certificate" }, MOFA, UAE],
+  },
+];
+
+export function getService(slug: string) {
+  return SERVICES.find((s) => s.slug === slug);
+}

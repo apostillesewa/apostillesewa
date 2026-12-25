@@ -86,7 +86,7 @@ Certified and sworn translations are different tools. One is attested by a Nepal
 
 **Not sure if your document needs a Notary stamp or a Sworn Translator? Send a picture of your document on WhatsApp for free screening.**
 
-* **WhatsApp:** +977 9829997364 | +977 9743208282
+* **WhatsApp:** +977 9827689960 | +977 9743208282
 * **Email:** info@apostillesewa.com | apostillesewa@gmail.com
 
 *Requirements can change. Always confirm the latest checklist with the embassy handling your application.*

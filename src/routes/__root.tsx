@@ -4,11 +4,13 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { GA_ID, listenForContactClicks } from "@/lib/analytics";
+import { SAME_AS, SITE_URL } from "@/lib/contact";
 
 import appCss from "../styles.css?url";
 
@@ -74,8 +76,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Apostille Sewa — Apostille & Embassy Legalization in Nepal" },
-      { name: "description", content: "Nepal's specialized document legalization desk. Fast MOFA attestation, PCC, and European embassy legalization for Poland, Germany, Croatia, Malta, Portugal, Cyprus." },
+      { title: "Apostille Sewa | Document Attestation in Nepal" },
+      { name: "description", content: "Document attestation and embassy legalization from Nepal for the Gulf, Europe and beyond." },
       { name: "author", content: "Apostille Sewa" },
       { name: "theme-color", content: "#2563EB" },
       { property: "og:site_name", content: "Apostille Sewa" },
@@ -87,18 +89,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/svg+xml", href: "/logo.svg" },
     ],
     scripts: [
-      {
-        type: "text/javascript",
-        src: "//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js",
-        async: true,
-      },
+      ...(GA_ID
+        ? [
+            { async: true, src: `https://www.googletagmanager.com/gtag/js?id=${GA_ID}` },
+            { children: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');` },
+          ]
+        : []),
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
+          "@id": `${SITE_URL}/#business`,
           name: "Apostille Sewa",
-          image: "https://apostillesewa.com/logo.svg",
+          logo: `${SITE_URL}/logo.svg`,
+          image: "https://apostillesewa.com/og-image.jpg",
           url: "https://apostillesewa.com",
           telephone: "+9779827689960",
           email: "apostillesewa@gmail.com",
@@ -116,34 +121,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               closes: "18:00",
             },
           ],
-          sameAs: [],
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          serviceType: "Document Legalization & Apostille",
-          provider: { "@type": "LocalBusiness", name: "Apostille Sewa" },
-          areaServed: [
-            { "@type": "Country", name: "Poland" },
-            { "@type": "Country", name: "Germany" },
-            { "@type": "Country", name: "Croatia" },
-            { "@type": "Country", name: "Malta" },
-            { "@type": "Country", name: "Portugal" },
-            { "@type": "Country", name: "Cyprus" },
-          ],
-          hasOfferCatalog: {
-            "@type": "OfferCatalog",
-            name: "Legalization Services",
-            itemListElement: [
-              { "@type": "Offer", itemOffered: { "@type": "Service", name: "MOFA Attestation" } },
-              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Embassy Legalization" } },
-              { "@type": "Offer", itemOffered: { "@type": "Service", name: "PCC Authentication" } },
-              { "@type": "Offer", itemOffered: { "@type": "Service", name: "Document Verification" } },
-            ],
-          },
+          sameAs: SAME_AS,
         }),
       },
     ],
@@ -180,14 +158,32 @@ function RootComponent() {
   );
 }
 
+// Supabase is only needed for sign-in and admin, so other visitors never download it.
 function AuthSync({ router }: { router: ReturnType<typeof useRouter> }) {
   const qc = useQueryClient();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const needsAuth =
+    /^\/(admin|login|signin)/.test(pathname) ||
+    (typeof window !== "undefined" && /access_token=|[?&]code=/.test(window.location.href));
+
+  useEffect(() => listenForContactClicks(), []);
+
   useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(() => {
-      qc.invalidateQueries();
-      router.invalidate();
+    if (!needsAuth) return;
+    let stop: (() => void) | undefined;
+    let cancelled = false;
+    import("@/integrations/supabase/client").then(({ supabase }) => {
+      if (cancelled) return;
+      const { data } = supabase.auth.onAuthStateChange(() => {
+        qc.invalidateQueries();
+        router.invalidate();
+      });
+      stop = () => data.subscription.unsubscribe();
     });
-    return () => subscription.unsubscribe();
-  }, [qc, router]);
+    return () => {
+      cancelled = true;
+      stop?.();
+    };
+  }, [needsAuth, qc, router]);
   return null;
 }

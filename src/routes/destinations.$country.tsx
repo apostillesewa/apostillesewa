@@ -3,9 +3,14 @@ import { useState } from "react";
 import { Header } from "@/components/site/Header";
 import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
 import { Footer } from "@/components/site/Footer";
-import { getCountry, relatedPostsFor } from "@/lib/countries";
+import { getCountry, processWord, GENERAL_STEPS } from "@/lib/countries";
+import { relatedPostsFor } from "@/lib/related";
+import { videosFor } from "@/lib/videos";
+import { breadcrumbs, pageMeta, pageTitle } from "@/lib/seo";
+import { PostLinks, VideoStrip, WhatsAppButton } from "@/components/site/Shared";
+import { MobileTabBar } from "@/components/site/MobileTabBar";
 import { Flag } from "@/components/site/Flag";
-import { ArrowLeft, CheckCircle2, Clock, FileText, Stamp, Building2, Send, ArrowRight, MessageCircle, ChevronDown } from "lucide-react";
+import { ArrowLeft, CheckCircle2, ArrowRight, MessageCircle, ChevronDown } from "lucide-react";
 
 const DOC_TYPES = [
   "Academic Degree / Transcript",
@@ -14,71 +19,50 @@ const DOC_TYPES = [
   "Commercial Invoice",
 ];
 
-import { WHATSAPP_NUMBER, SITE_URL } from "@/lib/contact";
+import { WHATSAPP_NUMBER } from "@/lib/contact";
 import { submitInquiry } from "@/lib/inquiries.functions";
-
-const CHECKLIST: Record<string, { step: string; detail: string; icon: typeof Stamp }[]> = {
-  default: [
-    { step: "Notary Verification", detail: "Original document notarized by Nepali Notary Public", icon: FileText },
-    { step: "MOFA Attestation", detail: "Stamped by the Consular Department, Ministry of Foreign Affairs", icon: Stamp },
-    { step: "Embassy Submission", detail: "Filed at the destination European embassy in Kathmandu/Delhi", icon: Building2 },
-    { step: "Final Legalization", detail: "Receive embassy-legalized originals + secure digital scan", icon: CheckCircle2 },
-  ],
-};
 
 export const Route = createFileRoute("/destinations/$country")({
   loader: ({ params }) => {
     const country = getCountry(params.country);
     if (!country) throw notFound();
-    return { country, related: relatedPostsFor(country) };
+    return { country, related: relatedPostsFor(country), videos: videosFor("countries", country.slug) };
   },
-  head: ({ loaderData, params }) => ({
-    meta: [
-      { title: `Apostille & Embassy Legalization for ${loaderData?.country.name} in Nepal` },
-      {
-        name: "description",
-        content: `Step-by-step MOFA, notary, and embassy legalization for ${loaderData?.country.name}. Trusted by Nepali applicants for work and student visas.`,
-      },
-      { property: "og:title", content: `${loaderData?.country.name} Document Legalization — Apostille Sewa` },
-      { property: "og:description", content: `Step-by-step MOFA + embassy legalization for ${loaderData?.country.name}.` },
-      { property: "og:url", content: `${SITE_URL}/destinations/${params.country}` },
-      { property: "og:type", content: "article" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/destinations/${params.country}` }],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-            { "@type": "ListItem", position: 2, name: "Destinations", item: `${SITE_URL}/destinations` },
-            { "@type": "ListItem", position: 3, name: loaderData?.country.name, item: `${SITE_URL}/destinations/${params.country}` },
-          ],
-        }),
-      },
-    ],
-  }),
+  head: ({ loaderData, params }) => {
+    const c = loaderData?.country;
+    if (!c) return {};
+    const word = processWord(c);
+    const path = `/destinations/${params.country}`;
+    const long = `${c.name} Document ${word[0].toUpperCase()}${word.slice(1)} from Nepal`;
+    return {
+      ...pageMeta(
+        pageTitle(long),
+        `Steps, documents and guides for ${c.name} document ${word} from Nepal. Send a photo on WhatsApp for a free check.`,
+        path,
+      ),
+      scripts: [breadcrumbs([["Home", "/"], ["Destinations", "/destinations"], [c.name, path]])],
+    };
+  },
   component: CountryPage,
 });
 
 function CountryPage() {
-  const { country, related } = Route.useLoaderData();
-  const checklist = CHECKLIST.default;
+  const { country, related, videos } = Route.useLoaderData();
+  const checklist = country.steps ?? GENERAL_STEPS;
+  const word = processWord(country);
+  const message = `Hi Apostille Sewa, I need documents for ${country.name}. Document: ___`;
   const [submitted, setSubmitted] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [docType, setDocType] = useState("");
 
   const waMessage = encodeURIComponent(
-    `Hi Apostille Sewa, I just reserved a ${country.name} legalization slot.\n\n• Name: ${name}\n• Document: ${docType || "To be confirmed"}\n• Destination: ${country.name}\n\nPlease confirm the next steps.`,
+    `Hi Apostille Sewa, I would like a ${country.name} quote.\n\n• Name: ${name}\n• Document: ${docType || "To be confirmed"}\n• Destination: ${country.name}\n\nPlease confirm the next steps.`,
   );
   const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage}`;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pb-16 lg:pb-0">
       <Header />
       <main>
         <section className="border-b border-border bg-[var(--surface)]">
@@ -95,10 +79,13 @@ function CountryPage() {
                   Country Hub
                 </span>
                 <h1 className="mt-1 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                  Apostille &amp; Embassy Legalization for {country.name} in Nepal
+                  {country.name} document {word} from Nepal
                 </h1>
                 <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{country.note}</p>
               </div>
+            </div>
+            <div className="mt-5">
+              <WhatsAppButton message={message} page={`hub:${country.slug}`} service={country.slug} />
             </div>
           </div>
         </section>
@@ -107,10 +94,20 @@ function CountryPage() {
           <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
             <div>
               <h2 className="text-2xl font-bold tracking-tight text-foreground">
-                Required Processing Steps for {country.name}
+                Steps for {country.name}
               </h2>
               <p className="mt-2 text-sm text-muted-foreground">
-                Embassy-specific checklist verified against current {country.name} consular requirements.
+                {country.source ? (
+                  <>
+                    Based on the{" "}
+                    <a href={country.source.url} target="_blank" rel="noreferrer" className="text-primary underline">
+                      {country.source.label}
+                    </a>
+                    , checked {country.source.checked}. Rules change, so we confirm again for your file.
+                  </>
+                ) : (
+                  "This is the general route. We confirm the exact steps for your document and visa type before you pay."
+                )}
               </p>
 
               <ol className="mt-8 space-y-4">
@@ -120,14 +117,13 @@ function CountryPage() {
                     className="flex gap-4 rounded-2xl border border-border bg-card p-5 shadow-elegant"
                   >
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                      <c.icon className="h-5 w-5" />
+                      <span className="text-sm font-bold">{i + 1}</span>
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
                           Step {i + 1}
                         </span>
-                        <CheckCircle2 className="h-3.5 w-3.5 text-success" />
                       </div>
                       <h3 className="mt-0.5 text-base font-semibold text-foreground">{c.step}</h3>
                       <p className="mt-1 text-sm text-muted-foreground">{c.detail}</p>
@@ -136,43 +132,22 @@ function CountryPage() {
                 ))}
               </ol>
 
-              {related.length > 0 && (
-                <div className="mt-12">
-                  <h2 className="text-xl font-bold tracking-tight text-foreground">
-                    {country.name} Legalization Guides
-                  </h2>
-                  <ul className="mt-5 space-y-3">
-                    {related.map((p) => (
-                      <li key={p.slug}>
-                        <Link
-                          to="/blog/$slug"
-                          params={{ slug: p.slug }}
-                          className="block rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/30"
-                        >
-                          <span className="font-semibold text-foreground">{p.title}</span>
-                          {p.excerpt && <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{p.excerpt}</p>}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+              <VideoStrip videos={videos} />
+              <PostLinks title={`${country.name} guides`} posts={related} />
+
+              <div className="mt-10 flex flex-wrap gap-4 text-sm font-semibold text-primary">
+                <Link to="/services/$slug" params={{ slug: "mofa-attestation" }} className="underline">MOFA attestation</Link>
+                <Link to="/services/$slug" params={{ slug: "pcc-authentication" }} className="underline">Police clearance</Link>
+                <Link to="/services/$slug" params={{ slug: "attestation-from-abroad" }} className="underline">Apply from abroad</Link>
+              </div>
             </div>
 
             <aside className="lg:sticky lg:top-24 lg:self-start">
               <div className="rounded-2xl border border-border bg-card p-6 shadow-card">
                 {!submitted ? (
                   <>
-                    <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-success">
-                      <Clock className="h-3.5 w-3.5" /> Current Turnaround
-                    </div>
-                    <div className="mt-3 text-3xl font-bold text-foreground">9–12 Days</div>
-                    <p className="text-xs text-muted-foreground">End-to-end from notary to embassy</p>
-
-                    <div className="mt-4 rounded-lg border border-primary/15 bg-primary/5 p-3 text-[11px] leading-relaxed text-foreground/80">
-                      <strong className="text-foreground">Contact us for latest pricing</strong> —
-                      rates fluctuate based on Delhi transit schedules and changing embassy fee mandates.
-                    </div>
+                    <h2 className="text-lg font-bold text-foreground">Prefer a call back?</h2>
+                    <p className="text-sm text-muted-foreground">Leave your number. Cost and timing are confirmed for your file.</p>
 
                     <form
                       onSubmit={async (e) => {
@@ -183,7 +158,7 @@ function CountryPage() {
                               name,
                               phone,
                               country: country.name,
-                              message: `Reserved ${country.name} slot. Document: ${docType || "To be confirmed"}`,
+                              message: `Quote request for ${country.name}. Document: ${docType || "To be confirmed"}`,
                               source: "country",
                             },
                           });
@@ -229,11 +204,8 @@ function CountryPage() {
 
                       <button className="flex w-full items-center justify-center gap-2 rounded-lg bg-success py-3 text-sm font-semibold text-success-foreground shadow-elegant transition-all hover:-translate-y-0.5 hover:bg-success/92">
                         <MessageCircle className="h-4 w-4" />
-                        Request Instant Pricing Quote via WhatsApp
+                        Request a quote
                       </button>
-                      <p className="flex items-center justify-center gap-1 text-center text-[11px] text-muted-foreground">
-                        <Send className="h-3 w-3" /> Routed to {country.name} desk within 3 minutes
-                      </p>
                     </form>
                   </>
                 ) : (
@@ -244,9 +216,9 @@ function CountryPage() {
                         <CheckCircle2 className="h-8 w-8" strokeWidth={2.4} />
                       </div>
                     </div>
-                    <h4 className="text-lg font-bold text-foreground">Slot reserved</h4>
+                    <h4 className="text-lg font-bold text-foreground">Details received</h4>
                     <p className="max-w-xs text-sm text-muted-foreground">
-                      Lock it in directly with your {country.name} caseworker on WhatsApp.
+                      Continue on WhatsApp to send your document photo.
                     </p>
                     <a
                       href={waUrl}
@@ -266,7 +238,8 @@ function CountryPage() {
         </section>
       </main>
       <Footer />
-      <FloatingWhatsApp />
+      <FloatingWhatsApp waMessage={message} />
+      <MobileTabBar waMessage={message} />
     </div>
   );
 }

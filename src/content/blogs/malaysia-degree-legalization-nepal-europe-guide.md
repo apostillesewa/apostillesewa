@@ -48,7 +48,7 @@ To bridge the Malaysian government authentication with Nepal’s official record
 ### Step 4: Nepal Ministry of Education (MOE) & Equivalence Approval
 With your degree certified by the Malaysian authorities and diplomatic channels, bring the documents back to Kathmandu:
 - **MOE Verification:** Submit your transcripts and certificates to the Ministry of Education, Science and Technology (Sanothimi, Bhaktapur) for local academic verification.
-- **TU Equivalence Certificate (If Required):** If applying for public university admissions or civil services in Europe, obtain an official Academic Equivalence Certificate from **Tribhuvan University (TU) Curriculum Development Centre**.
+- **Equivalence certificate (if required):** New applications for degree equivalence are now handled by the [University Grants Commission](https://ugcequivalence.edu.np), not Tribhuvan University.
 
 ### Step 5: Nepal MOFA QR-Attestation (Kathmandu)
 Upload your verified documents to the **Department of Consular Services (NEATS portal)** in Tripureshwor, Kathmandu. Once verified, attend your physical slot to receive the official QR-coded Nepal MoFA authentication sticker.
@@ -84,7 +84,7 @@ Now your document is ready for your destination country:
 Managing multi-country legalizations between Putrajaya, Kuala Lumpur, Kathmandu, and foreign embassies in New Delhi or Europe can be overwhelming and costly if you try to travel or ship documents blindly. **Apostille Sewa** provides end-to-end remote management:
 
 - **Direct Handling in Malaysia:** In-person submission and pickup at MOHE Putrajaya and Wisma Putra (MOFA Malaysia) without requiring you to fly to Kuala Lumpur.
-- **Nepal MOE & TU Equivalence Guidance:** Assistance with Ministry of Education verification and Tribhuvan University equivalence processing in Kathmandu.
+- **Nepal MOE & UGC Equivalence Guidance:** Assistance with Ministry of Education verification and UGC equivalence processing in Kathmandu.
 - **Nepal MOFA Online Slot & QR Processing:** Full handling of NEATS online registration and physical QR-sticker collection at Tripureshwor MOFA counters.
 - **Diplomatic Courier & Embassy Submission:** Secure, insured transit for embassy legalizations (Austria, Italy, Germany, etc.) in New Delhi or Kathmandu.
 - **Express International Delivery:** Doorstep delivery of your fully superlegalized degree anywhere in Nepal or directly to your international address.
@@ -98,7 +98,6 @@ Don't let complex cross-border paperwork delay your European study dreams. Ensur
 **Contact Apostille Sewa today for a free document review:**
 
 - 📱 **WhatsApp:** [+977 982-7689960](https://wa.me/9779827689960)
-- 📱 **WhatsApp:** [+977 982-9997364](https://wa.me/9779829997364)
 - 📧 **Email:** [apostillesewa@gmail.com](mailto:apostillesewa@gmail.com)
 - 🌐 **Website:** [www.apostillesewa.com](https://www.apostillesewa.com)
 

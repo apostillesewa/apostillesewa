@@ -19,9 +19,11 @@ import { Route as ContactUsRouteImport } from './routes/contact-us'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as VideosIndexRouteImport } from './routes/videos.index'
 import { Route as NrnDeskIndexRouteImport } from './routes/nrn-desk.index'
 import { Route as DestinationsIndexRouteImport } from './routes/destinations.index'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as VideosSlugRouteImport } from './routes/videos.$slug'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as NrnDeskServiceRouteImport } from './routes/nrn-desk.$service'
 import { Route as DestinationsCountryRouteImport } from './routes/destinations.$country'
@@ -78,6 +80,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VideosIndexRoute = VideosIndexRouteImport.update({
+  id: '/videos/',
+  path: '/videos/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NrnDeskIndexRoute = NrnDeskIndexRouteImport.update({
   id: '/nrn-desk/',
   path: '/nrn-desk/',
@@ -91,6 +98,11 @@ const DestinationsIndexRoute = DestinationsIndexRouteImport.update({
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VideosSlugRoute = VideosSlugRouteImport.update({
+  id: '/videos/$slug',
+  path: '/videos/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesSlugRoute = ServicesSlugRouteImport.update({
@@ -140,9 +152,11 @@ export interface FileRoutesByFullPath {
   '/destinations/$country': typeof DestinationsCountryRoute
   '/nrn-desk/$service': typeof NrnDeskServiceRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/videos/$slug': typeof VideosSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/destinations/': typeof DestinationsIndexRoute
   '/nrn-desk/': typeof NrnDeskIndexRoute
+  '/videos/': typeof VideosIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -160,9 +174,11 @@ export interface FileRoutesByTo {
   '/destinations/$country': typeof DestinationsCountryRoute
   '/nrn-desk/$service': typeof NrnDeskServiceRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/videos/$slug': typeof VideosSlugRoute
   '/blog': typeof BlogIndexRoute
   '/destinations': typeof DestinationsIndexRoute
   '/nrn-desk': typeof NrnDeskIndexRoute
+  '/videos': typeof VideosIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -182,9 +198,11 @@ export interface FileRoutesById {
   '/destinations/$country': typeof DestinationsCountryRoute
   '/nrn-desk/$service': typeof NrnDeskServiceRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/videos/$slug': typeof VideosSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/destinations/': typeof DestinationsIndexRoute
   '/nrn-desk/': typeof NrnDeskIndexRoute
+  '/videos/': typeof VideosIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -204,9 +222,11 @@ export interface FileRouteTypes {
     | '/destinations/$country'
     | '/nrn-desk/$service'
     | '/services/$slug'
+    | '/videos/$slug'
     | '/blog/'
     | '/destinations/'
     | '/nrn-desk/'
+    | '/videos/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -224,9 +244,11 @@ export interface FileRouteTypes {
     | '/destinations/$country'
     | '/nrn-desk/$service'
     | '/services/$slug'
+    | '/videos/$slug'
     | '/blog'
     | '/destinations'
     | '/nrn-desk'
+    | '/videos'
   id:
     | '__root__'
     | '/'
@@ -245,9 +267,11 @@ export interface FileRouteTypes {
     | '/destinations/$country'
     | '/nrn-desk/$service'
     | '/services/$slug'
+    | '/videos/$slug'
     | '/blog/'
     | '/destinations/'
     | '/nrn-desk/'
+    | '/videos/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -266,9 +290,11 @@ export interface RootRouteChildren {
   DestinationsCountryRoute: typeof DestinationsCountryRoute
   NrnDeskServiceRoute: typeof NrnDeskServiceRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
+  VideosSlugRoute: typeof VideosSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   DestinationsIndexRoute: typeof DestinationsIndexRoute
   NrnDeskIndexRoute: typeof NrnDeskIndexRoute
+  VideosIndexRoute: typeof VideosIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -343,6 +369,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/videos/': {
+      id: '/videos/'
+      path: '/videos'
+      fullPath: '/videos/'
+      preLoaderRoute: typeof VideosIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/nrn-desk/': {
       id: '/nrn-desk/'
       path: '/nrn-desk'
@@ -362,6 +395,13 @@ declare module '@tanstack/react-router' {
       path: '/blog'
       fullPath: '/blog/'
       preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/videos/$slug': {
+      id: '/videos/$slug'
+      path: '/videos/$slug'
+      fullPath: '/videos/$slug'
+      preLoaderRoute: typeof VideosSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/$slug': {
@@ -437,9 +477,11 @@ const rootRouteChildren: RootRouteChildren = {
   DestinationsCountryRoute: DestinationsCountryRoute,
   NrnDeskServiceRoute: NrnDeskServiceRoute,
   ServicesSlugRoute: ServicesSlugRoute,
+  VideosSlugRoute: VideosSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   DestinationsIndexRoute: DestinationsIndexRoute,
   NrnDeskIndexRoute: NrnDeskIndexRoute,
+  VideosIndexRoute: VideosIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

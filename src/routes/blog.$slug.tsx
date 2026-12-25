@@ -1,6 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { marked } from "marked";
-import DOMPurify from "isomorphic-dompurify";
+import { renderMarkdown } from "@/lib/markdown";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
@@ -8,34 +7,38 @@ import { MobileTabBar } from "@/components/site/MobileTabBar";
 import { ArrowLeft, Calendar, Tag } from "lucide-react";
 import { SITE_URL } from "@/lib/contact";
 import { getPublishedPostBundled } from "@/lib/blog-bundled";
+import { countryForPost, relatedToPost, serviceForPost } from "@/lib/related";
+import { breadcrumbs, jsonLd, pageMeta, pageTitle } from "@/lib/seo";
+import { PostLinks, WhatsAppButton } from "@/components/site/Shared";
 
 export const Route = createFileRoute("/blog/$slug")({
-  loader: ({ params }) => {
-    try {
-      const post = getPublishedPostBundled(params.slug);
-      if (!post) throw notFound();
-      return { post };
-    } catch (err) {
-      if ((err as { routerCode?: string })?.routerCode) throw err;
-      console.error(`[blog.$slug] failed to load "${params.slug}"`, err);
-      throw notFound();
-    }
+  loader: async ({ params }) => {
+    const post = await getPublishedPostBundled(params.slug);
+    if (!post) throw notFound();
+    return { post };
   },
   head: ({ loaderData }) => {
     const p = loaderData?.post;
-    const title = p ? `${p.title} — Apostille Sewa` : "Insight — Apostille Sewa";
-    const desc = p?.excerpt ?? "Read the latest legalization briefing from Apostille Sewa.";
-    const url = p ? `${SITE_URL}/blog/${p.slug}` : `${SITE_URL}/blog`;
+    if (!p) return {};
+    const path = `/blog/${p.slug}`;
+    const full = p.excerpt ?? "Legalization briefing from Apostille Sewa.";
+    const desc = full.length > 160 ? `${full.slice(0, 157).replace(/\s+\S*$/, "")}...` : full;
+    const service = serviceForPost(p.slug);
     return {
-      meta: [
-        { title },
-        { name: "description", content: desc },
-        { property: "og:title", content: title },
-        { property: "og:description", content: desc },
-        { property: "og:url", content: url },
-        { property: "og:type", content: "article" },
+      ...pageMeta(pageTitle(p.title), desc, path, "article"),
+      scripts: [
+        jsonLd({
+          "@type": "BlogPosting",
+          headline: p.title.slice(0, 110),
+          description: desc,
+          datePublished: p.date ?? undefined,
+          mainEntityOfPage: `${SITE_URL}${path}`,
+          image: p.cover_image_url ?? `${SITE_URL}/og-image.jpg`,
+          author: { "@id": `${SITE_URL}/#business` },
+          publisher: { "@id": `${SITE_URL}/#business` },
+        }),
+        breadcrumbs([["Home", "/"], [service.title, `/services/${service.slug}`], [p.title, path]]),
       ],
-      links: [{ rel: "canonical", href: url }],
     };
   },
   notFoundComponent: () => (
@@ -59,14 +62,12 @@ export const Route = createFileRoute("/blog/$slug")({
   component: PostPage,
 });
 
-function renderMarkdown(md: string): string {
-  const raw = marked.parse(md ?? "", { async: false, gfm: true, breaks: true }) as string;
-  return DOMPurify.sanitize(raw);
-}
-
 function PostPage() {
   const { post } = Route.useLoaderData();
   const html = renderMarkdown(post.body || "");
+  const service = serviceForPost(post.slug);
+  const country = countryForPost(post.slug);
+  const message = `Hi Apostille Sewa, I read "${post.title}" and want a free document check.`;
 
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
@@ -104,11 +105,30 @@ function PostPage() {
           </p>
         )}
 
+        <p className="mt-6 rounded-xl border border-border bg-[var(--surface)] p-4 text-sm text-foreground">
+          {country && (
+            <>
+              <Link to="/destinations/$country" params={{ country: country.slug }} className="font-semibold text-primary underline">
+                {country.name} documents: steps and guides
+              </Link>
+              {" · "}
+            </>
+          )}
+          <Link to="/services/$slug" params={{ slug: service.slug }} className="font-semibold text-primary underline">
+            {service.title}
+          </Link>
+        </p>
+
         <div
           className="post-body mt-10 text-base leading-relaxed"
           style={{ color: "#111827" }}
           dangerouslySetInnerHTML={{ __html: html }}
         />
+
+        <div className="mt-10">
+          <WhatsAppButton message={message} page={`blog:${post.slug}`} service={service.slug} />
+        </div>
+        <PostLinks title="Related guides" posts={relatedToPost(post.slug)} />
 
         {post.tags && post.tags.length > 0 && (
           <div className="mt-10 flex flex-wrap gap-1.5 border-t border-border pt-6">
@@ -119,8 +139,8 @@ function PostPage() {
         )}
       </article>
       <Footer />
-      <FloatingWhatsApp />
-      <MobileTabBar />
+      <FloatingWhatsApp waMessage={message} />
+      <MobileTabBar waMessage={message} />
 
       <style>{`
         .post-body h1, .post-body h2, .post-body h3, .post-body h4 {

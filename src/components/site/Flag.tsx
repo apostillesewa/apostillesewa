@@ -1,3 +1,7 @@
+import AE from "country-flag-icons/react/3x2/AE";
+import KW from "country-flag-icons/react/3x2/KW";
+import QA from "country-flag-icons/react/3x2/QA";
+import SA from "country-flag-icons/react/3x2/SA";
 import AT from "country-flag-icons/react/3x2/AT";
 import BE from "country-flag-icons/react/3x2/BE";
 import BG from "country-flag-icons/react/3x2/BG";
@@ -32,7 +36,7 @@ import SI from "country-flag-icons/react/3x2/SI";
 import SK from "country-flag-icons/react/3x2/SK";
 
 const MAP = {
-  AT, BE, BG, CH, CY, CZ, DE, DK, EE, ES, FI, FR, GB, GR, HR, HU,
+  AE, KW, QA, SA, AT, BE, BG, CH, CY, CZ, DE, DK, EE, ES, FI, FR, GB, GR, HR, HU,
   IE, IS, IT, LI, LT, LU, LV, MT, NL, NO, PL, PT, RO, SE, SI, SK,
 } as const;
 

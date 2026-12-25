@@ -59,5 +59,5 @@ Don't let a missing or damaged document delay your TRC, work visa, or university
 **Contact us today for a free document review:**
 
 - 📱 WhatsApp: [+977 982-7689960](https://wa.me/9779827689960)
-- 📱 WhatsApp: [+977 982-9997364](https://wa.me/9779827689960)
+- 📱 WhatsApp: [+977 982-768-9960](https://wa.me/9779827689960)
 - 📧 Email: [apostillesewa@gmail.com](mailto:apostillesewa@gmail.com)

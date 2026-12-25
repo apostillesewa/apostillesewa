@@ -1,18 +1,30 @@
-import { useEffect } from "react";
-import { Star, ShieldCheck, FileCheck2 } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { MessageCircle, MapPin, Clock, FileCheck2 } from "lucide-react";
+import { buildWhatsAppUrl, GENERAL_WA_MESSAGE } from "@/lib/contact";
+import { waTrackProps } from "@/lib/whatsapp-track";
 import { PathFinder } from "./PathFinder";
 
 const FEATURABLE_SRC = "https://featurable.com/assets/bundle.js";
 
 export function Hero() {
+  const reviewsRef = useRef<HTMLDivElement>(null);
+
+  // Load the reviews widget only when it is about to be seen.
   useEffect(() => {
-    if (!document.querySelector(`script[src="${FEATURABLE_SRC}"]`)) {
+    const el = reviewsRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      if (document.querySelector(`script[src="${FEATURABLE_SRC}"]`)) return;
       const script = document.createElement("script");
       script.src = FEATURABLE_SRC;
       script.defer = true;
       script.charset = "UTF-8";
       document.body.appendChild(script);
-    }
+    }, { rootMargin: "100px" });
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   return (
@@ -40,43 +52,52 @@ export function Hero() {
             "radial-gradient(circle at 78% 45%, rgba(37,99,235,0.10), transparent 55%), radial-gradient(circle at 12% 10%, rgba(37,99,235,0.04), transparent 50%), radial-gradient(circle at 100% 100%, rgba(16,185,129,0.05), transparent 55%)",
         }}
       />
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-28">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-8 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-24">
         <div className="flex flex-col justify-center">
-          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-success/20 bg-success/8 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-success">
-            <Star className="h-3.5 w-3.5 fill-current" />
-            100% Verification &amp; Acceptance Guarantee
-          </span>
-
-          <h1 className="mt-6 text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem]">
-            Fast, Legally Secured{" "}
-            <span className="text-primary">Apostille &amp; Embassy Legalization</span> in Nepal.
+          <h1 className="text-3xl font-bold leading-[1.12] tracking-tight text-foreground sm:text-5xl">
+            Document attestation and{" "}
+            <span className="text-primary">embassy legalization</span> in Nepal
           </h1>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-[17px]">
-            Skip the lines and avoid costly document rejections. We expertly manage your MOFA
-            attestation, Police Clearance Certificates (PCC), and European embassy submissions
-            from Kathmandu.
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
+            For the UAE, Gulf, Europe, Japan and more. We check your document free, then handle
+            Ministry of Education, MOFA and embassy steps.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border pt-6">
-            <TrustBadge icon={<Star className="h-4 w-4 fill-current text-amber-500" />} label="4.9/5 Google Rating" />
-            <TrustBadge icon={<FileCheck2 className="h-4 w-4 text-primary" />} label="8,500+ Legalized Documents" />
-            <TrustBadge icon={<ShieldCheck className="h-4 w-4 text-success" />} label="Error-Free Processing Guarantee" />
+          <a
+            href={buildWhatsAppUrl(GENERAL_WA_MESSAGE)}
+            target="_blank"
+            rel="noreferrer"
+            {...waTrackProps("home-hero", "free-check")}
+            className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-success px-6 py-4 text-base font-bold text-success-foreground shadow-elegant sm:w-fit"
+          >
+            <MessageCircle className="h-5 w-5" /> Send a photo for a free check
+          </a>
+          <p className="mt-2 text-sm text-muted-foreground" lang="ne">
+            कागजातको फोटो WhatsApp गर्नुहोस्, निःशुल्क जाँच
+          </p>
+          <a href="#path-finder" className="mt-3 text-sm font-semibold text-primary underline">
+            See the steps for my country
+          </a>
+
+          <p className="mt-6 rounded-lg border border-border bg-[var(--surface)] p-3 text-sm text-foreground/80">
+            Asked for an "apostille"? Nepal does not issue one. We tell you what is accepted instead.
+          </p>
+
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-border pt-5">
+            <TrustBadge icon={<MapPin className="h-4 w-4 text-primary" />} label="Kathmandu office" />
+            <TrustBadge icon={<Clock className="h-4 w-4 text-primary" />} label="Sun–Fri, 9 AM – 6 PM" />
+            <TrustBadge icon={<FileCheck2 className="h-4 w-4 text-success" />} label="Scan sent before originals" />
           </div>
         </div>
 
-        <div className="lg:pl-4">
+        <div id="path-finder" className="scroll-mt-24 lg:pl-4">
           <PathFinder />
-          </div>
-
-          {/* Featurable reviews widget */}
-          <div className="mt-6 max-w-xl">
-            <div
-              id="featurable-6136dad8-628a-4922-b8e3-72af38c79bac"
-              data-featurable-async
-            />
+          <div ref={reviewsRef} className="mt-6 min-h-[120px] max-w-xl">
+            <div id="featurable-6136dad8-628a-4922-b8e3-72af38c79bac" data-featurable-async />
           </div>
         </div>
+      </div>
     </section>
   );
 }

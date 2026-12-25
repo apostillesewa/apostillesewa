@@ -56,10 +56,9 @@ Navigating government counters in Kathmandu, line ministries, diplomatic courier
 
 ## Conclusion & Call to Action
 
-Don't let missing ministry seals, embassy rejections, or expired police clearance certificates delay your move to Croatia. Ensure your academic and background credentials are 100% compliant before booking your visa appointment.
+Don't let missing ministry seals, embassy rejections, or expired police clearance certificates delay your move to Croatia. Ensure your academic and background credentials are complete and consistent before booking your visa appointment.
 
 **Contact us today for a free document review:**
 
 - 📱 WhatsApp: [+977 982-7689960](https://wa.me/9779827689960)
-- 📱 WhatsApp: [+977 982-9997364](https://wa.me/9779829997364)
 - 📧 Email: [apostillesewa@gmail.com](mailto:apostillesewa@gmail.com)

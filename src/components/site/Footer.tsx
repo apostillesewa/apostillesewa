@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Mail, Phone, MapPin, CheckCircle2, Loader2, ArrowRight } from "lucide-react";
 import { LogoMark } from "./Logo";
 import { PHONE_DISPLAY, PHONE_E164, EMAIL, ADDRESS_LINE } from "@/lib/contact";
@@ -9,6 +9,27 @@ import { listPublishedPostsBundled } from "@/lib/blog-bundled";
 
 export function Footer() {
   const latest = listPublishedPostsBundled().slice(0, 3);
+  const trustRef = useRef<HTMLDivElement>(null);
+
+  // Load Trustpilot only when the footer comes into view.
+  useEffect(() => {
+    const el = trustRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      const w = window as Window & { Trustpilot?: { loadFromElement(e: Element, force: boolean): void } };
+      if (w.Trustpilot) return w.Trustpilot.loadFromElement(el, true);
+      if (document.querySelector("script[data-trustpilot]")) return;
+      const script = document.createElement("script");
+      script.src = "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js";
+      script.async = true;
+      script.dataset.trustpilot = "1";
+      document.body.appendChild(script);
+    }, { rootMargin: "200px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
     <footer className="border-t border-border bg-background">
       <div className="mx-auto max-w-7xl px-6 py-14">
@@ -35,17 +56,23 @@ export function Footer() {
               { label: "Embassy Legalization", to: "/services/embassy-legalization" },
               { label: "PCC Authentication", to: "/services/pcc-authentication" },
               { label: "Document Verification", to: "/services/document-verification" },
+              { label: "Attest From Abroad", to: "/services/attestation-from-abroad" },
+              { label: "MEA Apostille (India)", to: "/services/mea-apostille-india" },
+              { label: "Commercial Documents", to: "/services/commercial-document-legalization" },
+              { label: "Degree Equivalence", to: "/services/degree-equivalence" },
             ]}
           />
           <FooterCol
             title="Destinations"
             items={[
+              { label: "UAE", to: "/destinations/uae" },
+              { label: "Saudi Arabia", to: "/destinations/saudi-arabia" },
+              { label: "Qatar", to: "/destinations/qatar" },
               { label: "Poland", to: "/destinations/poland" },
               { label: "Germany", to: "/destinations/germany" },
               { label: "Croatia", to: "/destinations/croatia" },
-              { label: "Malta", to: "/destinations/malta" },
               { label: "Portugal", to: "/destinations/portugal" },
-              { label: "Cyprus", to: "/destinations/cyprus" },
+              { label: "Italy", to: "/destinations/italy" },
               { label: "All destinations →", to: "/destinations" },
             ]}
           />
@@ -106,6 +133,7 @@ export function Footer() {
         <div className="mt-12 border-t border-border py-6">
           <div className="mx-auto flex max-w-xl justify-center px-4">
             <div
+              ref={trustRef}
               className="trustpilot-widget w-full overflow-hidden"
               data-locale="en-US"
               data-template-id="56278e9abfbbba0bdcd568bc"

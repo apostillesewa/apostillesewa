@@ -7,8 +7,8 @@ import { Flag } from "@/components/site/Flag";
 import { COUNTRIES, type Country } from "@/lib/countries";
 import { SITE_URL } from "@/lib/contact";
 
-const TITLE = "Destination Hubs — Document Legalization for Europe & UK | Apostille Sewa";
-const DESC = `MOFA attestation, PCC, and embassy legalization from Nepal for ${COUNTRIES.length} countries including Poland, Germany, Croatia, Malta, Portugal and more.`;
+const TITLE = "Attestation by Country: Gulf, Europe & UK | Apostille Sewa";
+const DESC = `MOFA attestation, PCC, and embassy legalization from Nepal for ${COUNTRIES.length} countries including the UAE, Saudi Arabia, Qatar, Poland, Croatia and Portugal.`;
 
 export const Route = createFileRoute("/destinations/")({
   head: () => ({
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/destinations/")({
   component: DestinationsPage,
 });
 
-const REGIONS: Country["region"][] = ["Schengen", "EU (non-Schengen)", "Non-EU"];
+const REGIONS: Country["region"][] = ["Gulf", "Schengen", "EU (non-Schengen)", "Non-EU"];
 
 function DestinationsPage() {
   return (
@@ -37,7 +37,7 @@ function DestinationsPage() {
           <div className="mx-auto max-w-7xl px-6 py-14">
             <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary">Country Hubs</span>
             <h1 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Document Legalization by Destination
+              Attestation and legalization by destination
             </h1>
             <p className="mt-3 max-w-2xl text-sm text-muted-foreground">{DESC}</p>
           </div>

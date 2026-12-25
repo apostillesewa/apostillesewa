@@ -1,4 +1,4 @@
-import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
   MessageCircle,
@@ -13,17 +13,25 @@ import {
   HeartHandshake,
 } from "lucide-react";
 import { Logo } from "./Logo";
-import { WHATSAPP_BASE } from "@/lib/contact";
+import { buildWhatsAppUrl, GENERAL_WA_MESSAGE } from "@/lib/contact";
 import { COUNTRIES } from "@/lib/countries";
 
 type ServiceItem = { label: string; to: string; description: string; icon: typeof Stamp };
 type DestinationItem = { label: string; slug: string };
 
 const SERVICES: ServiceItem[] = [
-  { label: "MOFA Attestation", to: "/services/mofa-attestation", description: "Ministry of Foreign Affairs stamping", icon: Stamp },
-  { label: "Embassy Legalization", to: "/services/embassy-legalization", description: "Direct European consular filing", icon: Building2 },
-  { label: "PCC Authentication", to: "/services/pcc-authentication", description: "Police Clearance verification", icon: ShieldCheck },
-  { label: "Document Verification", to: "/services/document-verification", description: "Pre-submission integrity check", icon: FileCheck2 },
+  { label: "MOFA Attestation", to: "/services/mofa-attestation", description: "Foreign Ministry attestation", icon: Stamp },
+  { label: "Embassy Legalization", to: "/services/embassy-legalization", description: "Embassy and consulate filing", icon: Building2 },
+  { label: "PCC Authentication", to: "/services/pcc-authentication", description: "Police clearance for visas", icon: ShieldCheck },
+  { label: "Attest From Abroad", to: "/services/attestation-from-abroad", description: "No need to travel to Nepal", icon: FileSignature },
+  { label: "MEA Apostille (India)", to: "/services/mea-apostille-india", description: "Studied in India", icon: Stamp },
+  { label: "Commercial Documents", to: "/services/commercial-document-legalization", description: "Company and trade papers", icon: Building2 },
+  { label: "Degree Equivalence", to: "/services/degree-equivalence", description: "UGC applications", icon: FileCheck2 },
+  { label: "University Certificates", to: "/services/university-certificate", description: "TU, KU and others", icon: FileCheck2 },
+  { label: "NEB Certificate", to: "/services/neb-certificate", description: "Grade 10 and 12", icon: FileCheck2 },
+  { label: "WES / Canada ECA", to: "/services/wes-canada-eca", description: "Transcript support", icon: FileCheck2 },
+  { label: "Health Professionals", to: "/services/health-professional-documents", description: "Nursing and medical", icon: HeartHandshake },
+  { label: "VFS Support", to: "/services/vfs-attestation-support", description: "Submission preparation", icon: ShieldCheck },
 ];
 
 const NEPALIS_ABROAD: ServiceItem[] = [
@@ -36,7 +44,6 @@ const DESTINATIONS: DestinationItem[] = [
 ];
 
 export function Header() {
-  const navigate = useNavigate();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<"services" | "destinations" | "abroad" | null>(null);
@@ -58,12 +65,6 @@ export function Header() {
     setOpenMenu(null);
   }, [pathname]);
 
-  function go(to: string) {
-    setMobileOpen(false);
-    setOpenMenu(null);
-    navigate({ to });
-  }
-
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
@@ -75,11 +76,11 @@ export function Header() {
             open={openMenu === "services"}
             onToggle={() => setOpenMenu(openMenu === "services" ? null : "services")}
           >
-            <div className="grid w-[28rem] grid-cols-2 gap-1 p-3">
+            <div className="grid w-[34rem] grid-cols-2 gap-1 p-3">
               {SERVICES.map((s) => (
-                <button
+                <Link
                   key={s.to}
-                  onClick={() => go(s.to)}
+                  to={s.to}
                   className="flex items-start gap-3 rounded-lg p-3 text-left transition-colors hover:bg-muted"
                 >
                   <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
@@ -91,7 +92,7 @@ export function Header() {
                       {s.description}
                     </span>
                   </span>
-                </button>
+                </Link>
               ))}
             </div>
           </DropdownButton>
@@ -103,20 +104,21 @@ export function Header() {
           >
             <div className="grid w-56 grid-cols-2 gap-0.5 p-2">
               {DESTINATIONS.map((d) => (
-                <button
+                <Link
                   key={d.slug}
-                  onClick={() => go(`/destinations/${d.slug}`)}
+                  to="/destinations/$country"
+                  params={{ country: d.slug }}
                   className="rounded-md px-3 py-2 text-left text-sm font-medium text-foreground transition-colors hover:bg-muted"
                 >
                   {d.label}
-                </button>
+                </Link>
               ))}
-              <button
-                onClick={() => go("/destinations")}
+              <Link
+                to="/destinations"
                 className="col-span-2 rounded-md px-3 py-2 text-left text-sm font-semibold text-primary transition-colors hover:bg-muted"
               >
                 All destinations →
-              </button>
+              </Link>
             </div>
           </DropdownButton>
 
@@ -127,9 +129,9 @@ export function Header() {
           >
             <div className="grid w-[19rem] grid-cols-1 gap-1 p-3">
               {NEPALIS_ABROAD.map((s) => (
-                <button
+                <Link
                   key={s.to}
-                  onClick={() => go(s.to)}
+                  to={s.to}
                   className="flex items-start gap-3 rounded-lg p-3 text-left transition-colors hover:bg-muted"
                 >
                   <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
@@ -141,7 +143,7 @@ export function Header() {
                       {s.description}
                     </span>
                   </span>
-                </button>
+                </Link>
               ))}
             </div>
           </DropdownButton>
@@ -153,7 +155,7 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <a
-            href={WHATSAPP_BASE}
+            href={buildWhatsAppUrl(GENERAL_WA_MESSAGE)}
             target="_blank"
             rel="noreferrer"
             className="group hidden items-center gap-2.5 rounded-lg bg-foreground px-4 py-2.5 text-sm font-semibold text-background shadow-elegant transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:inline-flex"
@@ -163,7 +165,7 @@ export function Header() {
               <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
             </span>
             <MessageCircle className="h-4 w-4" />
-            <span className="hidden whitespace-nowrap md:inline lg:hidden xl:inline">Chat with an Expert</span>
+            <span className="hidden whitespace-nowrap md:inline lg:hidden xl:inline">Free document check</span>
           </a>
 
           <button
@@ -178,8 +180,9 @@ export function Header() {
       </div>
 
       {/* Mobile sliding menu with accordion */}
-      {mobileOpen && (
-        <div className="border-t border-border bg-background lg:hidden">
+      <div
+        className={`max-h-[80vh] overflow-y-auto border-t border-border bg-background lg:hidden ${mobileOpen ? "block" : "hidden"}`}
+      >
           <nav className="mx-auto flex max-w-7xl flex-col gap-0.5 px-3 py-3">
             <MobileAccordion
               label="Services"
@@ -187,14 +190,14 @@ export function Header() {
               onToggle={() => setMobileAccordion(mobileAccordion === "services" ? null : "services")}
             >
               {SERVICES.map((s) => (
-                <button
+                <Link
                   key={s.to}
-                  onClick={() => go(s.to)}
+                  to={s.to}
                   className="flex w-full items-center gap-2.5 rounded-md px-3 py-2.5 text-left text-sm font-medium text-foreground hover:bg-muted"
                 >
                   <s.icon className="h-3.5 w-3.5 text-primary" />
                   {s.label}
-                </button>
+                </Link>
               ))}
             </MobileAccordion>
 
@@ -204,13 +207,14 @@ export function Header() {
               onToggle={() => setMobileAccordion(mobileAccordion === "destinations" ? null : "destinations")}
             >
               {DESTINATIONS.map((d) => (
-                <button
+                <Link
                   key={d.slug}
-                  onClick={() => go(`/destinations/${d.slug}`)}
+                  to="/destinations/$country"
+                  params={{ country: d.slug }}
                   className="block w-full rounded-md px-3 py-2.5 text-left text-sm font-medium text-foreground hover:bg-muted"
                 >
                   {d.label}
-                </button>
+                </Link>
               ))}
             </MobileAccordion>
 
@@ -220,9 +224,9 @@ export function Header() {
               onToggle={() => setMobileAccordion(mobileAccordion === "abroad" ? null : "abroad")}
             >
               {NEPALIS_ABROAD.map((s) => (
-                <button
+                <Link
                   key={s.to}
-                  onClick={() => go(s.to)}
+                  to={s.to}
                   className="flex w-full items-start gap-2.5 rounded-md px-3 py-2.5 text-left text-sm font-medium text-foreground hover:bg-muted"
                 >
                   <s.icon className="mt-0.5 h-3.5 w-3.5 text-primary" />
@@ -230,7 +234,7 @@ export function Header() {
                     {s.label}
                     <span className="block text-[11px] font-normal text-muted-foreground">{s.description}</span>
                   </span>
-                </button>
+                </Link>
               ))}
             </MobileAccordion>
 
@@ -239,16 +243,15 @@ export function Header() {
             <MobileLink to="/contact-us">Contact</MobileLink>
 
             <a
-              href={WHATSAPP_BASE}
+              href={buildWhatsAppUrl(GENERAL_WA_MESSAGE)}
               target="_blank"
               rel="noreferrer"
               className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-foreground px-4 py-2.5 text-sm font-semibold text-background"
             >
-              <MessageCircle className="h-4 w-4" /> Chat with an Expert
+              <MessageCircle className="h-4 w-4" /> Free document check
             </a>
           </nav>
-        </div>
-      )}
+      </div>
     </header>
   );
 }
@@ -286,11 +289,11 @@ function DropdownButton({
         {label}
         <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
-      {open && (
-        <div className="absolute left-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-border bg-card shadow-card animate-fade-in">
-          {children}
-        </div>
-      )}
+      <div
+        className={`absolute left-0 top-full z-50 mt-2 max-h-[75vh] overflow-y-auto rounded-xl border border-border bg-card shadow-card animate-fade-in ${open ? "block" : "hidden"}`}
+      >
+        {children}
+      </div>
     </div>
   );
 }
@@ -316,7 +319,7 @@ function MobileAccordion({
         {label}
         <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
-      {open && <div className="pb-2 pl-2">{children}</div>}
+      <div className={open ? "pb-2 pl-2" : "hidden"}>{children}</div>
     </div>
   );
 }

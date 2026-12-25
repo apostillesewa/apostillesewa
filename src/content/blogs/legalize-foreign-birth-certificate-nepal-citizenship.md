@@ -60,5 +60,4 @@ Don't let missing embassy seals or translation rejections block your child's civ
 **Contact us today for a free document review:**
 
 - 📱 WhatsApp: [+977 982-7689960](https://wa.me/9779827689960)
-- 📱 WhatsApp: [+977 982-9997364](https://wa.me/9779829997364)
 - 📧 Email: [apostillesewa@gmail.com](mailto:apostillesewa@gmail.com)

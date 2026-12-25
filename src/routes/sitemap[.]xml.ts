@@ -1,19 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
-import { COUNTRIES } from "@/components/site/Destinations";
+import { COUNTRIES } from "@/lib/countries";
+import { SERVICES } from "@/lib/services";
+import { publishedVideos } from "@/lib/videos";
 import { listPublishedPostsBundled } from "@/lib/blog-bundled";
 import { NRN_SERVICES } from "@/lib/nrn-config";
 
 
 
 const BASE_URL = "https://apostillesewa.com";
-
-const SERVICE_SLUGS = [
-  "mofa-attestation",
-  "embassy-legalization",
-  "pcc-authentication",
-  "document-verification",
-];
 
 interface Entry {
   path: string;
@@ -34,8 +29,8 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/blog", changefreq: "weekly", priority: "0.8" },
           { path: "/privacy", changefreq: "yearly", priority: "0.3" },
           { path: "/destinations", changefreq: "monthly", priority: "0.8" },
-          ...SERVICE_SLUGS.map((s) => ({
-            path: `/services/${s}`,
+          ...SERVICES.map((s) => ({
+            path: `/services/${s.slug}`,
             changefreq: "monthly" as const,
             priority: "0.8",
           })),
@@ -51,6 +46,8 @@ export const Route = createFileRoute("/sitemap.xml")({
             changefreq: "monthly" as const,
             priority: "0.8",
           })),
+          ...(publishedVideos().length ? [{ path: "/videos", changefreq: "weekly" as const }] : []),
+          ...publishedVideos().map((v) => ({ path: `/videos/${v.slug}`, lastmod: v.uploadDate.slice(0, 10) })),
           ...posts.map((p) => ({
             path: `/blog/${p.slug}`,
             changefreq: "weekly" as const,

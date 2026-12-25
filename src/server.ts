@@ -1,4 +1,5 @@
 import "./lib/error-capture";
+import { BLOG_REDIRECTS } from "./lib/redirects";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
@@ -70,6 +71,11 @@ export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     // Make Cloudflare bindings (e.g. env.KV) reachable from server functions.
     (globalThis as { __cfEnv?: unknown }).__cfEnv = env;
+    const url = new URL(request.url);
+    const slug = url.pathname.match(/^\/blog\/([^/]+)\/?$/)?.[1];
+    if (slug && BLOG_REDIRECTS[slug]) {
+      return Response.redirect(`${url.origin}/blog/${BLOG_REDIRECTS[slug]}${url.search}`, 301);
+    }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

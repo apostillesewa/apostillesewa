@@ -67,7 +67,7 @@ At **Apostille Sewa**, our entire service is built to break through this exact b
 
 - **Full Kathmandu Chain Management:** We securely handle your documents through Notary verification, Line Ministry clearance, and MoFA attestation — without you standing in a single queue.
 - **Direct New Delhi Embassy Services via Power of Attorney (POA):** If your destination country's embassy is located in India, you simply grant us a secure Power of Attorney. Our specialized team travels to New Delhi, submits your documents to the correct embassies, secures the final legalization stamps, and returns your fully verified documents to you in Nepal.
-- **Guaranteed Rejection Prevention:** We conduct a thorough pre-submission audit of all your paperwork to ensure that names, dates, and signatures align perfectly with embassy requirements — keeping your visa or admission timeline fully on track.
+- **Rejection Checks:** We conduct a thorough pre-submission audit of all your paperwork to ensure that names, dates, and signatures align perfectly with embassy requirements — to reduce avoidable delays.
 
 ---
 

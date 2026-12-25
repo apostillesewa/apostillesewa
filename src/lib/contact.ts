@@ -11,6 +11,9 @@ export function buildWhatsAppUrl(message: string) {
   return `${WHATSAPP_BASE}?text=${encodeURIComponent(message)}`;
 }
 
+export const GENERAL_WA_MESSAGE =
+  "Hi Apostille Sewa, I want a free document check. Country: ___ Document: ___";
+
 export const OFFICE_HOURS = "Kathmandu Hub Open: Sun–Fri, 9 AM – 6 PM";
 export const ADDRESS_LINE = "Kathmandu Hub, Nepal";
 
