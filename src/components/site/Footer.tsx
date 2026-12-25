@@ -5,6 +5,7 @@ import { LogoMark } from "./Logo";
 import { PHONE_DISPLAY, PHONE_E164, EMAIL, ADDRESS_LINE } from "@/lib/contact";
 import { subscribeNewsletter } from "@/lib/newsletter.functions";
 import { listPublishedPostsBundled } from "@/lib/blog-bundled";
+import { publishedTrustPages } from "@/lib/company";
 
 
 export function Footer() {
@@ -60,6 +61,9 @@ export function Footer() {
               { label: "MEA Apostille (India)", to: "/services/mea-apostille-india" },
               { label: "Commercial Documents", to: "/services/commercial-document-legalization" },
               { label: "Degree Equivalence", to: "/services/degree-equivalence" },
+              { label: "Translation", to: "/services/translation" },
+              { label: "For Manpower Agencies", to: "/services/manpower-agencies" },
+              { label: "For Consultancies", to: "/services/education-consultancies" },
             ]}
           />
           <FooterCol
@@ -158,6 +162,9 @@ export function Footer() {
           <p>© {new Date().getFullYear()} Apostille Sewa. All rights reserved.</p>
           <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <Link to="/privacy" className="hover:text-foreground">Privacy Policy</Link>
+            {publishedTrustPages().map((t) => (
+              <Link key={t.to} to={t.to} className="hover:text-foreground">{t.label}</Link>
+            ))}
             <span>Registered document legalization facilitator · Kathmandu</span>
           </p>
         </div>

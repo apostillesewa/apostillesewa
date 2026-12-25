@@ -2,8 +2,10 @@ import { useEffect, useRef } from "react";
 import { MessageCircle, MapPin, Clock, FileCheck2 } from "lucide-react";
 import { buildWhatsAppUrl, GENERAL_WA_MESSAGE } from "@/lib/contact";
 import { waTrackProps } from "@/lib/whatsapp-track";
+import { Link } from "@tanstack/react-router";
 import { PathFinder } from "./PathFinder";
 
+const CHOICE = "flex min-h-12 items-center justify-center rounded-lg border border-border bg-card px-2 py-2 text-foreground hover:border-primary";
 const FEATURABLE_SRC = "https://featurable.com/assets/bundle.js";
 
 export function Hero() {
@@ -76,6 +78,11 @@ export function Hero() {
           <p className="mt-2 text-sm text-muted-foreground" lang="ne">
             कागजातको फोटो WhatsApp गर्नुहोस्, निःशुल्क जाँच
           </p>
+          <nav aria-label="Choose your situation" className="mt-4 grid max-w-xl grid-cols-3 gap-2 text-center text-sm font-semibold">
+            <Link to="/destinations" hash="gulf" className={CHOICE}>Going to the Gulf</Link>
+            <Link to="/destinations" hash="europe" className={CHOICE}>Going to Europe</Link>
+            <Link to="/services/$slug" params={{ slug: "attestation-from-abroad" }} className={CHOICE}>Already abroad</Link>
+          </nav>
           <a href="#path-finder" className="mt-3 text-sm font-semibold text-primary underline">
             See the steps for my country
           </a>

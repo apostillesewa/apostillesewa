@@ -14,7 +14,10 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SigninRouteImport } from './routes/signin'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ParentCareRouteImport } from './routes/parent-care'
+import { Route as OurTeamRouteImport } from './routes/our-team'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as FeesRouteImport } from './routes/fees'
+import { Route as DocumentSafetyRouteImport } from './routes/document-safety'
 import { Route as ContactUsRouteImport } from './routes/contact-us'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
@@ -56,9 +59,24 @@ const ParentCareRoute = ParentCareRouteImport.update({
   path: '/parent-care',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OurTeamRoute = OurTeamRouteImport.update({
+  id: '/our-team',
+  path: '/our-team',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeesRoute = FeesRouteImport.update({
+  id: '/fees',
+  path: '/fees',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocumentSafetyRoute = DocumentSafetyRouteImport.update({
+  id: '/document-safety',
+  path: '/document-safety',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactUsRoute = ContactUsRouteImport.update({
@@ -140,7 +158,10 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact-us': typeof ContactUsRoute
+  '/document-safety': typeof DocumentSafetyRoute
+  '/fees': typeof FeesRoute
   '/login': typeof LoginRoute
+  '/our-team': typeof OurTeamRoute
   '/parent-care': typeof ParentCareRoute
   '/privacy': typeof PrivacyRoute
   '/signin': typeof SigninRoute
@@ -162,7 +183,10 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact-us': typeof ContactUsRoute
+  '/document-safety': typeof DocumentSafetyRoute
+  '/fees': typeof FeesRoute
   '/login': typeof LoginRoute
+  '/our-team': typeof OurTeamRoute
   '/parent-care': typeof ParentCareRoute
   '/privacy': typeof PrivacyRoute
   '/signin': typeof SigninRoute
@@ -186,7 +210,10 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/about': typeof AboutRoute
   '/contact-us': typeof ContactUsRoute
+  '/document-safety': typeof DocumentSafetyRoute
+  '/fees': typeof FeesRoute
   '/login': typeof LoginRoute
+  '/our-team': typeof OurTeamRoute
   '/parent-care': typeof ParentCareRoute
   '/privacy': typeof PrivacyRoute
   '/signin': typeof SigninRoute
@@ -210,7 +237,10 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact-us'
+    | '/document-safety'
+    | '/fees'
     | '/login'
+    | '/our-team'
     | '/parent-care'
     | '/privacy'
     | '/signin'
@@ -232,7 +262,10 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact-us'
+    | '/document-safety'
+    | '/fees'
     | '/login'
+    | '/our-team'
     | '/parent-care'
     | '/privacy'
     | '/signin'
@@ -255,7 +288,10 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/about'
     | '/contact-us'
+    | '/document-safety'
+    | '/fees'
     | '/login'
+    | '/our-team'
     | '/parent-care'
     | '/privacy'
     | '/signin'
@@ -279,7 +315,10 @@ export interface RootRouteChildren {
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   AboutRoute: typeof AboutRoute
   ContactUsRoute: typeof ContactUsRoute
+  DocumentSafetyRoute: typeof DocumentSafetyRoute
+  FeesRoute: typeof FeesRoute
   LoginRoute: typeof LoginRoute
+  OurTeamRoute: typeof OurTeamRoute
   ParentCareRoute: typeof ParentCareRoute
   PrivacyRoute: typeof PrivacyRoute
   SigninRoute: typeof SigninRoute
@@ -334,11 +373,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ParentCareRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/our-team': {
+      id: '/our-team'
+      path: '/our-team'
+      fullPath: '/our-team'
+      preLoaderRoute: typeof OurTeamRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fees': {
+      id: '/fees'
+      path: '/fees'
+      fullPath: '/fees'
+      preLoaderRoute: typeof FeesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/document-safety': {
+      id: '/document-safety'
+      path: '/document-safety'
+      fullPath: '/document-safety'
+      preLoaderRoute: typeof DocumentSafetyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact-us': {
@@ -466,7 +526,10 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
   AboutRoute: AboutRoute,
   ContactUsRoute: ContactUsRoute,
+  DocumentSafetyRoute: DocumentSafetyRoute,
+  FeesRoute: FeesRoute,
   LoginRoute: LoginRoute,
+  OurTeamRoute: OurTeamRoute,
   ParentCareRoute: ParentCareRoute,
   PrivacyRoute: PrivacyRoute,
   SigninRoute: SigninRoute,

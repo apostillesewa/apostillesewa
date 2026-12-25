@@ -12,6 +12,8 @@ export type ServiceContent = {
   pitfalls: string[];
   note?: string;
   related: { label: string; to: string }[];
+  /** WhatsApp button text and prefilled message, for partner pages. */
+  cta?: { label: string; message: string };
 };
 
 const MOFA = { label: "MOFA attestation", to: "/services/mofa-attestation" };
@@ -178,6 +180,44 @@ export const SERVICES: ServiceContent[] = [
     pitfalls: ["Letting a time-limited good standing letter expire."],
     note: "Nursing Council verification requirements: nnc.org.np/page/verification",
     related: [{ label: "University certificates", to: "/services/university-certificate" }, MOFA, UAE],
+  },
+  {
+    slug: "manpower-agencies",
+    title: "For Manpower Agencies",
+    h1: "Document attestation for recruitment agencies",
+    metaTitle: "Attestation for Manpower Agencies in Nepal",
+    description: "Batch document checking and attestation support for Nepali recruitment agencies sending workers to the Gulf and Europe.",
+    intro: "Send your workers' documents as one batch. We check each file first, so problems show up before the visa stage.",
+    documents: ["A list of workers, destination and job title", "Clear scans of each document and passport", "Each worker's consent to share their documents", "Your visa or submission deadline"],
+    steps: ["Send the batch list on WhatsApp.", "We check every file and list what is missing.", "You get a written quote before handing over originals.", "We file, report status for the batch and return documents against a signed list."],
+    pitfalls: ["Name or date mismatches found only at the embassy.", "Police clearances that expire before the visa is filed."],
+    related: [PCC, UAE, MOFA],
+    cta: { label: "Send your batch list", message: "Hi Apostille Sewa, we are a recruitment agency. Destination: ___ Number of workers: ___ Documents: ___" },
+  },
+  {
+    slug: "education-consultancies",
+    title: "For Education Consultancies",
+    h1: "Document support for education consultancies",
+    metaTitle: "Document Support for Education Consultancies",
+    description: "Attestation, legalization and checklist support for consultancy students applying abroad from Nepal.",
+    intro: "Check student files before embassy and university deadlines, with one checklist for each destination.",
+    documents: ["Destination, university and intake date", "Academic certificates and transcripts", "Passport copies", "Each student's consent to share their documents"],
+    steps: ["Tell us your destinations and intake.", "We check each student file and list the steps.", "You get a written quote before originals are handed over.", "We file and report status for each student."],
+    pitfalls: ["Starting attestation after the visa appointment is booked.", "Assuming two countries accept the same chain."],
+    related: [{ label: "University certificates", to: "/services/university-certificate" }, { label: "WES and Canada ECA", to: "/services/wes-canada-eca" }, MOFA],
+    cta: { label: "Book a partner call", message: "Hi Apostille Sewa, we are an education consultancy and would like a partner call. Destinations: ___ Intake: ___" },
+  },
+  {
+    slug: "translation",
+    title: "Translation for Visa Documents",
+    h1: "Translation of documents for visa use",
+    metaTitle: "Visa Document Translation in Nepal",
+    description: "Find out whether your destination needs a certified, sworn or notarized translation before you pay for one.",
+    intro: "Some authorities ask for a translation, and the accepted kind of translator differs. We confirm this first.",
+    documents: ["A photo of each document", "Destination country and visa type", "The authority's checklist, if you have one"],
+    steps: ["Free check by WhatsApp.", "We confirm the language and type of translation required.", "Translate, then notarize or attest in the required order."],
+    pitfalls: ["Translating before attestation when the authority wants the stamps translated too.", "Using a translator the destination does not accept."],
+    related: [{ label: "Certified vs sworn translation", to: "/blog/certified-vs-sworn-translation-nepal-visa-guide" }, MOFA, EMB],
   },
 ];
 

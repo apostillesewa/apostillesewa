@@ -4,11 +4,19 @@ import { COUNTRIES } from "@/lib/countries";
 import { SERVICES } from "@/lib/services";
 import { publishedVideos } from "@/lib/videos";
 import { listPublishedPostsBundled } from "@/lib/blog-bundled";
+import { publishedTrustPages } from "@/lib/company";
 import { NRN_SERVICES } from "@/lib/nrn-config";
 
 
 
 const BASE_URL = "https://apostillesewa.com";
+
+// Change these dates when the content of those pages really changes.
+const SERVICES_UPDATED = "2026-12-25";
+const ROUTES_UPDATED: Record<string, string> = {
+  uae: "2026-12-25", germany: "2026-12-25", italy: "2026-12-25",
+  "saudi-arabia": "2026-12-25", qatar: "2026-12-25", kuwait: "2026-12-25",
+};
 
 interface Entry {
   path: string;
@@ -31,6 +39,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/destinations", changefreq: "monthly", priority: "0.8" },
           ...SERVICES.map((s) => ({
             path: `/services/${s.slug}`,
+            lastmod: SERVICES_UPDATED,
             changefreq: "monthly" as const,
             priority: "0.8",
           })),
@@ -41,8 +50,10 @@ export const Route = createFileRoute("/sitemap.xml")({
             priority: "0.8",
           })),
           { path: "/parent-care", changefreq: "monthly", priority: "0.9" },
+          ...publishedTrustPages().map((t) => ({ path: t.to, changefreq: "monthly" as const })),
           ...COUNTRIES.map((c) => ({
             path: `/destinations/${c.slug}`,
+            lastmod: ROUTES_UPDATED[c.slug],
             changefreq: "monthly" as const,
             priority: "0.8",
           })),

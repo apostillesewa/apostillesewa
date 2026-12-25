@@ -46,7 +46,7 @@ function DestinationsPage() {
           const list = COUNTRIES.filter((c) => c.region === r);
           if (!list.length) return null;
           return (
-            <section key={r} className="border-b border-border">
+            <section key={r} id={r === "Gulf" ? "gulf" : r === "Schengen" ? "europe" : undefined} className="scroll-mt-24 border-b border-border">
               <div className="mx-auto max-w-7xl px-6 py-12">
                 <h2 className="text-xl font-bold text-foreground">{r}</h2>
                 <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -9,7 +9,17 @@ const DOC_TYPES = [
   "Birth / Marriage Certificate",
   "Police Clearance Certificate (PCC)",
   "Commercial Invoice",
+  "Degree from India",
 ];
+
+// Extra papers often asked for, by purpose. The destination's checklist decides.
+const PURPOSES: Record<string, string> = {
+  Work: "Job offer or employment contract",
+  Study: "Admission or offer letter",
+  Family: "Proof of relationship",
+  Business: "Company registration and authorization",
+};
+const OTHER = "Another country";
 
 const GROUPS = [
   { label: "Gulf", list: COUNTRIES.filter((c) => c.region === "Gulf") },
@@ -32,6 +42,10 @@ const REQUIREMENTS: Record<string, string[]> = {
     "Citizenship copy",
     "Passport copy (photo page)",
   ],
+  "Degree from India": [
+    "Original Indian degree and mark sheets",
+    "Passport copy (photo page)",
+  ],
   "Commercial Invoice": [
     "Original invoice signed by authorised signatory",
     "Company registration (PAN / VAT) copy",
@@ -44,9 +58,11 @@ import { WHATSAPP_NUMBER } from "@/lib/contact";
 export function PathFinder() {
   const [doc, setDoc] = useState("");
   const [country, setCountry] = useState("");
+  const [place, setPlace] = useState("");
+  const [purpose, setPurpose] = useState("");
   const [open, setOpen] = useState(false);
 
-  const valid = doc && country;
+  const valid = doc && country && place && purpose;
   const selectedCountry = COUNTRIES.find((c) => c.name === country);
 
   return (
@@ -60,11 +76,15 @@ export function PathFinder() {
           Steps and documents for your country
         </h3>
         <p className="mt-1 text-sm text-muted-foreground">
-          Pick your document and destination.
+          Four quick choices.
         </p>
 
         <div className="mt-6 space-y-5">
-          <Field step={1} icon={<FileText className="h-4 w-4" />} label="Select Document Type">
+          <Field step={1} icon={<MapPin className="h-4 w-4" />} label="Where are you now?">
+            <Choices name="Where are you now?" options={["In Nepal", "Abroad"]} value={place} onChange={setPlace} />
+          </Field>
+
+          <Field step={2} icon={<FileText className="h-4 w-4" />} label="Select Document Type">
             <select
               value={doc}
               onChange={(e) => setDoc(e.target.value)}
@@ -77,7 +97,7 @@ export function PathFinder() {
             </select>
           </Field>
 
-          <Field step={2} icon={<MapPin className="h-4 w-4" />} label="Select Destination Country">
+          <Field step={3} icon={<MapPin className="h-4 w-4" />} label="Select Destination Country">
             <select
               value={country}
               onChange={(e) => setCountry(e.target.value)}
@@ -91,7 +111,12 @@ export function PathFinder() {
                   ))}
                 </optgroup>
               ))}
+              <option>{OTHER}</option>
             </select>
+          </Field>
+
+          <Field step={4} icon={<ClipboardList className="h-4 w-4" />} label="Why do you need it?">
+            <Choices name="Why do you need it?" options={Object.keys(PURPOSES)} value={purpose} onChange={setPurpose} />
           </Field>
 
           <button
@@ -111,8 +136,8 @@ export function PathFinder() {
         </div>
       </div>
 
-      {open && selectedCountry && (
-        <EstimateModal doc={doc} country={selectedCountry} onClose={() => setOpen(false)} />
+      {open && valid && (
+        <EstimateModal doc={doc} country={selectedCountry} countryName={country} place={place} purpose={purpose} onClose={() => setOpen(false)} />
       )}
     </>
   );
@@ -145,25 +170,53 @@ function Field({
   );
 }
 
+function Choices({ name, options, value, onChange }: { name: string; options: string[]; value: string; onChange: (v: string) => void }) {
+  return (
+    <div role="group" aria-label={name} className="flex flex-wrap gap-2">
+      {options.map((o) => (
+        <button key={o} type="button" aria-pressed={value === o} onClick={() => onChange(o)}
+          className={`min-h-12 flex-1 rounded-lg border px-3 text-sm font-semibold ${value === o ? "border-primary bg-primary text-primary-foreground" : "border-input bg-background text-foreground"}`}>
+          {o}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function EstimateModal({
   doc,
   country,
+  countryName,
+  place,
+  purpose,
   onClose,
 }: {
   doc: string;
-  country: Country;
+  country?: Country;
+  countryName: string;
+  place: string;
+  purpose: string;
   onClose: () => void;
 }) {
-  const requirements = REQUIREMENTS[doc] ?? [];
+  const requirements = [...(REQUIREMENTS[doc] ?? []), PURPOSES[purpose]];
+  const steps =
+    doc === "Degree from India"
+      ? [
+          "Confirm where you will use the degree",
+          "Apostille Convention country: state or HRD attestation, then MEA apostille",
+          "Other countries: normal attestation and the destination mission",
+        ]
+      : (country?.steps ?? GENERAL_STEPS).map((s) => s.step);
+  if (place === "Abroad") steps.unshift("Confirm who can act for you in Nepal, and courier details");
 
   const message = encodeURIComponent(
-    `Hi Apostille Sewa, I'd like the latest pricing & timeline for my legalization request.\n\n• Document: ${doc}\n• Destination: ${country.name}\n• Please share the current rate and next steps.`,
+    `Hi Apostille Sewa, I'd like the latest pricing & timeline for my legalization request.\n\n• Document: ${doc}\n• Destination: ${countryName}\n• I am: ${place}\n• Purpose: ${purpose}\n• Please share the current rate and next steps.`,
   );
   const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/40 p-4 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-foreground/40 p-4 backdrop-blur-sm animate-fade-in"
       onClick={onClose}
     >
       <div
@@ -180,20 +233,20 @@ function EstimateModal({
 
         <div className="mt-4 flex items-center gap-3">
           <span className="flex h-9 w-12 items-center justify-center overflow-hidden rounded-md border border-border shadow-sm">
-            <Flag code={country.code} title={country.name} />
+            {country ? <Flag code={country.code} title={country.name} /> : <MapPin className="h-4 w-4 text-primary" />}
           </span>
           <div>
             <h3 className="text-xl font-bold leading-tight text-foreground">
               Tailored Plan for{" "}
-              <span className="text-primary">{country.name}</span>
+              <span className="text-primary">{countryName}</span>
             </h3>
             <p className="text-sm text-muted-foreground">{doc}</p>
           </div>
         </div>
 
         <ol className="mt-5 list-decimal space-y-1 pl-5 text-sm text-foreground">
-          {(country.steps ?? GENERAL_STEPS).map((s) => (
-            <li key={s.step}>{s.step}</li>
+          {steps.map((s) => (
+            <li key={s}>{s}</li>
           ))}
         </ol>
 
@@ -212,13 +265,18 @@ function EstimateModal({
           </ul>
         </div>
 
-        <Link
+        {doc === "Degree from India" && (
+          <Link to="/services/$slug" params={{ slug: "mea-apostille-india" }} className="mt-4 block text-sm font-semibold text-primary underline">
+            Read about Indian degrees and MEA apostille
+          </Link>
+        )}
+        {country && <Link
           to="/destinations/$country"
           params={{ country: country.slug }}
           className="mt-4 inline-block text-sm font-semibold text-primary underline"
         >
           Open the {country.name} page
-        </Link>
+        </Link>}
 
         <a
           href={waUrl}

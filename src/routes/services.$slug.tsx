@@ -40,7 +40,7 @@ export const Route = createFileRoute("/services/$slug")({
 
 function ServicePage() {
   const { service: s, posts, videos } = Route.useLoaderData();
-  const message = `Hi Apostille Sewa, I need help with ${s.title}. Country: ___ Document: ___`;
+  const message = s.cta?.message ?? `Hi Apostille Sewa, I need help with ${s.title}. Country: ___ Document: ___`;
 
   return (
     <div className="min-h-screen bg-background pb-16 lg:pb-0">
@@ -54,7 +54,7 @@ function ServicePage() {
             <h1 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{s.h1}</h1>
             <p className="mt-3 text-base text-muted-foreground">{s.intro}</p>
             <div className="mt-5">
-              <WhatsAppButton message={message} page={`service:${s.slug}`} service={s.slug} />
+              <WhatsAppButton message={message} page={`service:${s.slug}`} service={s.slug} label={s.cta?.label} />
             </div>
           </div>
         </section>
