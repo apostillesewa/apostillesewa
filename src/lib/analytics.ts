@@ -1,5 +1,5 @@
 // Paste your GA4 Measurement ID (looks like "G-XXXXXXXXXX") between the quotes.
-export const GA_ID = "";
+export const GA_ID = "G-1NDJFETL0Y";
 
 type W = Window & { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void };
 

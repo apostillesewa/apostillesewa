@@ -69,7 +69,7 @@ const SECTIONS: { h: string; body: React.ReactNode }[] = [
     h: "Third-party services",
     body: (
       <>
-        This site uses WhatsApp links, Trustpilot and Featurable review widgets, and OpenStreetMap on the contact
+        This site uses Google Analytics to measure visits and button taps, WhatsApp links, Trustpilot and Featurable review widgets, and OpenStreetMap on the contact
         page. These providers may set their own cookies or collect usage data under their own privacy policies.
       </>
     ),
