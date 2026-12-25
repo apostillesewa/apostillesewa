@@ -34,11 +34,21 @@ export function postsForService(serviceSlug: string, limit = 6) {
     .slice(0, limit);
 }
 
+// The articles that follow this one in its group, wrapping round. Taking the
+// newest few every time would leave older articles with no links to them.
+function nextInGroup<T extends { slug: string }>(group: T[], slug: string, limit: number) {
+  const at = group.findIndex((p) => p.slug === slug);
+  return [...group.slice(at + 1), ...group.slice(0, Math.max(at, 0))].slice(0, limit);
+}
+
 export function relatedToPost(slug: string, limit = 3) {
+  const posts = listPublishedPostsBundled();
   const country = countryForPost(slug);
   const service = serviceForPost(slug).slug;
-  const others = listPublishedPostsBundled().filter((p) => p.slug !== slug);
-  const sameCountry = country ? others.filter((p) => countryForPost(p.slug)?.slug === country.slug) : [];
-  const sameService = others.filter((p) => serviceForPost(p.slug).slug === service && !sameCountry.includes(p));
+  const sameCountry = country
+    ? nextInGroup(posts.filter((p) => countryForPost(p.slug)?.slug === country.slug), slug, limit - 1)
+    : [];
+  const sameService = nextInGroup(posts.filter((p) => serviceForPost(p.slug).slug === service), slug, limit + sameCountry.length)
+    .filter((p) => !sameCountry.some((c) => c.slug === p.slug));
   return [...sameCountry, ...sameService].slice(0, limit);
 }
