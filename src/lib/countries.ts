@@ -1,6 +1,6 @@
 import type { CountryCode } from "@/components/site/Flag";
 
-export type Region = "Gulf" | "Schengen" | "EU (non-Schengen)" | "Non-EU";
+export type Region = "Gulf" | "Schengen" | "EU (non-Schengen)" | "Non-EU" | "Asia and Pacific";
 
 export type RouteStep = { step: string; detail: string };
 
@@ -51,6 +51,8 @@ export const COUNTRIES: Country[] = [
   { slug: "saudi-arabia", code: "SA", name: "Saudi Arabia", region: "Gulf", featured: true, keywords: ["saudi"], note: "Document attestation for Saudi work and family visas." },
   { slug: "qatar", code: "QA", name: "Qatar", region: "Gulf", featured: true, keywords: ["qatar"], note: "Document attestation for Qatar work, family and study visas." },
   { slug: "kuwait", code: "KW", name: "Kuwait", region: "Gulf", keywords: ["kuwait"], note: "Document attestation for Kuwait visa applications." },
+  { slug: "oman", code: "OM", name: "Oman", region: "Gulf", keywords: ["oman-"], note: "Attestation for Oman work and family visas. We confirm what your checklist asks for." },
+  { slug: "bahrain", code: "BH", name: "Bahrain", region: "Gulf", keywords: ["bahrain"], note: "Attestation for Bahrain work and family visas. We confirm what your checklist asks for." },
   { slug: "poland", code: "PL", name: "Poland", region: "Schengen", featured: true, keywords: ["poland"], note: "Documents for work permits and national visas." },
   {
     slug: "germany", code: "DE", name: "Germany", region: "Schengen", featured: true,
@@ -64,15 +66,67 @@ export const COUNTRIES: Country[] = [
     ],
     source: { label: "German mission information sheet (2020)", url: "https://amman.diplo.de/resource/blob/2006282/41a975df4d2d7d3fcd13dbbaa1d75296/merkblatt-nepal-data.pdf", checked: "December 2026" },
   },
-  { slug: "croatia", code: "HR", name: "Croatia", region: "Schengen", featured: true, keywords: ["croatia"], note: "Documents for seasonal and work permits." },
+  {
+    slug: "croatia", code: "HR", name: "Croatia", region: "Schengen", featured: true,
+    keywords: ["croatia"],
+    note: "Police clearance and documents for Croatian work permits.",
+    steps: [
+      PREPARE,
+      MOFA,
+      { step: "Croatian Embassy legalization", detail: "The police clearance is legalized by the Embassy of Croatia in New Delhi." },
+      { step: "Visa submission", detail: "The legalized police clearance goes with your work permit documents to VFS." },
+    ],
+    source: { label: "VFS Nepal checklist for Croatian work permits", url: "https://www.vfsglobal.com/one-pager/croatia/nepal/english/pdf/work.pdf", checked: "December 2026" },
+  },
   { slug: "malta", code: "MT", name: "Malta", region: "Schengen", featured: true, keywords: ["malta"], note: "Documents for Single Permit applications." },
-  { slug: "portugal", code: "PT", name: "Portugal", region: "Schengen", featured: true, keywords: ["portugal"], note: "PCC and supporting documents for work visas and residence permits." },
+  {
+    slug: "portugal", code: "PT", name: "Portugal", region: "Schengen", featured: true,
+    keywords: ["portugal"],
+    note: "PCC and documents for Portuguese visas, legalized in New Delhi.",
+    steps: [
+      PREPARE,
+      MOFA,
+      { step: "Portuguese Embassy legalization", detail: "Nepali documents are submitted at the VFS Portugal centre in New Delhi for legalization by the Embassy." },
+      { step: "Visa submission", detail: "Documents must already be legalized when you apply. For visas, the police clearance is accepted for three months from its issue date." },
+    ],
+    source: { label: "Embassy of Portugal in New Delhi", url: "https://novadeli.embaixadaportugal.mne.gov.pt/en/consular-section/frequently-asked-questions", checked: "December 2026" },
+  },
   { slug: "cyprus", code: "CY", name: "Cyprus", region: "EU (non-Schengen)", keywords: ["cyprus"], note: "Documents for work and student permits." },
-  { slug: "austria", code: "AT", name: "Austria", region: "Schengen", keywords: ["austria"], note: "Documents for Red-White-Red Card and work applications." },
+  {
+    slug: "austria", code: "AT", name: "Austria", region: "Schengen",    keywords: ["austria"],
+    note: "Degrees and other documents for Austrian study and residence permits, legalized through the Austrian Embassy in New Delhi.",
+    steps: [
+      PREPARE,
+      MOFA,
+      { step: "Book an embassy appointment", detail: "One appointment per applicant at the Austrian Embassy in New Delhi." },
+      { step: "Legalization and German translation", detail: "For study permits, all documents must be legalized, and documents not in German need a certified German translation." },
+    ],
+    source: { label: "Austrian Embassy New Delhi, studying in Austria", url: "https://www.bmeia.gv.at/en/austrian-embassy-new-delhi/travels-to-austria/studying-in-austria", checked: "December 2026" },
+  },
   { slug: "belgium", code: "BE", name: "Belgium", region: "Schengen", keywords: ["belgium"], note: "Documents for Belgian visa applications." },
-  { slug: "bulgaria", code: "BG", name: "Bulgaria", region: "Schengen", keywords: ["bulgaria", "bulgarian"], note: "PCC and SLC legalization for Bulgarian work visas." },
+  {
+    slug: "bulgaria", code: "BG", name: "Bulgaria", region: "Schengen",    keywords: ["bulgaria", "bulgarian"],
+    note: "PCC and SLC legalization for Bulgarian work visas. Bulgaria covers Nepal from New Delhi.",
+    steps: [
+      PREPARE,
+      MOFA,
+      { step: "Embassy of Bulgaria, New Delhi", detail: "The Embassy is responsible for Nepal." },
+      { step: "Confirm the full chain", detail: "We check your employer's or visa checklist for any extra step or translation before you pay." },
+    ],
+    source: { label: "Bulgarian Ministry of Foreign Affairs", url: "https://www.mfa.bg/en/embassyinfo/india", checked: "December 2026" },
+  },
   { slug: "czech-republic", code: "CZ", name: "Czech Republic", region: "Schengen", keywords: ["czech"], note: "Superlegalization for Czech visa applications." },
-  { slug: "denmark", code: "DK", name: "Denmark", region: "Schengen", keywords: ["denmark"], note: "Documents for SIRI visa applications." },
+  {
+    slug: "denmark", code: "DK", name: "Denmark", region: "Schengen",    keywords: ["denmark"],
+    note: "Divorce, marriage and other papers for Danish applications.",
+    steps: [
+      { step: "Get the court or civil record", detail: "For example the divorce decree from the court that issued it." },
+      MOFA,
+      { step: "Translation", detail: "Documents must be in Danish, English or German, translated by an authorised translator." },
+      { step: "Check what the Danish authority asks", detail: "Danish missions do not legalize foreign documents. The authority asking for your paper, such as the Agency of Family Law, says what it needs." },
+    ],
+    source: { label: "Danish Agency of Family Law", url: "https://familieretshuset.dk/familieretshuset/en/your-life-situation/international-marriages/you-are-both-eueea-citizens/documentation-requirements/", checked: "December 2026" },
+  },
   {
     slug: "italy", code: "IT", name: "Italy", region: "Schengen", featured: true,
     keywords: ["italy"],
@@ -85,11 +139,95 @@ export const COUNTRIES: Country[] = [
     ],
     source: { label: "Consulate of Italy procedure", url: "https://conscalcutta.esteri.it/wp-content/uploads/2026/08/Legalization-procedure_Nepal.pdf", checked: "December 2026" },
   },
-  { slug: "lithuania", code: "LT", name: "Lithuania", region: "Schengen", keywords: ["lithuania"], note: "PCC legalization for Lithuanian applications." },
+  {
+    slug: "lithuania", code: "LT", name: "Lithuania", region: "Schengen",    keywords: ["lithuania"],
+    note: "PCC and document legalization for Lithuanian applications.",
+    steps: [
+      PREPARE,
+      MOFA,
+      { step: "Lithuanian Embassy legalization", detail: "A second legalization by the Lithuanian Embassy responsible for Nepal, in New Delhi." },
+      { step: "Translation if asked", detail: "Check which language your university or employer needs." },
+    ],
+    source: { label: "Lithuanian university guidance on double legalization", url: "https://www.mruni.eu/en/university/internationalization/for-accepted-degree-seeking-students/", checked: "December 2026" },
+  },
   { slug: "romania", code: "RO", name: "Romania", region: "Schengen", keywords: ["romania"], note: "Documents for Romanian work permits and study visas." },
-  { slug: "slovenia", code: "SI", name: "Slovenia", region: "Schengen", keywords: ["slovenia"], note: "PCC and passport legalization through the Embassy of Slovenia, New Delhi." },
+  {
+    slug: "slovenia", code: "SI", name: "Slovenia", region: "Schengen",    keywords: ["slovenia"],
+    note: "PCC and passport copy legalization. Slovenia covers Nepal from New Delhi.",
+    steps: [
+      PREPARE,
+      MOFA,
+      { step: "Embassy of Slovenia, New Delhi", detail: "The Embassy covers Nepal and sees visitors by confirmed appointment." },
+      { step: "Confirm the full chain", detail: "We check any extra step for your document before you pay." },
+    ],
+    source: { label: "Embassy of Slovenia in New Delhi", url: "https://www.gov.si/en/representations/embassy-new-delhi/about-the-embassy-new-delhi/", checked: "December 2026" },
+  },
   { slug: "spain", code: "ES", name: "Spain", region: "Schengen", keywords: ["spain"], note: "Document and PCC legalization through the Embassy of Spain, New Delhi." },
+  { slug: "estonia", code: "EE", name: "Estonia", region: "Schengen", keywords: ["estonia"], note: "Documents for Estonia visa and residence permit applications. We confirm the route for your file." },
+  { slug: "finland", code: "FI", name: "Finland", region: "Schengen", keywords: ["finland", "finnish"], note: "Documents for Finland visa and residence permit applications. We confirm the route for your file." },
+  { slug: "france", code: "FR", name: "France", region: "Schengen", keywords: ["france", "french"], note: "Documents for France visa and residence permit applications. We confirm the route for your file." },
+  { slug: "greece", code: "GR", name: "Greece", region: "Schengen", keywords: ["greece", "greek"], note: "Documents for Greece visa and residence permit applications. We confirm the route for your file." },
+  { slug: "hungary", code: "HU", name: "Hungary", region: "Schengen", keywords: ["hungary", "hungarian"], note: "Documents for Hungary visa and residence permit applications. We confirm the route for your file." },
+  { slug: "iceland", code: "IS", name: "Iceland", region: "Schengen", keywords: ["iceland"], note: "Documents for Iceland visa and residence permit applications. We confirm the route for your file." },
+  {
+    slug: "latvia", code: "LV", name: "Latvia", region: "Schengen",    keywords: ["latvia"],
+    note: "Legalization of Nepali documents for Latvia.",
+    steps: [
+      PREPARE,
+      MOFA,
+      { step: "Latvian legalization", detail: "A Latvian mission, for Nepal usually New Delhi, or the Latvian Foreign Ministry legalizes the document." },
+      { step: "Translation if asked", detail: "Check with your university or employer which language they need." },
+    ],
+    source: { label: "Latvian university guidance on legalization", url: "https://www.lbtu.lv/en/legalisation-of-documents", checked: "December 2026" },
+  },
+  { slug: "liechtenstein", code: "LI", name: "Liechtenstein", region: "Schengen", keywords: ["liechtenstein"], note: "Documents for Liechtenstein visa and residence permit applications. We confirm the route for your file." },
+  { slug: "luxembourg", code: "LU", name: "Luxembourg", region: "Schengen", keywords: ["luxembourg"], note: "Documents for Luxembourg visa and residence permit applications. We confirm the route for your file." },
+  { slug: "netherlands", code: "NL", name: "Netherlands", region: "Schengen", keywords: ["netherlands", "dutch"], note: "Documents for Netherlands visa and residence permit applications. We confirm the route for your file." },
+  { slug: "norway", code: "NO", name: "Norway", region: "Schengen", keywords: ["norway", "norwegian"], note: "Documents for Norway visa and residence permit applications. We confirm the route for your file." },
+  {
+    slug: "slovakia", code: "SK", name: "Slovakia", region: "Schengen",    keywords: ["slovakia", "slovak"],
+    note: "Superlegalization by the Slovak Embassy in New Delhi.",
+    steps: [
+      PREPARE,
+      MOFA,
+      { step: "Slovak Embassy superlegalization", detail: "The Embassy in New Delhi superlegalizes the document. This comes before any copy or translation." },
+      { step: "Official translation", detail: "Translation by an official translator, done after superlegalization." },
+    ],
+    source: { label: "Embassy of Slovakia in New Delhi", url: "https://www.mzv.sk/zh/web/dilli-en/-visa-and-services/residence", checked: "December 2026" },
+  },
+  { slug: "sweden", code: "SE", name: "Sweden", region: "Schengen", keywords: ["sweden", "swedish"], note: "Documents for Sweden visa and residence permit applications. We confirm the route for your file." },
+  { slug: "switzerland", code: "CH", name: "Switzerland", region: "Schengen", keywords: ["switzerland", "swiss"], note: "Documents for Switzerland visa and residence permit applications. We confirm the route for your file." },
   { slug: "ireland", code: "IE", name: "Ireland", region: "EU (non-Schengen)", keywords: ["ireland"], note: "Documents through the Embassy of Ireland, New Delhi." },
+  {
+    slug: "moldova", code: "MD", name: "Moldova", region: "Non-EU",
+    keywords: ["moldova"],
+    note: "PCC and document legalization through the Embassy of Moldova, New Delhi.",
+    steps: [
+      PREPARE,
+      { step: "Nepal legalization first", detail: "Nepal MOFA and/or the Embassy of Nepal in India legalizes the document. The original must be in English." },
+      { step: "Appointment in New Delhi", detail: "Email the Moldovan Embassy with a copy of the document to get an appointment." },
+      { step: "Embassy legalization", detail: "You attend, or a representative with a notarized power of attorney. A police clearance needs this for a long-stay (Type D) visa." },
+    ],
+    source: { label: "Embassy of Moldova in India", url: "https://india.mfa.gov.md/en/content/legalizationattestation", checked: "December 2026" },
+  },
+  { slug: "north-macedonia", code: "MK", name: "North Macedonia", region: "Non-EU", keywords: ["macedonia"], note: "Documents for work and study visas, which Nepali applicants file in New Delhi. We confirm the document route for your file." },
+  { slug: "turkey", code: "TR", name: "Turkey", region: "Non-EU", keywords: ["turkey", "turkish"], note: "Documents for Turkish work permits. We confirm what your checklist asks for." },
+  {
+    slug: "malaysia", code: "MY", name: "Malaysia", region: "Asia and Pacific",
+    keywords: ["malaysia"],
+    note: "Document attestation at the Embassy of Malaysia in Kathmandu. No trip to New Delhi needed.",
+    steps: [
+      { step: "Nepal MOFA or Notary attestation", detail: "The embassy accepts documents attested by Nepal MOFA or a Nepal Notary Public. Documents not in English need an English translation." },
+      { step: "Submit in person", detail: "You attend yourself with your citizenship card or passport, the original documents and one photocopy of each." },
+      { step: "Embassy fee", detail: "NPR 700 per document, paid to the Embassy." },
+      { step: "Collect in person", detail: "The embassy's target is four working days. You attend again to collect." },
+    ],
+    source: { label: "Embassy of Malaysia, Kathmandu: attestation checklist", url: "https://www.kln.gov.my/web/npl_kathmandu/other_information/-/asset_publisher/2TQe/content/checklist-for-issuance-of-attestation?inheritRedirect=false", checked: "December 2026" },
+  },
+  { slug: "japan", code: "JP", name: "Japan", region: "Asia and Pacific", keywords: ["japan"], note: "Documents and translation for Japanese study and work visas. We confirm what your checklist asks for." },
+  { slug: "south-korea", code: "KR", name: "South Korea", region: "Asia and Pacific", keywords: ["korea"], note: "Documents for South Korean study and work visas. We confirm what your checklist asks for." },
+  { slug: "australia", code: "AU", name: "Australia", region: "Asia and Pacific", keywords: ["australia"], note: "Documents and translation for Australian visa applications. We confirm what your checklist asks for." },
+  { slug: "mauritius", code: "MU", name: "Mauritius", region: "Asia and Pacific", keywords: ["mauritius"], note: "Documents for Mauritius work permits. We confirm what your checklist asks for." },
   { slug: "united-kingdom", code: "GB", name: "United Kingdom", region: "Non-EU", keywords: ["uk-"], note: "Attestation and translation for UK visa applications." },
 ];
 

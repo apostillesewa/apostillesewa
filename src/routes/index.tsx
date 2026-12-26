@@ -9,6 +9,7 @@ import { Destinations } from "@/components/site/Destinations";
 import { ScreeningCTA } from "@/components/site/ScreeningCTA";
 import { Footer } from "@/components/site/Footer";
 import { MobileTabBar } from "@/components/site/MobileTabBar";
+import { HomeVisaSupport } from "@/components/site/VisaSupport";
 import { LatestArticles } from "@/components/site/LatestArticles";
 import { NepalisAbroad } from "@/components/site/NepalisAbroad";
 
@@ -48,6 +49,7 @@ function Index() {
         <AuthorityStrip />
         <Process />
         <Destinations />
+        <HomeVisaSupport />
         <NepalisAbroad />
         <ScreeningCTA />
 

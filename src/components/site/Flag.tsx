@@ -1,3 +1,11 @@
+import OM from "country-flag-icons/react/3x2/OM";
+import BH from "country-flag-icons/react/3x2/BH";
+import TR from "country-flag-icons/react/3x2/TR";
+import MY from "country-flag-icons/react/3x2/MY";
+import JP from "country-flag-icons/react/3x2/JP";
+import KR from "country-flag-icons/react/3x2/KR";
+import AU from "country-flag-icons/react/3x2/AU";
+import MU from "country-flag-icons/react/3x2/MU";
 import AE from "country-flag-icons/react/3x2/AE";
 import KW from "country-flag-icons/react/3x2/KW";
 import QA from "country-flag-icons/react/3x2/QA";
@@ -25,6 +33,8 @@ import LI from "country-flag-icons/react/3x2/LI";
 import LT from "country-flag-icons/react/3x2/LT";
 import LU from "country-flag-icons/react/3x2/LU";
 import LV from "country-flag-icons/react/3x2/LV";
+import MD from "country-flag-icons/react/3x2/MD";
+import MK from "country-flag-icons/react/3x2/MK";
 import MT from "country-flag-icons/react/3x2/MT";
 import NL from "country-flag-icons/react/3x2/NL";
 import NO from "country-flag-icons/react/3x2/NO";
@@ -36,8 +46,8 @@ import SI from "country-flag-icons/react/3x2/SI";
 import SK from "country-flag-icons/react/3x2/SK";
 
 const MAP = {
-  AE, KW, QA, SA, AT, BE, BG, CH, CY, CZ, DE, DK, EE, ES, FI, FR, GB, GR, HR, HU,
-  IE, IS, IT, LI, LT, LU, LV, MT, NL, NO, PL, PT, RO, SE, SI, SK,
+  OM, BH, TR, MY, JP, KR, AU, MU, AE, KW, QA, SA, AT, BE, BG, CH, CY, CZ, DE, DK, EE, ES, FI, FR, GB, GR, HR, HU,
+  IE, IS, IT, LI, LT, LU, LV, MD, MK, MT, NL, NO, PL, PT, RO, SE, SI, SK,
 } as const;
 
 export type CountryCode = keyof typeof MAP;

@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/format-date";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { renderMarkdown } from "@/lib/markdown";
 import { Header } from "@/components/site/Header";
@@ -88,7 +89,7 @@ function PostPage() {
           )}
           {post.date && (
             <span className="inline-flex items-center gap-1">
-              <Calendar className="h-3 w-3" /> {new Date(post.date).toLocaleDateString()}
+              <Calendar className="h-3 w-3" /> {formatDate(post.date)}
             </span>
           )}
         </div>

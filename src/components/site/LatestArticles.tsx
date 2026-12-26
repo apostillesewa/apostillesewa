@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/format-date";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Calendar } from "lucide-react";
 import { listPublishedPostsBundled } from "@/lib/blog-bundled";
@@ -51,7 +52,7 @@ export function LatestArticles() {
               )}
               <div className="mt-4 inline-flex items-center gap-1 text-[11px] text-muted-foreground">
                 <Calendar className="h-3 w-3" />
-                {p.date ? new Date(p.date).toLocaleDateString() : ""}
+                {p.date ? formatDate(p.date) : ""}
               </div>
             </Link>
           ))}

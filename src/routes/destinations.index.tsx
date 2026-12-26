@@ -26,7 +26,7 @@ export const Route = createFileRoute("/destinations/")({
   component: DestinationsPage,
 });
 
-const REGIONS: Country["region"][] = ["Gulf", "Schengen", "EU (non-Schengen)", "Non-EU"];
+const REGIONS: Country["region"][] = ["Gulf", "Schengen", "EU (non-Schengen)", "Non-EU", "Asia and Pacific"];
 
 function DestinationsPage() {
   return (
@@ -48,7 +48,7 @@ function DestinationsPage() {
           return (
             <section key={r} id={r === "Gulf" ? "gulf" : r === "Schengen" ? "europe" : undefined} className="scroll-mt-24 border-b border-border">
               <div className="mx-auto max-w-7xl px-6 py-12">
-                <h2 className="text-xl font-bold text-foreground">{r}</h2>
+                <h2 className="text-xl font-bold text-foreground">{r === "Non-EU" ? "UK, Turkey and other Europe" : r}</h2>
                 <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {list.map((c) => (
                     <Link

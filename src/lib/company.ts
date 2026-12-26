@@ -2,9 +2,9 @@
 // An empty page stays hidden: noindex, not in the sitemap, not linked in the footer.
 
 export const FEES: { item: string; governmentFee: string; serviceFee: string; time: string }[] = [
-  // { item: "MOFA attestation, per page", governmentFee: "NPR ...", serviceFee: "NPR ...", time: "... working days" },
+  { item: "Police clearance (PCC) for UAE: Nepal MOFA attestation", governmentFee: "NPR 500", serviceFee: "NPR 1,500", time: "Ask for current timing" },
 ];
-export const FEES_UPDATED = ""; // "2027-01-05"
+export const FEES_UPDATED = "2026-12-25";
 
 export const REFUND_TERMS: string[] = [
   // "Before we file: ...",

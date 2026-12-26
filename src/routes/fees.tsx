@@ -26,6 +26,7 @@ export const Route = createFileRoute("/fees")({
           </table>
         </div>
       )}
+      <p>For any other country or document, send us a message on WhatsApp for the fee.</p>
       {FEES_UPDATED && <p className="text-muted-foreground">Last updated {FEES_UPDATED}.</p>}
       {REFUND_TERMS.length > 0 && (
         <div>

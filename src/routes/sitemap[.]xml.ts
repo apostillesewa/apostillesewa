@@ -37,6 +37,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/blog", changefreq: "weekly", priority: "0.8" },
           { path: "/privacy", changefreq: "yearly", priority: "0.3" },
           { path: "/destinations", changefreq: "monthly", priority: "0.8" },
+          { path: "/visa-support", lastmod: "2026-12-26", changefreq: "monthly", priority: "0.6" },
           ...SERVICES.map((s) => ({
             path: `/services/${s.slug}`,
             lastmod: SERVICES_UPDATED,

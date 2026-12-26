@@ -30,9 +30,9 @@ export const SERVICES: ServiceContent[] = [
     description: "Ministry of Foreign Affairs attestation in Kathmandu for degrees, certificates, PCC and business documents. Free document check on WhatsApp.",
     intro: "Most Nepali documents need attestation by the Ministry of Foreign Affairs before a foreign embassy or authority will look at them.",
     documents: ["Academic certificates and transcripts", "Birth, marriage and relationship certificates", "Police Clearance Certificate", "Powers of attorney and company documents"],
-    steps: ["Send a photo for a free check.", "Complete any notary, board or Ministry of Education verification.", "File the online application and the originals at the Consular Services Department.", "Receive a scan, then the originals."],
+    steps: ["Send a photo for a free check.", "Complete any notary, board or Ministry of Education verification.", "Police clearance: apply online. Other documents: apply online, then visit the Consular Services Department on your appointment date.", "Receive a scan, then the originals."],
     pitfalls: ["Going to MOFA before the source authority has verified the document.", "Names or dates that do not match the passport."],
-    related: [EMB, PCC, UAE],
+    related: [{ label: "How to apply and book a MOFA appointment", to: "/blog/how-to-attest-documents-nepal-mofa-consular-online" }, EMB, PCC, UAE],
   },
   {
     slug: "embassy-legalization",

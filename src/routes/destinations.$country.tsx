@@ -8,6 +8,7 @@ import { relatedPostsFor } from "@/lib/related";
 import { videosFor } from "@/lib/videos";
 import { breadcrumbs, pageMeta, pageTitle } from "@/lib/seo";
 import { PostLinks, VideoStrip, WhatsAppButton } from "@/components/site/Shared";
+import { CountryVisaSupport } from "@/components/site/VisaSupport";
 import { MobileTabBar } from "@/components/site/MobileTabBar";
 import { Flag } from "@/components/site/Flag";
 import { ArrowLeft, CheckCircle2, ArrowRight, MessageCircle, ChevronDown } from "lucide-react";
@@ -131,6 +132,8 @@ function CountryPage() {
                   </li>
                 ))}
               </ol>
+
+              <CountryVisaSupport country={country} />
 
               <VideoStrip videos={videos} />
               <PostLinks title={`${country.name} guides`} posts={related} />

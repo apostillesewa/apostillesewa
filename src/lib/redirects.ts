@@ -7,5 +7,10 @@ export const BLOG_REDIRECTS: Record<string, string> = {
   "moving-eu-country-to-slovenia-pcc-passport-legalization-nepal": "slovenia-apostille-pcc-trc-legalization-nepal",
   // Old addresses Search Console reports as "Not found". A leading "/" means a non-blog page.
   "portugal-pcc-legalization-nepal-mofa-vfs-delhi-guide": "portugal-pcc-legalization-nepal-aima-vfs-guide",
+  // Older MOFA guide, written before the online attestation system.
+  "mofa-consular-services-nepal-document-legalization-guide": "how-to-attest-documents-nepal-mofa-consular-online",
+  // These said the Danish Embassy legalizes Nepali documents. Danish missions state they do not legalize foreign documents.
+  "denmark-embassy-divorce-certificate-legalization-nepal": "/destinations/denmark",
+  "denmark-document-legalization-siri-visa-guide-nepal": "/destinations/denmark",
   "canada-express-entry-nepali-documents-legalization-guide": "/services/wes-canada-eca",
 };

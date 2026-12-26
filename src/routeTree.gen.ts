@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as VisaSupportRouteImport } from './routes/visa-support'
 import { Route as SuccessRouteImport } from './routes/success'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SigninRouteImport } from './routes/signin'
@@ -35,6 +36,11 @@ import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 
+const VisaSupportRoute = VisaSupportRouteImport.update({
+  id: '/visa-support',
+  path: '/visa-support',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SuccessRoute = SuccessRouteImport.update({
   id: '/success',
   path: '/success',
@@ -174,6 +180,7 @@ export interface FileRoutesByFullPath {
   '/signin': typeof SigninRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/success': typeof SuccessRoute
+  '/visa-support': typeof VisaSupportRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/admin/login': typeof AdminLoginRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -200,6 +207,7 @@ export interface FileRoutesByTo {
   '/signin': typeof SigninRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/success': typeof SuccessRoute
+  '/visa-support': typeof VisaSupportRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/admin/login': typeof AdminLoginRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -228,6 +236,7 @@ export interface FileRoutesById {
   '/signin': typeof SigninRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/success': typeof SuccessRoute
+  '/visa-support': typeof VisaSupportRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/admin/login': typeof AdminLoginRoute
   '/blog/$slug': typeof BlogSlugRoute
@@ -256,6 +265,7 @@ export interface FileRouteTypes {
     | '/signin'
     | '/sitemap.xml'
     | '/success'
+    | '/visa-support'
     | '/admin'
     | '/admin/login'
     | '/blog/$slug'
@@ -282,6 +292,7 @@ export interface FileRouteTypes {
     | '/signin'
     | '/sitemap.xml'
     | '/success'
+    | '/visa-support'
     | '/admin'
     | '/admin/login'
     | '/blog/$slug'
@@ -309,6 +320,7 @@ export interface FileRouteTypes {
     | '/signin'
     | '/sitemap.xml'
     | '/success'
+    | '/visa-support'
     | '/_authenticated/admin'
     | '/admin/login'
     | '/blog/$slug'
@@ -337,6 +349,7 @@ export interface RootRouteChildren {
   SigninRoute: typeof SigninRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SuccessRoute: typeof SuccessRoute
+  VisaSupportRoute: typeof VisaSupportRoute
   AdminLoginRoute: typeof AdminLoginRoute
   BlogSlugRoute: typeof BlogSlugRoute
   DestinationsCountryRoute: typeof DestinationsCountryRoute
@@ -351,6 +364,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/visa-support': {
+      id: '/visa-support'
+      path: '/visa-support'
+      fullPath: '/visa-support'
+      preLoaderRoute: typeof VisaSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/success': {
       id: '/success'
       path: '/success'
@@ -556,6 +576,7 @@ const rootRouteChildren: RootRouteChildren = {
   SigninRoute: SigninRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SuccessRoute: SuccessRoute,
+  VisaSupportRoute: VisaSupportRoute,
   AdminLoginRoute: AdminLoginRoute,
   BlogSlugRoute: BlogSlugRoute,
   DestinationsCountryRoute: DestinationsCountryRoute,

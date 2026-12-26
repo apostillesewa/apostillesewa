@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/format-date";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -84,7 +85,7 @@ function BlogIndex() {
                   <div className="mt-5 flex items-center justify-between border-t border-border pt-3 text-[11px] text-muted-foreground">
                     <span className="inline-flex items-center gap-1">
                       <Calendar className="h-3 w-3" />
-                      {p.date ? new Date(p.date).toLocaleDateString() : ""}
+                      {p.date ? formatDate(p.date) : ""}
                     </span>
                     <span className="inline-flex items-center gap-1 font-semibold" style={{ color: "#1A5CFF" }}>
                       Read article <ArrowRight className="h-3 w-3" />

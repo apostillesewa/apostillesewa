@@ -64,6 +64,7 @@ export function Footer() {
               { label: "Translation", to: "/services/translation" },
               { label: "For Manpower Agencies", to: "/services/manpower-agencies" },
               { label: "For Consultancies", to: "/services/education-consultancies" },
+              { label: "Visa File Support (optional)", to: "/visa-support" },
             ]}
           />
           <FooterCol

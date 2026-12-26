@@ -94,6 +94,9 @@ export function Header() {
                   </span>
                 </Link>
               ))}
+              <Link to="/visa-support" className="col-span-2 mt-1 border-t border-border px-3 pb-1 pt-3 text-left text-sm text-muted-foreground hover:text-foreground">
+                <span className="font-semibold text-primary">Visa file support</span> · optional add-on: forms, insurance, reservations
+              </Link>
             </div>
           </DropdownButton>
 
@@ -195,6 +198,9 @@ export function Header() {
                   {s.label}
                 </Link>
               ))}
+              <Link to="/visa-support" className="block w-full border-t border-border/60 px-3 py-2.5 text-left text-sm font-semibold text-primary">
+                Visa file support <span className="font-normal text-muted-foreground">(optional add-on)</span>
+              </Link>
             </MobileAccordion>
 
             <MobileAccordion

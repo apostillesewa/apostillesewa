@@ -23,7 +23,8 @@ const OTHER = "Another country";
 
 const GROUPS = [
   { label: "Gulf", list: COUNTRIES.filter((c) => c.region === "Gulf") },
-  { label: "Europe and UK", list: COUNTRIES.filter((c) => c.region !== "Gulf") },
+  { label: "Europe and UK", list: COUNTRIES.filter((c) => c.region !== "Gulf" && c.region !== "Asia and Pacific") },
+  { label: "Asia and Pacific", list: COUNTRIES.filter((c) => c.region === "Asia and Pacific") },
 ];
 
 const REQUIREMENTS: Record<string, string[]> = {
