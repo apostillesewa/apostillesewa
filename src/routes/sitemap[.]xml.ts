@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { COUNTRIES } from "@/lib/countries";
+import { DESTINATIONS, HUB_PATH } from "@/data/reunificationDestinations";
 import { SERVICES } from "@/lib/services";
 import { publishedVideos } from "@/lib/videos";
 import { listPublishedPostsBundled } from "@/lib/blog-bundled";
@@ -38,6 +39,13 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/privacy", changefreq: "yearly", priority: "0.3" },
           { path: "/destinations", changefreq: "monthly", priority: "0.8" },
           { path: "/visa-support", lastmod: "2026-12-26", changefreq: "monthly", priority: "0.6" },
+          { path: HUB_PATH, lastmod: "2026-12-27", changefreq: "monthly", priority: "0.8" },
+          ...DESTINATIONS.filter((d) => d.hasGuide).map((d) => ({
+            path: `${HUB_PATH}/${d.slug}`,
+            lastmod: "2026-12-27",
+            changefreq: "monthly" as const,
+            priority: "0.8",
+          })),
           ...SERVICES.map((s) => ({
             path: `/services/${s.slug}`,
             lastmod: SERVICES_UPDATED,

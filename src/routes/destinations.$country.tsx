@@ -4,6 +4,7 @@ import { Header } from "@/components/site/Header";
 import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
 import { Footer } from "@/components/site/Footer";
 import { getCountry, processWord, GENERAL_STEPS } from "@/lib/countries";
+import { getDestination } from "@/data/reunificationDestinations";
 import { relatedPostsFor } from "@/lib/related";
 import { videosFor } from "@/lib/videos";
 import { breadcrumbs, pageMeta, pageTitle } from "@/lib/seo";
@@ -132,6 +133,16 @@ function CountryPage() {
                   </li>
                 ))}
               </ol>
+
+              {getDestination(country.slug)?.hasGuide && (
+                <Link
+                  to="/family-reunification/$country"
+                  params={{ country: country.slug }}
+                  className="mt-6 block rounded-2xl border border-primary/30 bg-primary/5 p-5 text-sm font-semibold text-primary"
+                >
+                  Joining family in {country.name}? See the family reunification guide →
+                </Link>
+              )}
 
               <CountryVisaSupport country={country} />
 

@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   FileSignature,
   HeartHandshake,
+  Users,
 } from "lucide-react";
 import { Logo } from "./Logo";
 import { buildWhatsAppUrl, GENERAL_WA_MESSAGE } from "@/lib/contact";
@@ -32,6 +33,7 @@ const SERVICES: ServiceItem[] = [
   { label: "WES / Canada ECA", to: "/services/wes-canada-eca", description: "Transcript support", icon: FileCheck2 },
   { label: "Health Professionals", to: "/services/health-professional-documents", description: "Nursing and medical", icon: HeartHandshake },
   { label: "VFS Support", to: "/services/vfs-attestation-support", description: "Submission preparation", icon: ShieldCheck },
+  { label: "Family Reunification", to: "/family-reunification", description: "Schengen, Balkans and Gulf", icon: Users },
 ];
 
 const NEPALIS_ABROAD: ServiceItem[] = [

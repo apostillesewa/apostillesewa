@@ -1,0 +1,449 @@
+"""Build fillable Word working copies of the Malta forms.
+
+    pip install python-docx pypdf
+    python scripts/forms/build_docx.py
+
+The layouts are rebuilt by hand (automatic PDF conversion clips these forms).
+Long legal text is read straight from the reference PDFs so it is not retyped.
+Re-check every field against the new PDF whenever an authority issues a new edition.
+"""
+
+import re
+from pathlib import Path
+
+from docx import Document
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.oxml import parse_xml
+from docx.oxml.ns import qn
+from docx.shared import Mm, Pt, RGBColor
+from pypdf import PdfReader
+
+DIR = Path(__file__).resolve().parents[2] / "public/downloads/family-reunification/malta"
+NS = (
+    'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
+    'xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml"'
+)
+NOTICE = (
+    "Editable working copy prepared by Apostille Sewa from the {src}. It is not an official edition. "
+    "Check the latest official form before you submit; where an office requires its own form, "
+    "copy your answers onto the official PDF."
+)
+WIDTH = 180  # mm of text on A4 with 15 mm margins
+
+
+def new_doc(src):
+    d = Document()
+    s = d.sections[0]
+    s.page_width, s.page_height = Mm(210), Mm(297)
+    s.left_margin = s.right_margin = s.top_margin = s.bottom_margin = Mm(15)
+    d.settings.element.find(qn("w:zoom")).set(qn("w:percent"), "100")
+    st = d.styles["Normal"]
+    st.font.name, st.font.size = "Arial", Pt(10)
+    st.paragraph_format.space_after = Pt(3)
+    for name in ("Heading 1", "Heading 2"):
+        h = d.styles[name]
+        h.font.name, h.font.color.rgb = "Arial", RGBColor(0x14, 0x23, 0x4B)
+        for key in ("w:asciiTheme", "w:hAnsiTheme", "w:eastAsiaTheme", "w:cstheme"):
+            h.element.rPr.rFonts.attrib.pop(qn(key), None)
+    d.styles["Heading 1"].font.size = Pt(15)
+    d.styles["Heading 2"].font.size = Pt(11.5)
+    p = d.add_paragraph()
+    r = p.add_run(NOTICE.format(src=src))
+    r.italic, r.font.size = True, Pt(8)
+    return d
+
+
+def text_field(p, hint="Click to type"):
+    p._p.append(parse_xml(
+        f'<w:sdt {NS}><w:sdtPr><w:showingPlcHdr/><w:text/></w:sdtPr><w:sdtContent><w:r>'
+        f'<w:rPr><w:color w:val="808080"/></w:rPr><w:t>{hint}</w:t></w:r></w:sdtContent></w:sdt>'
+    ))
+
+
+def checkbox(p, label=""):
+    p._p.append(parse_xml(
+        f'<w:sdt {NS}><w:sdtPr><w14:checkbox><w14:checked w14:val="0"/>'
+        '<w14:checkedState w14:val="2612" w14:font="MS Gothic"/>'
+        '<w14:uncheckedState w14:val="2610" w14:font="MS Gothic"/></w14:checkbox></w:sdtPr>'
+        '<w:sdtContent><w:r><w:rPr><w:rFonts w:ascii="MS Gothic" w:eastAsia="MS Gothic" w:hAnsi="MS Gothic"/></w:rPr>'
+        '<w:t>\u2610</w:t></w:r></w:sdtContent></w:sdt>'
+    ))
+    if label:
+        p.add_run(f" {label}   ")
+
+
+def table(d, widths, rows):
+    t = d.add_table(rows=rows, cols=len(widths))
+    t.style, t.alignment, t.autofit = "Table Grid", WD_TABLE_ALIGNMENT.CENTER, False
+    for col, w in zip(t._tbl.tblGrid.findall(qn("w:gridCol")), widths):
+        col.set(qn("w:w"), str(int(w * 56.7)))
+    for row in t.rows:
+        for c, w in zip(row.cells, widths):
+            c.width = Mm(w)
+    return t
+
+
+def fields(d, labels):
+    """Two columns: label, fill-in box."""
+    t = table(d, [70, WIDTH - 70], len(labels))
+    for row, label in zip(t.rows, labels):
+        row.cells[0].text = label
+        value = row.cells[1].paragraphs[0]
+        if isinstance(label, str):
+            text_field(value)
+
+
+def options(d, label, choices):
+    t = table(d, [70, WIDTH - 70], 1)
+    t.rows[0].cells[0].text = label
+    p = t.rows[0].cells[1].paragraphs[0]
+    for c in choices:
+        checkbox(p, c)
+
+
+def pdf_lines(name, start, end):
+    text = "\n".join(p.extract_text() for p in PdfReader(DIR / name).pages)
+    a = text.index(start)
+    b = text.index(end, a) if end else len(text)
+    return text[a:b]
+
+
+# Words the PDF text layer splits in two.
+SPLITS = {"sup plied": "supplied", "ex ternal": "external", "i dentifying": "identifying",
+          "annulme nt": "annulment", "th e relevant": "the relevant"}
+
+
+def paragraphs(d, raw):
+    """Re-join wrapped PDF lines into paragraphs."""
+    for bad, good in SPLITS.items():
+        raw = raw.replace(bad, good)
+    buf = ""
+    for line in raw.splitlines():
+        line = line.strip()
+        if not line or re.match(r"^(\[page \d|\d of \d|\d$)", line):
+            continue
+        buf += (" " if buf else "") + line
+        if line.endswith((".", ":", ";")):
+            d.add_paragraph(buf)
+            buf = ""
+    if buf:
+        d.add_paragraph(buf)
+
+
+def checklist():
+    src = "malta-family-reunification-vfs-checklist.pdf"
+    d = new_doc("Malta High Commission India checklist (file dated November 2023)")
+    d.add_heading("Malta Family Reunification Visa Checklist", 1)
+    d.add_paragraph("High Commission of Malta, India. Documents should not be printed back-to-back.")
+    items = [
+        ("1", "Application Form duly filled in and signed by the applicant."),
+        ("2", "One recent passport size photograph in colour with white background (3.5cm by 4.5cm). Please do not staple the photographs to the Application Form."),
+        ("3", "Passport/Travel document must:\na) Be valid for at least 3 months after the intended stay;\nb) Be issued within the previous 10 years and not valid for more than 10 years;\nc) Have at least 3 blank pages."),
+        ("4", "Overseas Travel Medical Insurance valid for all Schengen countries. The insurance must cover the applicant for at least 30,000 Euros or equivalent for all risks (accident, illness, medical emergency, evacuation, etc). The policy must clearly specify the period of validity and must cover at least 91 days from date of travel to Malta."),
+        ("5", "Confirmed Travel Itinerary with travel dates."),
+        ("6", "Proof of Sufficient Funds:\n- Original bank statement showing movements in the last six months, duly stamped and signed by the bank.\n- Letter (signed and stamped) from the bank stating the available balance."),
+        ("7", "Proof of Accommodation for the duration of the course:\n\u2018Declaration of Proof\u2019 completely filled in, signed by the invitee and photocopy of invitee\u2019s same declaration. All in original, witnessed by (Maltese) Public Notary. If the applicant is travelling to several Member States, proof of accommodation in each of them.\nDocuments to be attached:\n- Copy of the Host\u2019s ID Card and of the bio-data page of the Invitee\u2019s Passport;\n- Proof of residence (i.e., property title deeds, rental agreement, energy bills);\n- Proof of income (salary slip, receipt of pension, official document stating the amount of income);\n- If applicable, health insurance policy for the invited person(s)."),
+        ("8", "Original Marriage Certificate legalised in the country of origin.\n- Legalised by the Foreign Ministry of Nepal;\n- Legalised by the Embassy of Nepal in New Delhi, and;\n- Counter legalised by the High Commission of Malta in New Delhi."),
+        ("9", "Original Birth Certificate (in the case of minors) legalised in the country of origin.\n- Legalised by the Foreign Ministry of Nepal;\n- Legalised by the Embassy of Nepal in New Delhi, and;\n- Counter legalised by the High Commission of Malta in New Delhi."),
+        ("10", "Family reunification certificate issued by Identit\u00e0."),
+        ("11", "Letter of invitation from the spouse in Malta, legalised/notarised by a notary or a lawyer in Malta."),
+        ("12", "Copy of the passport bio page & Identity Card of the spouse/children in the country of origin."),
+        ("13", "Copy of the passport bio page only."),
+        ("14", "- Notarised No Objection Certificate by both parents if applicant is a minor, or;\n- If travelling with one of the parents a No Objection Affidavit from other parent must be provided."),
+        ("15", "Adhaar Card."),
+        ("16", "Nepali Citizenship (certified true copy) for Nepali citizens residing in Nepal."),
+    ]
+    t = table(d, [10, 140, 15, 15], len(items) + 1)
+    for c, head in zip(t.rows[0].cells, ("#", "Document", "Yes", "No")):
+        c.paragraphs[0].add_run(head).bold = True
+    t.rows[0]._tr.get_or_add_trPr().append(parse_xml(f"<w:tblHeader {NS}/>"))
+    for row, (n, item) in zip(t.rows[1:], items):
+        row.cells[0].text, row.cells[1].text = n, item
+        checkbox(row.cells[2].paragraphs[0])
+        checkbox(row.cells[3].paragraphs[0])
+    d.add_heading("General Rules", 2)
+    for rule in (
+        "Submission of the above documentation does not guarantee that a visa is granted.",
+        "The application form and all documents (original + copy) are to be submitted in person.",
+        "Applications will be refused by the High Commission if accompanied by forged documents.",
+        "The Visa fee will not be refunded in case of refusal unless application is inadmissible.",
+        "Visa applications should be submitted at least 15 days prior to date of travel.",
+        "The High Commission reserves the right to request further documentation and/or personal interview.",
+        "Should you wish to keep original documents, kindly include also an A4 photocopies together with the originals when submitting applications.",
+        "A 5-day limit for submission of missing documents via VFS.",
+        "Failure to comply with the above, may lead to outright refusal.",
+    ):
+        d.add_paragraph(rule, style="List Bullet")
+    fields(d, ["Applicant\u2019s name", "Passport number", "Visa fee", "Comments, if any"])
+    d.add_paragraph("\nSignature: ______________________")
+    d.add_paragraph("VFS staff name: ______________________    Date: ______________")
+    d.save(DIR / "malta-family-reunification-vfs-checklist.docx")
+
+
+def form_g():
+    src = "malta-form-g01.pdf"
+    d = new_doc("Identit\u00e0 Form G.01 (version 3.2 dated 20/09/2024)")
+    d.add_heading("Form G.01: Family Reunification (S.L. 217.06), New Application", 1)
+    d.add_heading("Applicability", 2)
+    first = PdfReader(DIR / src).pages[0].extract_text()
+    paragraphs(d, first[first.index("Sponsor must hold"):])
+    d.add_heading("01  Personal details of family member", 2)
+    d.add_paragraph("To be filled in by persons who are not nationals of an EU Member State, Iceland, Liechtenstein, Norway or Switzerland.")
+    fields(d, ["Residence Permit No. A", "Date of issue", "Valid until", "Surname", "Name", "Maiden surname (if applicable)",
+               "Current nationality", "Nationality at birth", "Country of birth", "Place of birth"])
+    options(d, "Marital status", ["Single", "Married", "Separated", "Divorced", "Widowed", "Cohabitant"])
+    options(d, "Gender", ["Male", "Female", "X"])
+    fields(d, ["Date of birth", "Telephone No.", "Mobile No.", "Email address"])
+    options(d, "Travel document type", ["Passport", "Foreign ID", "Other (specify below)"])
+    fields(d, ["Other document type", "Travel document No.", "Country of issue", "Date of issue", "Valid until"])
+    options(d, "Is the family member of the sponsor already present in Malta?", ["Yes", "No"])
+    fields(d, ["If yes, date of first entry", "Period of time that will be spent residing in Malta during each calendar year (days / months)"])
+    d.add_heading("02  Personal details of sponsor granted residence in Malta", 2)
+    fields(d, ["Residence Permit No. A", "Surname", "Maiden surname (if applicable)", "Name"])
+    options(d, "Relationship of the family member to the sponsor", ["Spouse of the sponsor (over 21 years of age)", "Minor child of the sponsor (under 18 years of age)"])
+    fields(d, ["Date of first settlement in Malta", "Type of permit", "Date of issue", "Valid until", "Intended duration of stay in Malta",
+               "Country of residence prior to settlement in Malta", "Intended country of next settlement",
+               "Total number of family members subject to this family reunification application",
+               "Total family members that may be subject to a family reunification application"])
+    options(d, "Are any of them legally present in Malta?", ["Yes", "No"])
+    d.add_heading("03  Address in Malta", 2)
+    fields(d, ["Property No./Name", "Street name", "Locality", "Post code"])
+    d.add_heading("04  Permanent address abroad", 2)
+    fields(d, ["Property No./Name", "Street name", "Locality", "Post code", "Country"])
+    d.add_heading("05  Declaration by the applicant and the family member", 2)
+    d.add_paragraph("I hereby solemnly declare that the information given in this application is true to the best of my knowledge and belief and that no details have been omitted that could be of direct importance when the application is considered.")
+    d.add_paragraph("\nSponsor\u2019s signature: ______________________    Date: ______________")
+    d.add_paragraph("\nFamily member\u2019s signature: ______________________    Date: ______________")
+    d.add_heading("Checklist of supporting documents", 2)
+    d.add_paragraph("Summarised from page 3 of the official form. Originals are presented at the appointment.")
+    for item in (
+        "Covering letter signed by the sponsor: legal residence in Malta for the last two years, reasons for the request, prospects of permanent residence",
+        "Evidence of prospects of permanent residence in Malta",
+        "Copy of the sponsor\u2019s Maltese residence permit",
+        "Apostilled or legalised documents proving the family relationship (marriage and birth certificates)",
+        "Architect\u2019s attestation that the accommodation is normal for a comparable family and meets health and safety standards",
+        "Copy of the lease agreement",
+        "Copy of the Housing Authority approval letter showing the lease is registered",
+        "Proof of stable and regular resources: at least the average wage in Malta plus 20% for each family member",
+        "Health insurance of at least EUR 100,000 for each dependent, valid for the whole first year of the permit (presented at the biometric appointment)",
+        "Full copies of the family member\u2019s passport",
+        "Minor with sponsor having sole custody: legal proof of care and full custody",
+        "Minor with shared custody: signed agreement of the other parent",
+        "Health screening documents (hpdp.gov.mt/idcu/health_screening/family_reunification)",
+        "Lease Agreement Professional Attestation Form (new applications, or a new address at renewal)",
+    ):
+        p = d.add_paragraph()
+        checkbox(p)
+        p.add_run(" " + item)
+    d.add_paragraph("Identit\u00e0 may ask for more. Pages 3 and 4 of the official PDF carry the full notes and privacy policy.")
+    d.save(DIR / "malta-form-g01.docx")
+
+
+def visa_form():
+    src = "malta-schengen-visa-application-form.pdf"
+    d = new_doc("harmonised Schengen visa application form (PDF dated July 2024)")
+    d.add_heading("Harmonised Application Form: Application for Schengen Visa", 1)
+    d.add_paragraph("This application form is free. Family members of EU, EEA or CH citizens, or of UK nationals who are Withdrawal Agreement beneficiaries, shall not fill in fields 21, 22, 30, 31 and 32 (marked with *). Fields 1-3 shall be filled in according to the data in the travel document. Photo: 3.5 cm x 4.5 cm.")
+    fields(d, ["1. Surname (family name)", "2. Surname at birth (former family name(s))", "3. First name(s) (given name(s))",
+               "4. Date of birth (day-month-year)", "5. Place of birth", "6. Country of birth", "7. Current nationality",
+               "Nationality at birth, if different", "Other nationalities"])
+    options(d, "8. Sex", ["Male", "Female"])
+    options(d, "9. Civil status", ["Single", "Married", "Registered Partnership", "Separated", "Divorced", "Widow(er)", "Other"])
+    fields(d, ["10. Parental authority (minors) / legal guardian: surname, first name, address if different, telephone, e-mail, nationality",
+               "11. National identity number, where applicable"])
+    options(d, "12. Type of travel document", ["Ordinary passport", "Diplomatic passport", "Service passport", "Official passport", "Special passport", "Other"])
+    fields(d, ["13. Number of travel document", "14. Date of issue", "15. Valid until", "16. Issued by (country)"])
+    d.add_heading("17. EU, EEA or CH citizen family member (or UK Withdrawal Agreement beneficiary), if applicable", 2)
+    fields(d, ["Surname (family name)", "First name(s)", "Date of birth", "Nationality", "Number of travel document or ID card"])
+    options(d, "18. Family relationship with that citizen", ["Spouse", "Child", "Grandchild", "Dependent ascendant", "Registered Partnership", "Other"])
+    fields(d, ["19. Applicant\u2019s home address and e-mail address", "Telephone no."])
+    options(d, "20. Residence in a country other than the country of current nationality", ["No", "Yes (give details below)"])
+    fields(d, ["Residence permit or equivalent, No., valid until", "*21. Current occupation",
+               "*22. Employer and employer\u2019s address and telephone. Students: name and address of educational establishment"])
+    options(d, "23. Purpose(s) of the journey", ["Tourism", "Business", "Visiting family or friends", "Cultural", "Sports", "Official visit", "Medical reasons", "Study", "Airport transit", "Other"])
+    fields(d, ["24. Additional information on purpose of stay", "25. Member State of main destination (and others, if applicable)", "26. Member State of first entry"])
+    options(d, "27. Number of entries requested", ["Single entry", "Two entries", "Multiple entries"])
+    fields(d, ["Intended date of arrival of the first intended stay in the Schengen area", "Intended date of departure after the first intended stay"])
+    options(d, "28. Fingerprints collected previously for a Schengen visa", ["No", "Yes"])
+    fields(d, ["Date and visa sticker number, if known", "29. Entry permit for the final country of destination: issued by, valid from, until",
+               "*30. Inviting person(s) in the Member State(s), or hotel(s) / temporary accommodation(s)",
+               "Address and e-mail of inviting person(s) / accommodation", "Telephone no.", "*31. Name and address of inviting company/organisation",
+               "Contact person in company/organisation: name, address, telephone, e-mail", "Telephone no. of company/organisation"])
+    options(d, "*32. Travel and living costs are covered", ["by the applicant", "by a sponsor referred to in field 30 or 31", "by another sponsor"])
+    options(d, "Means of support (applicant)", ["Cash", "Traveller\u2019s cheques", "Credit card", "Pre-paid accommodation", "Pre-paid transport", "Other"])
+    options(d, "Means of support (sponsor)", ["Cash", "Accommodation provided", "All expenses covered", "Pre-paid transport", "Other"])
+    fields(d, ["33. Person filling in the form, if different from the applicant", "Address and e-mail of that person", "Telephone No."])
+    d.add_heading("Declarations", 2)
+    paragraphs(d, pdf_lines(src, "I am aware that the visa fee", "Place and date"))
+    fields(d, ["Place and date"])
+    d.add_paragraph("\nSignature: ______________________")
+    d.add_paragraph("\nSignature of parental authority / legal guardian, if applicable: ______________________")
+    d.save(DIR / "malta-schengen-visa-application-form.docx")
+
+
+def cvu_checklist():
+    d = new_doc("Identit\u00e0 Central Visa Unit checklist (version 2.1 dated 18.11.2023)")
+    d.add_heading("Documentation required for Family Reunification Visa (more than 90 days)", 1)
+    d.add_paragraph("Identit\u00e0 also publishes version 2.2 dated 15.04.2025. Compare before you submit.")
+    minor = ("\n- Copy of minor\u2019s passport;\n- Copy of both parents\u2019 passport;\n- Original birth certificate legalised "
+             "in the country of origin and translated in English by an official translator.")
+    items = [
+        ("01", "Fully filled in Visa Application form signed by the applicant."),
+        ("02", "Passport. Must have a minimum validity of 8 months."),
+        ("03", "1 passport photo according to ICAO standards."),
+        ("04", "Family reunification certificate issued by the Expatriates unit, Identit\u00e0."),
+        ("05", "Flight ticket details. Full flight itinerary indicating applicant\u2019s name, date of flight and all stops, preferably transiting outside the Schengen area."),
+        ("06", "Invitation letter by sponsor, confirming that he will be inviting family member/s to stay in Malta."),
+        ("07", "Proof of accommodation:\n- Declaration of proof, where the host provides free accommodation. Signed and stamped by a local lawyer or notary, with a copy of the host\u2019s ID card and proof of residence such as a utility bill. State any secondary address.\n- Lease agreement, signed by both parties, stating duration, home address, name of applicant, amount of rent and the names of persons living with the sponsor."),
+        ("08", "Medical and travel insurance:\n- Valid for the Schengen area;\n- Minimum medical coverage of \u20ac30,000;\n- Includes name, surname and passport number;\n- Assurance that the coverage will be valid for non-applicable residents."),
+        ("09", "Full passport copy."),
+        ("10", "Original marriage certificate legalised in the country of origin and translated in English by an official translator."),
+        ("", "Minors accompanying both parents also need:" + minor),
+        ("", "Minors accompanying one parent also need:" + minor),
+        ("12", "Parent\u2019s consent letter."),
+        ("13", "Host\u2019s Maltese residence card and passport."),
+        ("14", "Fees, by credit/visa card.\nStandard: 0-6 years free; 6-12 years \u20ac50; 12 years onwards \u20ac150.\nExtended: 0-6 years free; 6-12 years \u20ac50; 12 years onwards \u20ac250."),
+    ]
+    t = table(d, [12, 153, 15], len(items) + 1)
+    for c, head in zip(t.rows[0].cells, ("#", "Document", "Ready")):
+        c.paragraphs[0].add_run(head).bold = True
+    t.rows[0]._tr.get_or_add_trPr().append(parse_xml(f"<w:tblHeader {NS}/>"))
+    for row, (n, item) in zip(t.rows[1:], items):
+        row.cells[0].text, row.cells[1].text = n, item
+        checkbox(row.cells[2].paragraphs[0])
+    d.add_paragraph("All documents should be submitted in English.")
+    d.save(DIR / "malta-cvu-family-reunification-checklist.docx")
+
+
+def documentation_declaration():
+    d = new_doc("Identit\u00e0 VAC Documentation Declaration (version 1 dated 21.03.2025)")
+    d.add_heading("VAC Documentation Declaration", 1)
+    fields(d, ["Date (DD/MM/YYYY)", "VAC"])
+    d.add_paragraph("I, the undersigned, declare the following regarding my visa application submission:")
+    for n, text in enumerate((
+        "I declare that I am submitting the full documentation in line with the above checklist.",
+        "I acknowledge that my application includes missing documentation, in line with the above checklist, and that my visa application may be negatively impacted. Nevertheless, I wish to proceed with the application as is, with the following missing document/s:",
+        "I declare that I will submit the full documentation pertaining to the completion of my visa application in line with the above checklist, within the next five working days from the date of my appointment.",
+    ), 1):
+        p = d.add_paragraph(f"{n}.  ")
+        checkbox(p)
+        p.add_run("  " + text)
+        if n == 2:
+            text_field(d.add_paragraph(), "List the missing documents")
+    d.add_heading("For VFS use only", 2)
+    d.add_paragraph("If point (3) is selected, one of the following is to be selected after the five-day period elapses:")
+    for text in ("Applicant submitted full documentation following the five-day period above-mentioned.",
+                 "Applicant failed to attend within the five-day period above-mentioned.",
+                 "Applicant submitted partial documentation in line with the above checklist. The following documentation is still missing:"):
+        checkbox(d.add_paragraph(), text)
+    d.add_paragraph("\nApplicant\u2019s signature: ______________________")
+    d.add_paragraph("VFS officer\u2019s signature: ______________________")
+    d.save(DIR / "malta-vac-documentation-declaration.docx")
+
+
+def signature(d, who):
+    d.add_paragraph(f"\n{who}: ______________________    Date: ______________")
+
+
+def d_visa_form():
+    src = "malta-long-stay-d-visa-application-form.pdf"
+    d = new_doc("Identit\u00e0 long-stay (D) visa application (version 3 dated 17.03.2025)")
+    d.add_heading("Long Stay Maltese (D) Visa Application", 1)
+    d.add_heading("01  Applicant\u2019s details", 2)
+    options(d, "Title", ["Mr", "Mrs", "Ms", "Other"])
+    fields(d, ["Full legal surname (as on passport)", "Full legal given name(s) (as on passport)", "Identity document number",
+               "Nationality", "Other nationalities, if applicable", "Place of birth", "Country of birth", "Date of birth", "Current occupation"])
+    options(d, "Gender", ["Male", "Female", "Other"])
+    options(d, "Marital status", ["Never married", "Married", "Separated", "Other"])
+    fields(d, ["Fixed telephone No.", "Mobile No.", "Personal email address"])
+    options(d, "Type of travel document (passport the visa goes on)", ["Ordinary", "Diplomatic", "Service", "Special", "Temporary", "Other"])
+    fields(d, ["If other, specify", "Travel document No.", "Issuing country", "Date of issue", "Valid until"])
+    d.add_heading("02  Travel information", 2)
+    options(d, "Purpose of travel", ["Professional/Business", "Cultural", "Sports", "Official Visit", "Medical Reasons", "Study", "Adoption",
+                                     "Court", "Diplomat", "Employment", "Family Member - Diplomat", "Family Reunification",
+                                     "Family Member of an EU National", "Humanitarian", "Religious", "Long-term/Non-Tourism",
+                                     "Lost or Expired Documents", "Training", "Scientific Researcher", "Temporary Employment",
+                                     "Voluntary Work", "Working Holidays", "Sports Trials", "Seasonal Worker"])
+    fields(d, ["If employment, job title as in the Maltese employment contract", "Border of first entry", "Tentative date of arrival",
+               "Tentative date of departure", "Current country of residence", "Home address", "District", "Province", "State", "City",
+               "Postcode", "Country"])
+    d.add_heading("03  Host details in Malta", 2)
+    options(d, "Host", ["Person", "Organisation"])
+    fields(d, ["Organisation\u2019s name", "Full name of host", "Host address", "City", "Postcode", "Identity document number",
+               "Fixed telephone No.", "Mobile No.", "Email address"])
+    options(d, "Who is paying", ["Myself", "Host Person", "Host Organisation"])
+    d.add_paragraph("See the Declaration of Proof form. Where applicable the host fills it in and you submit it with this form.")
+    fields(d, ["Your accommodation address in Malta", "City", "Postcode"])
+    d.add_heading("04  Parental authority / legal guardian (applicants under 18)", 2)
+    for n in (1, 2):
+        d.add_paragraph(f"Parent {n} / Legal guardian {n}")
+        fields(d, ["Surname", "Name", "Nationality", "Mobile number", "Email", "Address (if different from applicant\u2019s)", "Postcode", "Country"])
+    d.add_paragraph("If the family member is an EU, EEA or Swiss citizen, or has beneficiary status in Malta under the EU/UK Withdrawal Agreement, give their details:")
+    fields(d, ["Surname", "Name", "Travel document or ID card No.", "Date of birth", "Nationality"])
+    options(d, "Family relationship", ["Spouse", "Child", "Grandchild", "Dependent Ascendant", "Registered Partnership", "Other"])
+    signature(d, "Applicant\u2019s signature")
+    d.add_heading("05  Declaration", 2)
+    text = "\n".join(pg.extract_text() for pg in PdfReader(DIR / src).pages)
+    start = text.index("I am aware that the visa fee is not refunded")
+    end = text.index("Applicant\u2019s Signature", start) if "Applicant\u2019s Signature" in text[start:] else text.index("Applicant's Signature", start)
+    paragraphs(d, text[start:end])
+    signature(d, "Applicant\u2019s signature")
+    d.save(DIR / "malta-long-stay-d-visa-application-form.docx")
+
+
+def declaration_of_proof():
+    src = "malta-declaration-of-proof.pdf"
+    d = new_doc("Declaration of Proof form (no edition date printed)")
+    d.add_heading("Declaration of Proof", 1)
+    d.add_paragraph("In accordance with Article 14(4) of the Visa Code, for the purpose of inviting a third-country national subject to the visa obligation.")
+    options(d, "This declaration covers", ["Accommodation", "Bearing of costs"])
+    d.add_heading("I, the undersigned", 2)
+    fields(d, ["Surname", "Name", "Place of birth", "Nationality", "Identity card", "Residence permit No.", "Passport No.",
+               "Date of issue", "Place of issue", "Address"])
+    options(d, "At this address I am", ["Owner", "Tenant"])
+    fields(d, ["Occupation"])
+    p = d.add_paragraph()
+    checkbox(p, "declare being able to accommodate:")
+    for n in (1, 2):
+        d.add_heading(f"Person {n}", 2)
+        fields(d, ["Surname", "Name", "Place of birth", "Nationality", "Passport No.", "Address", "Relationship to the invitee"])
+    d.add_heading("3  Period of stay", 2)
+    fields(d, ["From (day / month / year)", "Until (day / month / year)"])
+    options(d, "Accommodation", ["at my abovementioned address", "at the following secondary address"])
+    fields(d, ["Secondary address"])
+    p = d.add_paragraph()
+    checkbox(p, "declare being able to bear living costs and repatriation for:")
+    checkbox(p, "person 1")
+    checkbox(p, "person 2")
+    p.add_run("during the period of stay under 3")
+    d.add_heading("Additional information", 2)
+    p = d.add_paragraph("Own travel medical insurance for the stay, as required by Article 12(1)(b) of the Visa Code, is taken by: ")
+    checkbox(p, "person 1")
+    checkbox(p, "person 2")
+    p = d.add_paragraph()
+    checkbox(p, "I subscribe to health insurance on their behalf during the period of stay.")
+    text = "\n".join(pg.extract_text() for pg in PdfReader(DIR / src).pages)
+    start = text.index("I am aware that the personal data")
+    body = text[start:text.index("Read and approved", start)]
+    paragraphs(d, re.sub(r"invited\s*\n\s*I solemnly", "invited.\nI solemnly", body))
+    signature(d, "Read and approved, host\u2019s signature")
+    signature(d, "Witnessed for certification of the signature of")
+    d.add_heading("Documents to be attached", 2)
+    for item in ("Copy of the host\u2019s ID card and of the bio-data page of the invitee\u2019s passport",
+                 "Proof of residence (property title deeds, rental agreement, energy bills)",
+                 "Proof of income (salary slip, pension receipt, official document stating the amount)",
+                 "If applicable, health insurance policy for the invited person(s)"):
+        d.add_paragraph(item, style="List Bullet")
+    d.add_paragraph("The \u201cFor use by the authority\u201d box on the official form is left to the authority.")
+    d.save(DIR / "malta-declaration-of-proof.docx")
+
+
+if __name__ == "__main__":
+    checklist()
+    form_g()
+    visa_form()
+    d_visa_form()
+    declaration_of_proof()
+    cvu_checklist()
+    documentation_declaration()
+    print("Built:", *sorted(p.name for p in DIR.glob("*.docx")), sep="\n  ")

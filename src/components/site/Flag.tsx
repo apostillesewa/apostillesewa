@@ -35,6 +35,10 @@ import LU from "country-flag-icons/react/3x2/LU";
 import LV from "country-flag-icons/react/3x2/LV";
 import MD from "country-flag-icons/react/3x2/MD";
 import MK from "country-flag-icons/react/3x2/MK";
+import AL from "country-flag-icons/react/3x2/AL";
+import BA from "country-flag-icons/react/3x2/BA";
+import ME from "country-flag-icons/react/3x2/ME";
+import RS from "country-flag-icons/react/3x2/RS";
 import MT from "country-flag-icons/react/3x2/MT";
 import NL from "country-flag-icons/react/3x2/NL";
 import NO from "country-flag-icons/react/3x2/NO";
@@ -48,6 +52,7 @@ import SK from "country-flag-icons/react/3x2/SK";
 const MAP = {
   OM, BH, TR, MY, JP, KR, AU, MU, AE, KW, QA, SA, AT, BE, BG, CH, CY, CZ, DE, DK, EE, ES, FI, FR, GB, GR, HR, HU,
   IE, IS, IT, LI, LT, LU, LV, MD, MK, MT, NL, NO, PL, PT, RO, SE, SI, SK,
+  AL, BA, ME, RS,
 } as const;
 
 export type CountryCode = keyof typeof MAP;
