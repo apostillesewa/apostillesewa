@@ -6,7 +6,7 @@ import { MobileTabBar } from "@/components/site/MobileTabBar";
 import { PostLinks, WhatsAppButton } from "@/components/site/Shared";
 import { Stepper } from "@/components/site/reunification/Parts";
 import { DOCUMENT_PAGES, getDocumentPage } from "@/data/documents";
-import { getCountryDocumentPage } from "@/data/countryDocuments";
+import { countryPageForDocument } from "@/data/countryDocuments";
 import { listPublishedPostsBundled } from "@/lib/blog-bundled";
 import { breadcrumbs, pageMeta, pageTitle } from "@/lib/seo";
 
@@ -97,10 +97,13 @@ function DocumentPageView() {
                     {c.name}
                   </Link>
                   <p className="mt-1 text-sm text-muted-foreground">{c.route}</p>
-                  {getCountryDocumentPage(c.slug, d.slug) && (
+                  {countryPageForDocument(c.slug, d.slug) && (
                     <Link
                       to="/destinations/$country/$document"
-                      params={{ country: c.slug, document: d.slug }}
+                      params={{
+                        country: c.slug,
+                        document: countryPageForDocument(c.slug, d.slug)!.document,
+                      }}
                       className={`mt-2 inline-block text-sm ${LINK}`}
                     >
                       Full {c.name} steps →

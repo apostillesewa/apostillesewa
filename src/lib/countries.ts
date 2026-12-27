@@ -464,6 +464,24 @@ export const COUNTRIES: Country[] = [
     region: "Schengen",
     keywords: ["spain"],
     note: "Document and PCC legalization through the Embassy of Spain, New Delhi.",
+    steps: [
+      PREPARE,
+      MOFA,
+      {
+        step: "Embassy of Spain, New Delhi",
+        detail: "Legalization of the MOFA-attested original. No Nepal Embassy stamp is needed.",
+      },
+      {
+        step: "Translation",
+        detail:
+          "English is accepted for the visa file. Offices inside Spain may ask for a sworn Spanish translation.",
+      },
+    ],
+    source: {
+      label: "Embassy of Spain in New Delhi: work and residence visa",
+      url: "https://www.exteriores.gob.es/Embajadas/nuevadelhi/en/ServiciosConsulares/Documents/A%20WORK%20AND%20RESIDENCE%20PERMIT%20VISA%20NEW.pdf",
+      checked: "December 2026",
+    },
   },
   {
     slug: "estonia",

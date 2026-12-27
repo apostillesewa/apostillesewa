@@ -5,7 +5,7 @@ import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
 import { Footer } from "@/components/site/Footer";
 import { getCountry, processWord, GENERAL_STEPS } from "@/lib/countries";
 import { getDestination } from "@/data/reunificationDestinations";
-import { getCountryDocumentPage } from "@/data/countryDocuments";
+import { COUNTRY_DOCUMENT_KINDS, COUNTRY_DOCUMENT_PAGES } from "@/data/countryDocuments";
 import { relatedPostsFor } from "@/lib/related";
 import { videosFor } from "@/lib/videos";
 import { breadcrumbs, pageMeta, pageTitle } from "@/lib/seo";
@@ -158,15 +158,16 @@ function CountryPage() {
                 ))}
               </ol>
 
-              {getCountryDocumentPage(country.slug, "police-clearance-certificate") && (
+              {COUNTRY_DOCUMENT_PAGES.filter((p) => p.country === country.slug).map((p) => (
                 <Link
+                  key={p.document}
                   to="/destinations/$country/$document"
-                  params={{ country: country.slug, document: "police-clearance-certificate" }}
+                  params={{ country: p.country, document: p.document }}
                   className="mt-6 block rounded-2xl border border-primary/30 bg-primary/5 p-5 text-sm font-semibold text-primary"
                 >
-                  Police certificate for {country.name}: rules and steps →
+                  {COUNTRY_DOCUMENT_KINDS[p.document].link} for {country.name}: rules and steps →
                 </Link>
-              )}
+              ))}
 
               {getDestination(country.slug)?.hasGuide && (
                 <Link

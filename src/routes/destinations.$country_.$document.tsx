@@ -5,7 +5,7 @@ import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
 import { MobileTabBar } from "@/components/site/MobileTabBar";
 import { PostLinks, WhatsAppButton } from "@/components/site/Shared";
 import { Stepper } from "@/components/site/reunification/Parts";
-import { getCountryDocumentPage } from "@/data/countryDocuments";
+import { COUNTRY_DOCUMENT_KINDS, getCountryDocumentPage } from "@/data/countryDocuments";
 import { listPublishedPostsBundled } from "@/lib/blog-bundled";
 import { breadcrumbs, pageMeta, pageTitle } from "@/lib/seo";
 
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/destinations/$country_/$document")({
           ["Home", "/"],
           ["Destinations", "/destinations"],
           [d.countryName, `/destinations/${d.country}`],
-          ["Police certificate", path],
+          [COUNTRY_DOCUMENT_KINDS[d.document].label, path],
         ]),
       ],
     };
@@ -46,7 +46,8 @@ function CountryDocumentView() {
   const params = Route.useParams();
   const d = getCountryDocumentPage(params.country, params.document)!;
   const { posts } = Route.useLoaderData();
-  const message = `Hi Apostille Sewa, I need a police certificate for ${d.countryName}. Visa type: ___`;
+  const kind = COUNTRY_DOCUMENT_KINDS[d.document];
+  const message = `Hi Apostille Sewa, I need ${kind.need} for ${d.countryName}. Visa type: ___`;
   const button = (
     <WhatsAppButton
       message={message}
@@ -111,9 +112,16 @@ function CountryDocumentView() {
               <Link to="/destinations/$country" params={{ country: d.country }} className={LINK}>
                 All {d.countryName} steps
               </Link>
-              <Link to="/documents/$document" params={{ document: d.document }} className={LINK}>
-                Police certificate for other countries
-              </Link>
+              {kind.others.map((o) => (
+                <Link
+                  key={o.document}
+                  to="/documents/$document"
+                  params={{ document: o.document }}
+                  className={LINK}
+                >
+                  {o.label}
+                </Link>
+              ))}
             </p>
             <p className="mt-6 text-xs text-muted-foreground">
               Sources:{" "}
