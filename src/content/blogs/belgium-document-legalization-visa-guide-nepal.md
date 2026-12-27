@@ -21,10 +21,10 @@ However, moving to Belgium requires clear navigation of a highly distinct diplom
 Unlike other Schengen nations that channel all processing through a single office, Belgium utilizes a unique dual-representation framework in Kathmandu that every Nepalese applicant must understand:
 
 1.  **Short-Stay (Type C Visas):** If you are traveling to Belgium for under 90 days for business or tourism, Belgium is officially represented locally in Nepal by the **Embassy of Switzerland in Kathmandu**. 
-2.  **Long-Stay (Type D Visas) & Main Legalization:** If you are relocating for a corporate career, long-term study, or family reunification, jurisdiction reverts entirely to the **Embassy of Belgium in Chanakyapuri, New Delhi**.
+2.  **Long-Stay (Type D Visas):** For work, long-term study or family reunification, the visa file goes to the **Embassy of Belgium in New Delhi**.
 
-### The Local Legalization Shortcut
-Fortunately, you do not always have to send your original paperwork across the border to India just for a verification stamp. While the main embassy sits in New Delhi, basic public documents issued in Nepal can be legally processed locally by the **Honorary Consulate of Belgium in Kathmandu** once they carry a baseline Nepalese government endorsement. 
+### Legalisation happens in Kathmandu
+You do not need to send your papers to India for Belgian legalisation. The [Embassy of Belgium in India](https://india.diplomatie.belgium.be/en/legalisation-documents) says documents issued in Nepal are legalised by Nepal's Ministry of Foreign Affairs and then by the **Honorary Consulate of Belgium in Kathmandu**. Last checked 27 December 2026.
 
 ---
 
@@ -38,8 +38,10 @@ Your educational degrees must be verified by the National Examinations Board (NE
 ### Step 2: MoFA Attestation (Tripureshwor)
 Once localized departments sign off, your documents must be presented to the Consular Services Department under the Ministry of Foreign Affairs (MoFA) in Tripureshwor, Kathmandu. MoFA checks the localized signatures and applies the official Nepalese government attestation sticker.
 
-### Step 3: Belgian Consular Endorsement
-With the MoFA sticker firmly attached, your files are submitted to the Belgian consular network (either processed through the Honorary Consulate in Kathmandu or routed directly to the main Embassy in New Delhi depending on the specific tier of your corporate case file) to receive the final consular seal.
+### Step 3: Honorary Consulate of Belgium, Kathmandu
+After MOFA, submit the document to the Honorary Consulate of Belgium in Kathmandu for legalisation. Contact it first for hours and fees.
+
+In our experience, documents take about **one week** to reach the Consulate from New Delhi. Students who receive their visa in New Delhi can also collect it at the Consulate in Kathmandu. Confirm both for your file before you plan travel.
 
 ---
 

@@ -207,7 +207,26 @@ export const COUNTRIES: Country[] = [
     region: "Schengen",
     featured: true,
     keywords: ["malta"],
-    note: "Documents for Single Permit applications.",
+    note: "Documents for Maltese work, study and family permits, legalized through New Delhi.",
+    steps: [
+      PREPARE,
+      MOFA,
+      { step: "Embassy of Nepal, New Delhi", detail: "Attestation of the MOFA-attested original." },
+      {
+        step: "High Commission of Malta, New Delhi",
+        detail: "Counter-legalization. Ask for the fee and appointment method first.",
+      },
+      {
+        step: "Translation if needed",
+        detail:
+          "Papers not in English or Maltese need translation. A translation made outside Malta or the EU must itself be legalized, so ask for ward certificates in English.",
+      },
+    ],
+    source: {
+      label: "Identità: recognition of foreign public documents",
+      url: "https://identita.gov.mt/public-registry-sec-page-policy-for-the-recognition-of-foreign-public-documents/",
+      checked: "December 2026",
+    },
   },
   {
     slug: "portugal",
@@ -278,7 +297,31 @@ export const COUNTRIES: Country[] = [
     name: "Belgium",
     region: "Schengen",
     keywords: ["belgium"],
-    note: "Documents for Belgian visa applications.",
+    note: "Nepali documents for Belgium are legalized in Kathmandu, after Nepal MOFA.",
+    steps: [
+      PREPARE,
+      MOFA,
+      {
+        step: "Honorary Consulate of Belgium, Kathmandu",
+        detail:
+          "Legalization of the MOFA-attested original. Contact the Consulate for its hours and fee. No trip to New Delhi for this stamp.",
+      },
+      {
+        step: "Translation if asked",
+        detail:
+          "Check which language your commune, university or employer accepts. Visa filing is a separate step.",
+      },
+      {
+        step: "Collect at the Consulate",
+        detail:
+          "In our experience, documents take about one week to reach the Consulate from New Delhi. Students whose visa is issued in New Delhi can also collect it here.",
+      },
+    ],
+    source: {
+      label: "Embassy of Belgium in India: legalisation of documents",
+      url: "https://india.diplomatie.belgium.be/en/legalisation-documents",
+      checked: "December 2026",
+    },
   },
   {
     slug: "bulgaria",
@@ -447,8 +490,8 @@ export const COUNTRIES: Country[] = [
         detail: "The Embassy covers Nepal and sees visitors by confirmed appointment.",
       },
       {
-        step: "Confirm the full chain",
-        detail: "We check any extra step for your document before you pay.",
+        step: "Slovene translation",
+        detail: "Ask the office that receives your file which translators it accepts.",
       },
     ],
     source: {
