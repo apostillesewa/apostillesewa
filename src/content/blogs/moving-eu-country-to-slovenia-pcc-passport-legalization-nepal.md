@@ -18,7 +18,7 @@ For Nepali workers already living and working in the European Union — whether 
 Moving from an EU country to Slovenia as a Nepali national generally requires:
 
 - **A valid, current TRC** in your existing EU country (Romania, Bulgaria, Croatia, etc.), proving continuous legal residence
-- **A legalized Police Clearance Certificate (PCC)** and **legalized passport copy**, both authenticated through the **Embassy of Slovenia in New Delhi**
+- **A legalized Police Clearance Certificate (PCC)** and **legalized passport copy**, both authenticated through the **Embassy of Nepal** and then the **Embassy of Slovenia** in New Delhi
 - **Purpose-of-stay documentation**, such as an employment contract, offer letter, or enrollment confirmation, depending on why you're moving
 
 Since Slovenia does not maintain a diplomatic mission in Nepal, New Delhi is the accredited mission handling these legalizations for Nepali nationals.
@@ -27,14 +27,15 @@ Since Slovenia does not maintain a diplomatic mission in Nepal, New Delhi is the
 
 1. **Nepal Police (ePCC portal)** – Obtain your Police Clearance Certificate through Nepal's official ePCC system.
 2. **Ministry of Foreign Affairs (MoFA), Tripureshwor** – Get the PCC attested with the MoFA sticker.
-3. **Embassy of Slovenia, New Delhi** – Submit the PCC and a copy of your passport for final legalization.
-4. **Confirm your TRC status** in your current EU country to ensure it remains valid throughout the application.
-5. **Submit your application** to the relevant Slovenian diplomatic mission or administrative unit, along with your legalized documents and purpose-of-stay evidence.
-6. **Await the residence permit decision** — processing timelines can vary, so plan ahead.
+3. **Embassy of Nepal, New Delhi** – Counter-legalization of the MoFA-attested documents.
+4. **Embassy of Slovenia, New Delhi** – Submit the PCC and a copy of your passport for final legalization.
+5. **Confirm your TRC status** in your current EU country to ensure it remains valid throughout the application.
+6. **Submit your application** to the relevant Slovenian diplomatic mission or administrative unit, along with your legalized documents and purpose-of-stay evidence.
+7. **Await the residence permit decision** — processing timelines can vary, so plan ahead.
 
 ## How Apostille Sewa Can Help
 
-Navigating a cross-border move within the EU, combined with a Nepal-based legalization chain routed through Delhi, involves multiple institutions and strict document sequencing. Apostille Sewa manages the entire PCC and passport legalization chain — Nepal Police, MoFA, and the Embassy of Slovenia in New Delhi — on your behalf, so you don't need to fly back or navigate the process alone. We also offer a **free pre-submission document audit** to catch errors before they cause rejections.
+Navigating a cross-border move within the EU, combined with a Nepal-based legalization chain routed through Delhi, involves multiple institutions and strict document sequencing. Apostille Sewa manages the entire PCC and passport legalization chain — Nepal Police, MoFA, and the Nepal and Slovenian Embassies in New Delhi — on your behalf, so you don't need to fly back or navigate the process alone. We also offer a **free pre-submission document audit** to catch errors before they cause rejections.
 
 ## Conclusion & Call to Action
 

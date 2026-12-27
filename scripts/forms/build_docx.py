@@ -860,6 +860,46 @@ def pl_invitation():
     d.save(PL / "poland-invitation-letter-sample.docx")
 
 
+SI = DIR.parent / "slovenia"
+
+
+def si_checklist():
+    d = new_doc("Slovenian government information. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("Slovenia family reunification: tick list for Nepali families", 1)
+    d.add_paragraph("A change in the law was before parliament in December 2026. Check the current rule before you spend money.")
+    fields(d, ["Sponsor name", "Date residence in Slovenia began", "Permit valid until"])
+    d.add_heading("Sponsor (in Slovenia)", 2)
+    for item in ["One year on a temporary permit (check for changes), or permanent residence",
+                 "Temporary permit valid for at least one more year, unless an exception applies",
+                 "Proof of income for the previous six months and the current month",
+                 "Passport and residence permit copy",
+                 "Address in Slovenia"]:
+        checkbox(d.add_paragraph(), item)
+    d.add_heading("Each family member (from Nepal)", 2)
+    for item in ["Passport or certified copy, valid at least 3 months beyond the intended stay",
+                 "Personal photo",
+                 "Marriage or birth certificate: Nepal MOFA, Nepal Embassy New Delhi, then Slovenian Embassy New Delhi",
+                 "Police certificate: Nepal MOFA, Nepal Embassy New Delhi, then Slovenian Embassy New Delhi",
+                 "Slovene translation by an accepted translator",
+                 "Health insurance for emergency care"]:
+        checkbox(d.add_paragraph(), item)
+    d.save(SI / "slovenia-family-checklist.docx")
+
+
+def si_details():
+    d = new_doc("usual details asked in a residence permit application. This is an Apostille Sewa preparation sheet, not official form 14/1")
+    d.add_heading("Details to prepare for the residence permit application", 1)
+    d.add_heading("Sponsor", 2)
+    fields(d, ["Full name", "Date and place of birth", "Passport number", "Residence permit number and validity",
+               "Date residence began", "Address in Slovenia", "Employer", "Monthly net income (last six months)",
+               "Telephone and e-mail"])
+    for n in (1, 2, 3):
+        d.add_heading(f"Family member {n}", 2)
+        fields(d, ["Full name", "Relationship to sponsor", "Date and place of birth", "Passport number and validity",
+                   "Address in Nepal", "Police certificate date"])
+    d.save(SI / "slovenia-residence-details-sheet.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -884,4 +924,6 @@ if __name__ == "__main__":
     pl_visa_sheet()
     pl_cover_letter()
     pl_invitation()
+    si_checklist()
+    si_details()
     print("Built:", *sorted(p.name for p in [*DIR.glob("*.docx"), *RO.glob("*.docx")]), sep="\n  ")

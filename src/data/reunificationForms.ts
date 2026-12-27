@@ -601,6 +601,86 @@ export const FORMS: ReunificationForm[] = [
       },
     ],
   },
+  {
+    id: "slovenia-family-checklist",
+    country: "slovenia",
+    title: "Family reunification tick list",
+    description: "Sponsor and family member papers on one sheet.",
+    issuer: "Apostille Sewa (not an official form)",
+    edition: "December 2026",
+    updated: "2026-12-27",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/slovenia/slovenia-family-checklist.pdf",
+        sizeKB: 46,
+        note: "Print",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/slovenia/slovenia-family-checklist.docx",
+        sizeKB: 37,
+        note: "Editable",
+      },
+    ],
+  },
+  {
+    id: "slovenia-residence-details-sheet",
+    country: "slovenia",
+    title: "Residence permit details sheet",
+    description: "Prepare your details before the application. Not form 14/1.",
+    issuer: "Apostille Sewa (not an official form)",
+    edition: "December 2026",
+    updated: "2026-12-27",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/slovenia/slovenia-residence-details-sheet.pdf",
+        sizeKB: 56,
+        note: "Print",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/slovenia/slovenia-residence-details-sheet.docx",
+        sizeKB: 36,
+        note: "Editable",
+      },
+    ],
+  },
+  {
+    id: "slovenia-long-stay-visa-form",
+    country: "slovenia",
+    title: "Long-stay (D) visa application form",
+    description: "Mainly for family of Slovenian or EU citizens. Read Part 5 first.",
+    issuer: "Republic of Slovenia",
+    edition: "As supplied",
+    updated: "2026-12-27",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/slovenia/slovenia-long-stay-visa-form.pdf",
+        sizeKB: 181,
+        note: "Official form",
+      },
+    ],
+  },
+  {
+    id: "slovenia-long-stay-visa-documents",
+    country: "slovenia",
+    title: "Long-stay visa supporting documents",
+    description: "Official information sheet on who gets a D visa.",
+    issuer: "Republic of Slovenia",
+    edition: "As supplied",
+    updated: "2026-12-27",
+    files: [
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/slovenia/slovenia-long-stay-visa-documents.docx",
+        sizeKB: 17,
+        note: "Official information",
+      },
+    ],
+  },
 ];
 
 export const FORMS_DISCLAIMER =
