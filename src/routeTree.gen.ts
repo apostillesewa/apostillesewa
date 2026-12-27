@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VisaSupportRouteImport } from './routes/visa-support'
+import { Route as TrackRouteImport } from './routes/track'
 import { Route as SuccessRouteImport } from './routes/success'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SigninRouteImport } from './routes/signin'
@@ -44,6 +45,11 @@ import { Route as DestinationsCountryDocumentRouteImport } from './routes/destin
 const VisaSupportRoute = VisaSupportRouteImport.update({
   id: '/visa-support',
   path: '/visa-support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrackRoute = TrackRouteImport.update({
+  id: '/track',
+  path: '/track',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SuccessRoute = SuccessRouteImport.update({
@@ -213,6 +219,7 @@ export interface FileRoutesByFullPath {
   '/signin': typeof SigninRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/success': typeof SuccessRoute
+  '/track': typeof TrackRoute
   '/visa-support': typeof VisaSupportRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/admin/login': typeof AdminLoginRoute
@@ -245,6 +252,7 @@ export interface FileRoutesByTo {
   '/signin': typeof SigninRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/success': typeof SuccessRoute
+  '/track': typeof TrackRoute
   '/visa-support': typeof VisaSupportRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/admin/login': typeof AdminLoginRoute
@@ -279,6 +287,7 @@ export interface FileRoutesById {
   '/signin': typeof SigninRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/success': typeof SuccessRoute
+  '/track': typeof TrackRoute
   '/visa-support': typeof VisaSupportRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/admin/login': typeof AdminLoginRoute
@@ -313,6 +322,7 @@ export interface FileRouteTypes {
     | '/signin'
     | '/sitemap.xml'
     | '/success'
+    | '/track'
     | '/visa-support'
     | '/admin'
     | '/admin/login'
@@ -345,6 +355,7 @@ export interface FileRouteTypes {
     | '/signin'
     | '/sitemap.xml'
     | '/success'
+    | '/track'
     | '/visa-support'
     | '/admin'
     | '/admin/login'
@@ -378,6 +389,7 @@ export interface FileRouteTypes {
     | '/signin'
     | '/sitemap.xml'
     | '/success'
+    | '/track'
     | '/visa-support'
     | '/_authenticated/admin'
     | '/admin/login'
@@ -412,6 +424,7 @@ export interface RootRouteChildren {
   SigninRoute: typeof SigninRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SuccessRoute: typeof SuccessRoute
+  TrackRoute: typeof TrackRoute
   VisaSupportRoute: typeof VisaSupportRoute
   AdminLoginRoute: typeof AdminLoginRoute
   BlogSlugRoute: typeof BlogSlugRoute
@@ -437,6 +450,13 @@ declare module '@tanstack/react-router' {
       path: '/visa-support'
       fullPath: '/visa-support'
       preLoaderRoute: typeof VisaSupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/track': {
+      id: '/track'
+      path: '/track'
+      fullPath: '/track'
+      preLoaderRoute: typeof TrackRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/success': {
@@ -679,6 +699,7 @@ const rootRouteChildren: RootRouteChildren = {
   SigninRoute: SigninRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SuccessRoute: SuccessRoute,
+  TrackRoute: TrackRoute,
   VisaSupportRoute: VisaSupportRoute,
   AdminLoginRoute: AdminLoginRoute,
   BlogSlugRoute: BlogSlugRoute,

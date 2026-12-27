@@ -60,6 +60,7 @@ export function Footer() {
               { label: "Document Verification", to: "/services/document-verification" },
               { label: "Attest From Abroad", to: "/services/attestation-from-abroad" },
               { label: "Get Documents From Nepal", to: "/nrn-desk/documents-records" },
+              { label: "Track Your Documents", to: "/track" },
               { label: "MEA Apostille (India)", to: "/services/mea-apostille-india" },
               { label: "Commercial Documents", to: "/services/commercial-document-legalization" },
               { label: "Degree Equivalence", to: "/services/degree-equivalence" },

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import {
-  Loader2, LogOut, FileText, Inbox, Mail, Plus, Pencil, Trash2, ExternalLink, Eye, ShieldCheck,
+  Loader2, LogOut, FileText, Inbox, Mail, Plus, Pencil, Trash2, ExternalLink, Eye, ShieldCheck, Truck,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { getMyRoles } from "@/lib/auth.functions";
@@ -14,13 +14,14 @@ import { listInquiries, updateInquiryStatus } from "@/lib/inquiries.functions";
 import { listSubscribers } from "@/lib/newsletter.functions";
 import { reviewRequestUrl } from "@/lib/review-request";
 import { LogoMark } from "@/components/site/Logo";
+import { OrdersPanel } from "@/components/admin/OrdersPanel";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({ meta: [{ title: "Admin — Apostille Sewa" }, { name: "robots", content: "noindex,nofollow" }] }),
   component: AdminDashboard,
 });
 
-type Tab = "posts" | "inquiries" | "newsletter";
+type Tab = "posts" | "orders" | "inquiries" | "newsletter";
 
 function AdminDashboard() {
   const navigate = useNavigate();
@@ -84,6 +85,7 @@ function AdminDashboard() {
         </div>
         <nav className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-2 sm:px-4">
           <TabButton active={tab === "posts"} onClick={() => setTab("posts")} icon={FileText} label="Blog posts" />
+          {isAdmin && <TabButton active={tab === "orders"} onClick={() => setTab("orders")} icon={Truck} label="Orders" />}
           {isAdmin && <TabButton active={tab === "inquiries"} onClick={() => setTab("inquiries")} icon={Inbox} label="Inquiries" />}
           {isAdmin && <TabButton active={tab === "newsletter"} onClick={() => setTab("newsletter")} icon={Mail} label="Newsletter" />}
         </nav>
@@ -91,6 +93,7 @@ function AdminDashboard() {
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         {tab === "posts" && <PostsPanel />}
+        {tab === "orders" && isAdmin && <OrdersPanel />}
         {tab === "inquiries" && isAdmin && <InquiriesPanel />}
         {tab === "newsletter" && isAdmin && <NewsletterPanel />}
       </main>
