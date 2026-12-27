@@ -559,6 +559,84 @@ def ro_admission():
     d.save(RO / "romania-sponsor-approval-document-list.docx")
 
 
+PT = DIR.parent / "portugal"
+
+
+def pt_visa():
+    d = new_doc("Portuguese national visa application form (2026 copy)")
+    d.add_heading("Portugal: application for national visa (residence and temporary stay)", 1)
+    fields(d, ["1. Surname (family name)", "2. Surname at birth", "3. First name(s)", "4. Date of birth (day-month-year)",
+               "5. Place of birth", "6. Country of birth", "7. Current nationality", "Nationality at birth, if different",
+               "Other nationalities"])
+    options(d, "8. Sex", ["Male", "Female"])
+    options(d, "9. Civil status", ["Single", "Married", "Registered partnership", "Separated", "Divorced", "Widow(er)", "Other"])
+    fields(d, ["10. Parental authority / legal guardian (for minors): name, address, phone, e-mail, nationality",
+               "11. National identity number"])
+    options(d, "12. Type of travel document", ["Ordinary passport", "Other"])
+    fields(d, ["13. Number of travel document", "14. Date of issue", "15. Valid until", "16. Issued by (country)"])
+    d.add_paragraph("17 and 18 (EU, EEA or Swiss family member): NOT APPLICABLE")
+    fields(d, ["19. Home address and e-mail", "Telephone"])
+    options(d, "20. Residence in a country other than your nationality", ["No", "Yes"])
+    fields(d, ["Residence permit number and validity", "21. Current occupation",
+               "22. Employer or school: name, address, phone"])
+    options(d, "23. Purpose of journey", ["Study", "Training", "Work", "Familiar Regrouping", "Youth mobility",
+                                         "Medical", "Retired / Religious", "Internship / Volunteering", "Other"])
+    fields(d, ["24. Additional information on purpose of stay"])
+    d.add_paragraph("25. Member State of main destination: PORTUGAL")
+    fields(d, ["26. Member State of first entry"])
+    options(d, "27. Number of entries", ["Two entries (residency)", "Multiple entries (temporary stay)"])
+    fields(d, ["Intended date of arrival", "Intended date of departure"])
+    d.add_paragraph("28 and 29: NOT APPLICABLE")
+    fields(d, ["30. Inviting person: surname and first name", "Their address and e-mail", "Their telephone",
+               "31. Inviting company or organisation", "Company contact person and telephone"])
+    options(d, "32. Costs are covered by", ["Myself", "A sponsor in field 30 or 31", "Other"])
+    options(d, "Means of support", ["Cash", "Credit card", "Accommodation provided", "All expenses covered",
+                                   "Pre-paid transport", "Other"])
+    d.add_paragraph("The official form has a long declaration on page 3. Read it and sign on the official copy.")
+    fields(d, ["Place and date"])
+    signature(d, "Signature (for minors, parent or guardian)")
+    d.save(PT / "portugal-national-visa-application-form.docx")
+
+
+def pt_modelo4():
+    d = new_doc("AIMA Modelo 4, statement of responsibility")
+    d.add_heading("Termo de Responsabilidade / Statement of responsibility", 1)
+    d.add_heading("Person responsible (sponsor)", 2)
+    fields(d, ["1. Surname", "2. Given name(s)", "3. Nationality (country)", "4. Place of birth", "5. Date of birth"])
+    options(d, "6. Sex", ["M", "F"])
+    fields(d, ["7.1 Street", "7.2 Number", "7.3 Floor", "7.4 Location", "7.5 Postal code", "7.7 Telephone"])
+    options(d, "Identity document", ["B.I.", "A.R. (residence permit)", "Passport", "C.R."])
+    fields(d, ["Document number", "Date of issue", "Valid until", "Place of issue", "Visa type and date of issue",
+               "Stay authorisation number", "Its place of issue and validity"])
+    d.add_paragraph("I declare that I am responsible for the citizen below as to the conditions of stay in Portuguese "
+                    "territory, removal expenses if applicable, and observance of Portuguese law.")
+    d.add_heading("Family member", 2)
+    fields(d, ["8. Surname", "9. Given name(s)", "10. Nationality (country)", "11. Place of birth", "12. Date of birth"])
+    options(d, "13. Sex", ["M", "F"])
+    d.add_paragraph("The official form also has a data protection notice and a fingerprint box.")
+    signature(d, "Signature")
+    d.save(PT / "portugal-aima-responsibility-statement-modelo-4.docx")
+
+
+def pt_checklist():
+    d = new_doc("D6 checklist of the Embassy of Portugal in New Delhi (06-2026)")
+    d.add_heading("D6 family reunification: tick list for Nepali applicants", 1)
+    d.add_paragraph("An English summary. Also fill in and sign the official checklist.")
+    fields(d, ["Name", "Surname", "Passport number", "Date of birth", "E-mail", "Telephone"])
+    for item in ["Signed visa application form, all pages",
+                 "Passport: issued within 10 years, 3 months validity after return, 2 blank pages",
+                 "Two photos, white background, 35-40 mm wide, under 6 months old",
+                 "Travel insurance and payment receipt, both original, at least EUR 30,000, with QR code",
+                 "Police clearance, original, legalised by MOFA and the Embassy of Nepal in New Delhi, under 3 months old",
+                 "AIMA notification, submitted within 90 days of issue",
+                 "Original birth or marriage certificate, legalised by MOFA and the Embassy of Nepal in New Delhi",
+                 "Minors: notarised consent or custody proof, and parents' ID copies",
+                 "Translations into English or Portuguese where needed",
+                 "Copies of all documents"]:
+        checkbox(d.add_paragraph(), item)
+    d.save(PT / "portugal-d6-checklist-new-delhi.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -571,4 +649,7 @@ if __name__ == "__main__":
     ro_authorization()
     ro_permit()
     ro_admission()
+    pt_visa()
+    pt_modelo4()
+    pt_checklist()
     print("Built:", *sorted(p.name for p in [*DIR.glob("*.docx"), *RO.glob("*.docx")]), sep="\n  ")

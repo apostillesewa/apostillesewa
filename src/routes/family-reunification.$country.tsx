@@ -7,6 +7,7 @@ import { MobileTabBar } from "@/components/site/MobileTabBar";
 import { WhatsAppButton } from "@/components/site/Shared";
 import { Flag } from "@/components/site/Flag";
 import { MaltaGuide } from "@/components/site/reunification/MaltaGuide";
+import { PortugalGuide } from "@/components/site/reunification/PortugalGuide";
 import { RomaniaGuide } from "@/components/site/reunification/RomaniaGuide";
 import { StatusBadge, Stepper } from "@/components/site/reunification/Parts";
 import { getDestination, HUB_PATH } from "@/data/reunificationDestinations";
@@ -86,6 +87,8 @@ function DestinationPage() {
 
         {d.slug === "malta" ? (
           <MaltaGuide />
+        ) : d.slug === "portugal" ? (
+          <PortugalGuide />
         ) : d.slug === "romania" ? (
           <RomaniaGuide />
         ) : (

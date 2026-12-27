@@ -273,6 +273,75 @@ export const FORMS: ReunificationForm[] = [
       },
     ],
   },
+  {
+    id: "pt-visa",
+    country: "portugal",
+    title: "National visa application form",
+    description: "Fill one for each applicant. Tick Familiar Regrouping.",
+    issuer: "Portuguese MFA",
+    edition: "2026 copy",
+    updated: "2026-12-27",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/portugal/portugal-national-visa-application-form.pdf",
+        sizeKB: 100,
+        note: "Reference copy",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/portugal/portugal-national-visa-application-form.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
+    id: "pt-d6-checklist",
+    country: "portugal",
+    title: "D6 checklist (New Delhi)",
+    description: "The list for Nepali applicants. The Word file is an English tick list.",
+    issuer: "Embassy of Portugal, New Delhi",
+    edition: "June 2026",
+    updated: "2026-12-27",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/portugal/portugal-d6-checklist-new-delhi.pdf",
+        sizeKB: 260,
+        note: "Reference copy",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/portugal/portugal-d6-checklist-new-delhi.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
+    id: "pt-modelo4",
+    country: "portugal",
+    title: "Responsibility statement (Modelo 4)",
+    description: "Signed by the sponsor for AIMA, where it applies.",
+    issuer: "AIMA",
+    edition: "Mod. 4",
+    updated: "2026-12-27",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/portugal/portugal-aima-responsibility-statement-modelo-4.pdf",
+        sizeKB: 630,
+        note: "Reference copy",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/portugal/portugal-aima-responsibility-statement-modelo-4.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
 ];
 
 export const FORMS_DISCLAIMER =
