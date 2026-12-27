@@ -121,7 +121,26 @@ export const COUNTRIES: Country[] = [
     region: "Schengen",
     featured: true,
     keywords: ["poland"],
-    note: "Documents for work permits and national visas.",
+    note: "Documents for Polish work permits, national visas and family permits, legalized in New Delhi.",
+    steps: [
+      PREPARE,
+      MOFA,
+      {
+        step: "Embassy of Poland, New Delhi",
+        detail:
+          "Wednesdays and Fridays, 9:30 to 12:00, with no appointment. Bring originals or official copies. The listed fee is INR 4,224 per document.",
+      },
+      {
+        step: "Translation",
+        detail:
+          "Visa checklists ask for Polish or English. A family residence permit filed in Poland needs a sworn Polish translation.",
+      },
+    ],
+    source: {
+      label: "Poland in India: legalization",
+      url: "https://www.gov.pl/web/india/legalisation",
+      checked: "December 2026",
+    },
   },
   {
     slug: "germany",
@@ -384,7 +403,30 @@ export const COUNTRIES: Country[] = [
     name: "Romania",
     region: "Schengen",
     keywords: ["romania"],
-    note: "Documents for Romanian work permits and study visas.",
+    note: "Documents for Romanian work, study and family visas, legalized for use in Romania.",
+    steps: [
+      PREPARE,
+      MOFA,
+      {
+        step: "Ask about the Nepal Embassy stamp",
+        detail:
+          "Ask the Embassy of Romania whether it needs the Embassy of Nepal, New Delhi stamp first.",
+      },
+      {
+        step: "Embassy of Romania, New Delhi",
+        detail: "Legalization. Ask for the fee and how to book before you travel.",
+      },
+      {
+        step: "Translation",
+        detail:
+          "A police clearance for a work visa can be in Romanian, English or French. For family files, ask IGI which translation it accepts.",
+      },
+    ],
+    source: {
+      label: "Romanian Immigration: long-stay visa for employment",
+      url: "https://igi.mai.gov.ro/long-stay-visa-for-employment/",
+      checked: "December 2026",
+    },
   },
   {
     slug: "slovenia",
