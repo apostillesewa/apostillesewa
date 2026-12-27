@@ -57,7 +57,7 @@ export const SOURCES = Object.values(S);
 
 export const FEE_ALERT = {
   title: "Fee change proposed from 1 January 2027",
-  body: "The bill implementing Malta's 2027 budget would raise the first residence permit fee for family reunification from €50 to €800 for each family member. When we checked, we had no confirmation that Parliament had passed it. Check the current fee before you file.",
+  body: "The bill implementing Malta's 2027 budget would raise the first residence permit fee for family reunification from €50 to €800 for each family member. When we checked on 27 December 2026, the bill had only had its first reading. Check the current fee before you file.",
   source: S.fee,
 };
 
@@ -83,7 +83,10 @@ export const TRACKS: Track[] = [
         detail:
           "A residence permit valid for at least one year and reasonable prospects of permanent residence. Identità states two years of legal residence; the EU portal says shorter residence is assessed case by case.",
       },
-      { text: "Form G.01 for each family member", detail: "Signed by you and the family member." },
+      {
+        text: "Form G.01 for each family member",
+        detail: "Apply online at expatriates.identita.gov.mt. Signed by you and the family member.",
+      },
       {
         text: "Covering letter",
         detail:
@@ -237,7 +240,7 @@ export const PROCESS = [
   {
     step: "Sponsor applies to Identità",
     detail:
-      "Non-EU sponsors file Form G.01 with the checklist. The law allows up to nine months for a decision, and longer in exceptional cases.",
+      "Non-EU sponsors apply online on the Identità Expatriates Portal, with the Form G.01 details and checklist. The law allows up to nine months for a decision, and longer in exceptional cases.",
   },
   {
     step: "Get the certificate verified online",
@@ -302,3 +305,38 @@ export const VERIFY = [
 ];
 
 export const LINKS = { policy: S.policy, docs: S.docs };
+
+export const SERIES = [
+  {
+    slug: "malta-family-reunification-part-1-can-we-apply",
+    title: "Can my family join me in Malta?",
+  },
+  {
+    slug: "malta-family-reunification-part-2-nepal-documents-legalization",
+    title: "Get your Nepal papers ready and legalised",
+  },
+  {
+    slug: "malta-family-reunification-part-3-sponsor-form-g01",
+    title: "The sponsor’s job in Malta",
+  },
+  {
+    slug: "malta-family-reunification-part-4-certificate-vfs-booking",
+    title: "Certificate approved? Verify it, then book VFS",
+  },
+  {
+    slug: "malta-family-reunification-part-5-d-visa-form-how-to-fill",
+    title: "How to fill the long-stay (D) visa form",
+  },
+  {
+    slug: "malta-family-reunification-part-6-supporting-documents",
+    title: "The supporting papers",
+  },
+  {
+    slug: "malta-family-reunification-part-7-vfs-appointment-day",
+    title: "Appointment day at VFS",
+  },
+  {
+    slug: "malta-family-reunification-part-8-decision-arrival-residence-card",
+    title: "Waiting, decision, arrival and residence card",
+  },
+];

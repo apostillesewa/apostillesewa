@@ -187,6 +187,10 @@ function PostPage() {
           margin: 1.25rem 0;
         }
         .post-body pre code { background: transparent; padding: 0; color: inherit; }
+        .post-body table { display: block; overflow-x: auto; border-collapse: collapse; margin: 1.25rem 0; font-size: 0.9rem; }
+        .post-body th, .post-body td { border: 1px solid #e5e7eb; padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+        .post-body th { background: #f3f4f6; font-weight: 700; }
+        .post-body li:has(> input[type="checkbox"]) { list-style: none; margin-left: -1.25rem; }
         .post-body hr { border: 0; border-top: 1px solid #e5e7eb; margin: 2rem 0; }
       `}</style>
     </div>

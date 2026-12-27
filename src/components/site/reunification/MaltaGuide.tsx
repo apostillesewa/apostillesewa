@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { AlertTriangle, CheckCircle2 } from "lucide-react";
 import { formsFor } from "@/data/reunificationForms";
 import * as M from "@/data/reunificationMalta";
@@ -29,6 +30,23 @@ export function MaltaGuide() {
       <section>
         <h2 className={H2}>How it works</h2>
         <Stepper steps={M.PROCESS} />
+      </section>
+
+      <section id="guides" className="scroll-mt-24">
+        <h2 className={H2}>Step-by-step guides</h2>
+        <ol className="mt-4 grid gap-3 sm:grid-cols-2">
+          {M.SERIES.map((p, i) => (
+            <li key={p.slug}>
+              <Link
+                to="/blog/$slug"
+                params={{ slug: p.slug }}
+                className="block h-full rounded-xl border border-border bg-card p-4 text-sm font-semibold text-foreground hover:bg-muted"
+              >
+                Part {i + 1}: {p.title}
+              </Link>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section id="responsibilities" className="scroll-mt-24">
