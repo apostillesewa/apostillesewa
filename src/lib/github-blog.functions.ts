@@ -1,7 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
 import {
   normalizePost,
   stringifyFrontmatter,
@@ -82,8 +83,14 @@ function ghError(op: string, e: unknown): Error {
 }
 
 
-async function assertEditor(userId: string) {
-  const { data, error } = await supabaseAdmin
+async function assertEditor({
+  supabase,
+  userId,
+}: {
+  supabase: SupabaseClient<Database>;
+  userId: string;
+}) {
+  const { data, error } = await supabase
     .from("user_roles")
     .select("role")
     .eq("user_id", userId)
@@ -175,7 +182,7 @@ export const getPublishedPost = createServerFn({ method: "GET" })
 export const listAllPostsAdmin = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    await assertEditor(context.userId);
+    await assertEditor(context);
     const files = await ghListFiles();
     const posts = await Promise.all(
       files.map(async (f) => {
@@ -202,7 +209,7 @@ export const getPostAdmin = createServerFn({ method: "GET" })
     z.object({ id: z.string().min(1).max(160).regex(slugRe) }).parse(d)
   )
   .handler(async ({ data, context }) => {
-    await assertEditor(context.userId);
+    await assertEditor(context);
     const got = await ghGetFile(data.id);
     if (!got) return null;
     const p = normalizePost(data.id, got.raw);
@@ -227,7 +234,7 @@ export const upsertPost = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => PostInput.parse(d))
   .handler(async ({ data, context }) => {
-    await assertEditor(context.userId);
+    await assertEditor(context);
     const { owner, repo, branch, dir } = ghConfig();
     const octokit = await getOctokit();
 
@@ -300,7 +307,7 @@ export const deletePost = createServerFn({ method: "POST" })
     z.object({ id: z.string().min(1).max(160).regex(slugRe) }).parse(d)
   )
   .handler(async ({ data, context }) => {
-    await assertEditor(context.userId);
+    await assertEditor(context);
     const { owner, repo, branch, dir } = ghConfig();
     const octokit = await getOctokit();
     const existing = await ghGetFile(data.id);

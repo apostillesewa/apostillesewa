@@ -1,6 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import type { Database } from "@/integrations/supabase/types";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { saveLead, listLeads, setLeadStatus } from "./lead-store.server";
 
@@ -35,16 +37,25 @@ export const submitInquiry = createServerFn({ method: "POST" })
 
     // 2) Mirror to Supabase (keeps the existing admin dashboard working).
     //    Reuse the KV id so the two copies merge into one row in the admin list.
-    const { error } = await supabaseAdmin
-      .from("inquiries")
-      .insert({ ...(kvLead ? { id: kvLead.id } : {}), ...record });
-    if (error && !kvLead) throw new Error(error.message); // both stores failed
-    if (error) console.error("Supabase mirror failed", error.message);
+    // The database client throws when its secret key is not set, so catch that too.
+    let failed: string | null = null;
+    try {
+      const { error } = await supabaseAdmin
+        .from("inquiries")
+        .insert({ ...(kvLead ? { id: kvLead.id } : {}), ...record });
+      failed = error?.message ?? null;
+    } catch (e) {
+      failed = e instanceof Error ? e.message : String(e);
+    }
+    if (failed && !kvLead) throw new Error(failed); // both stores failed
+    if (failed) console.error("Supabase mirror failed", failed);
     return { ok: true };
   });
 
-async function assertAdmin(userId: string) {
-  const { data, error } = await supabaseAdmin
+type AuthContext = { supabase: SupabaseClient<Database>; userId: string };
+
+async function assertAdmin({ supabase, userId }: AuthContext) {
+  const { data, error } = await supabase
     .from("user_roles")
     .select("role")
     .eq("user_id", userId)
@@ -57,8 +68,8 @@ async function assertAdmin(userId: string) {
 export const listInquiries = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    await assertAdmin(context.userId);
-    const { data, error } = await supabaseAdmin
+    await assertAdmin(context);
+    const { data, error } = await context.supabase
       .from("inquiries")
       .select("*")
       .order("created_at", { ascending: false })
@@ -99,8 +110,8 @@ export const updateInquiryStatus = createServerFn({ method: "POST" })
     }).parse(d),
   )
   .handler(async ({ data, context }) => {
-    await assertAdmin(context.userId);
-    const { error } = await supabaseAdmin
+    await assertAdmin(context);
+    const { error } = await context.supabase
       .from("inquiries")
       .update({ status: data.status })
       .eq("id", data.id);
