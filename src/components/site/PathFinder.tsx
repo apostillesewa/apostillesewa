@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import type { CountryDocumentPage } from "@/data/countryDocuments";
 import { ArrowRight, CheckCircle2, FileText, MapPin, X, MessageCircle, ClipboardList } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Flag } from "./Flag";
@@ -21,6 +22,13 @@ const PURPOSES: Record<string, string> = {
 };
 const OTHER = "Another country";
 
+// Choices that have their own page per country, with more exact steps.
+const PAGE_KINDS: Record<string, string> = {
+  "Academic Degree / Transcript": "education-certificates",
+  "Birth / Marriage Certificate": "civil-certificates",
+  "Police Clearance Certificate (PCC)": "police-clearance-certificate",
+};
+
 const GROUPS = [
   { label: "Gulf", list: COUNTRIES.filter((c) => c.region === "Gulf") },
   { label: "Europe and UK", list: COUNTRIES.filter((c) => c.region !== "Gulf" && c.region !== "Asia and Pacific") },
@@ -39,7 +47,7 @@ const REQUIREMENTS: Record<string, string[]> = {
     "Passport copy (photo page)",
   ],
   "Police Clearance Certificate (PCC)": [
-    "Original PCC from Metropolitan Police HQ",
+    "Original police certificate from Nepal Police",
     "Citizenship copy",
     "Passport copy (photo page)",
   ],
@@ -205,6 +213,19 @@ function EstimateModal({
   onClose: () => void;
 }) {
   const requirements = [...(REQUIREMENTS[doc] ?? []), PURPOSES[purpose]];
+  const kind = PAGE_KINDS[doc];
+  // undefined while loading, null when this country has no page for the document
+  const [page, setPage] = useState<CountryDocumentPage | null | undefined>(
+    kind && country ? undefined : null,
+  );
+  useEffect(() => {
+    if (!kind || !country) return;
+    // Loaded only when needed, so the homepage stays light.
+    import("@/data/countryDocuments")
+      .then((m) => setPage(m.getCountryDocumentPage(country.slug, kind) ?? null))
+      .catch(() => setPage(null));
+  }, [kind, country]);
+
   const steps =
     doc === "Degree from India"
       ? [
@@ -212,7 +233,7 @@ function EstimateModal({
           "Apostille Convention country: state or HRD attestation, then MEA apostille",
           "Other countries: normal attestation and the destination mission",
         ]
-      : (country?.steps ?? GENERAL_STEPS).map((s) => s.step);
+      : (page?.steps ?? country?.steps ?? GENERAL_STEPS).map((s) => s.step);
   if (place === "Abroad") steps.unshift("Confirm who can act for you in Nepal, and courier details");
 
   const message = encodeURIComponent(
@@ -250,11 +271,15 @@ function EstimateModal({
           </div>
         </div>
 
-        <ol className="mt-5 list-decimal space-y-1 pl-5 text-sm text-foreground">
-          {steps.map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ol>
+        {page === undefined ? (
+          <p className="mt-5 text-sm text-muted-foreground">Loading steps…</p>
+        ) : (
+          <ol className="mt-5 list-decimal space-y-1 pl-5 text-sm text-foreground">
+            {steps.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ol>
+        )}
 
         <div className="mt-5 rounded-xl border border-border bg-[var(--surface)] p-4">
           <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-foreground/70">
@@ -274,6 +299,15 @@ function EstimateModal({
         {doc === "Degree from India" && (
           <Link to="/services/$slug" params={{ slug: "mea-apostille-india" }} className="mt-4 block text-sm font-semibold text-primary underline">
             Read about Indian degrees and MEA apostille
+          </Link>
+        )}
+        {page && (
+          <Link
+            to="/destinations/$country/$document"
+            params={{ country: page.country, document: page.document }}
+            className="mt-4 block text-sm font-semibold text-primary underline"
+          >
+            Read the full rules for this document
           </Link>
         )}
         {country && <Link
