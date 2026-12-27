@@ -305,38 +305,3 @@ export const VERIFY = [
 ];
 
 export const LINKS = { policy: S.policy, docs: S.docs };
-
-export const SERIES = [
-  {
-    slug: "malta-family-reunification-part-1-can-we-apply",
-    title: "Can my family join me in Malta?",
-  },
-  {
-    slug: "malta-family-reunification-part-2-nepal-documents-legalization",
-    title: "Get your Nepal papers ready and legalised",
-  },
-  {
-    slug: "malta-family-reunification-part-3-sponsor-form-g01",
-    title: "The sponsor’s job in Malta",
-  },
-  {
-    slug: "malta-family-reunification-part-4-certificate-vfs-booking",
-    title: "Certificate approved? Verify it, then book VFS",
-  },
-  {
-    slug: "malta-family-reunification-part-5-d-visa-form-how-to-fill",
-    title: "How to fill the long-stay (D) visa form",
-  },
-  {
-    slug: "malta-family-reunification-part-6-supporting-documents",
-    title: "The supporting papers",
-  },
-  {
-    slug: "malta-family-reunification-part-7-vfs-appointment-day",
-    title: "Appointment day at VFS",
-  },
-  {
-    slug: "malta-family-reunification-part-8-decision-arrival-residence-card",
-    title: "Waiting, decision, arrival and residence card",
-  },
-];
