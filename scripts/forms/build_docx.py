@@ -637,6 +637,122 @@ def pt_checklist():
     d.save(PT / "portugal-d6-checklist-new-delhi.docx")
 
 
+HR = DIR.parent / "croatia"
+
+
+def hr_guarantee():
+    d = new_doc("letter of guarantee of a natural person (Annex 5, Ordinance on Visas, OG 109/21, July 2026 copy)")
+    d.add_heading("Jamstveno pismo / Letter of Guarantee (family or friend visit, up to 90 days)", 1)
+    d.add_paragraph("For a short visit visa only, not for family reunification. Copy your answers onto the official form. "
+                    "The guarantor\u2019s signature must be certified by a notary.")
+    d.add_heading("Guarantor (person in Croatia)", 2)
+    fields(d, ["Name and surname", "Date of birth", "Place and country of birth", "Nationality", "OIB",
+               "Address and telephone", "Occupation", "Employer\u2019s name and address"])
+    for n in (1, 2):
+        d.add_heading(f"Invited person {n}", 2)
+        fields(d, ["Name and surname", "Date and place of birth", "Nationality", "Passport number", "Issued by",
+                   "Date of issue", "Valid until", "Current residence address", "Occupation",
+                   "Employer\u2019s name and address", "Relationship to the guarantor"])
+    d.add_heading("Visit", 2)
+    fields(d, ["Number of visits (1, 2 or more)", "From", "Until", "Total days (1 to 90)", "Address in Croatia"])
+    d.add_heading("Who pays", 2)
+    for label in ("Accommodation", "Means of subsistence", "Travel expenses"):
+        options(d, label, ["Visitor", "Guarantor", "Third party"])
+    fields(d, ["Name of third party, if any", "Place and date"])
+    signature(d, "Guarantor\u2019s signature (certified by notary)")
+    d.save(HR / "croatia-letter-of-guarantee.docx")
+
+
+def hr_visa_d():
+    d = new_doc("field list of the Croatian long-stay visa (visa D) application form. This is a preparation sheet, not the official form")
+    d.add_heading("Croatia visa D: preparation sheet for family reunification", 1)
+    d.add_paragraph("Fill this first, then copy onto the official form. Only for use after your temporary stay is approved.")
+    fields(d, ["1. Surname(s)", "2. Surname(s) at birth", "3. First name(s)", "4. Date of birth (day-month-year)",
+               "5. Place of birth", "6. Country of birth", "7. Current nationality (and at birth, if different)"])
+    options(d, "Sex", ["Male", "Female"])
+    options(d, "Marital status", ["Single", "Married", "Life partnership", "Separated", "Divorced", "Widowed", "Other"])
+    fields(d, ["Legal guardian (children only): name, address, phone, nationality", "National identity number"])
+    options(d, "Type of travel document", ["Ordinary passport", "Other"])
+    fields(d, ["Passport number", "Date of issue", "Valid until", "Issued by (country)", "Home address and e-mail",
+               "Telephone", "Residence in another country (permit number and validity)", "Current occupation",
+               "Employer or school"])
+    d.add_heading("Purpose of stay: temporary stay granted for family reunification", 2)
+    fields(d, ["Approval number", "Issued by", "Valid from / until", "Additional information",
+               "Intended date of arrival", "Border crossing of first entry"])
+    options(d, "Entries requested", ["Single", "Multiple"])
+    options(d, "Fingerprints given before for a Croatian visa", ["No", "Yes"])
+    d.add_heading("Family member in Croatia", 2)
+    options(d, "Your relationship", ["Spouse", "Informal partner", "Life partner", "Minor child", "Other relative"])
+    fields(d, ["Surname and first name", "Date of birth", "Nationality", "Type of permit", "Address, phone, e-mail",
+               "Employer name, address, telephone, e-mail", "Address of accommodation in Croatia", "Place and date"])
+    signature(d, "Signature (guardian signs for a child)")
+    d.save(HR / "croatia-visa-d-preparation-sheet.docx")
+
+
+def hr_checklist():
+    d = new_doc("Croatian law and Ministry of Interior guidance. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("Croatia family reunification: tick list for Nepali families", 1)
+    fields(d, ["Applicant name", "Passport number", "Sponsor name", "Sponsor\u2019s first residence permit date"])
+    d.add_heading("Sponsor (in Croatia)", 2)
+    for item in ["Two years of continuous temporary stay, or an exception applies",
+                 "Stay and work permit issued or extended for at least one year",
+                 "Six latest payslips or other proof of income",
+                 "Accommodation: at least 14 m\u00b2 for the first person and 6 m\u00b2 for each extra person",
+                 "Copy of passport and residence permit"]:
+        checkbox(d.add_paragraph(), item)
+    d.add_heading("Each applicant (from Nepal)", 2)
+    for item in ["Form 1a (temporary stay application)",
+                 "Colour photo (the Foreign Ministry says 35 x 45 mm, Form 1a shows 30 x 45 mm; ask)",
+                 "Passport copy, valid at least 3 months beyond the permit",
+                 "Marriage certificate (spouse) or birth certificate (child), legalised and translated into Croatian",
+                 "Police clearance, legalised and translated (adults; ask about children)",
+                 "Health insurance",
+                 "Proof of means of subsistence",
+                 "Proof of fee payment",
+                 "Child with one parent: consent of the other parent or custody papers"]:
+        checkbox(d.add_paragraph(), item)
+    d.save(HR / "croatia-family-reunification-checklist.docx")
+
+
+def hr_form_1a():
+    d = new_doc("Form 1a (Obrazac 1a), application for approval of stay, Republic of Croatia")
+    d.add_heading("Zahtjev / Application for approval of temporary stay (Form 1a)", 1)
+    fields(d, ["Name of the authority (embassy or police administration)"])
+    options(d, "Application for", ["Temporary stay", "Permanent stay", "Autonomous stay"])
+    options(d, "Type", ["First issuance", "Extension"])
+    fields(d, ["1. Surname", "2. Maiden surname (married women)", "3. Given name(s)"])
+    options(d, "4. Sex", ["Male", "Female"])
+    fields(d, ["OIB (only if issued)", "5. Father\u2019s given name", "5. Mother\u2019s given name",
+               "6. Date, place and state of birth", "7. Nationality"])
+    options(d, "8. Marital status", ["Single", "Married", "Widow(er)", "Divorced"])
+    d.add_heading("9. Children", 2)
+    for n in (1, 2, 3, 4):
+        fields(d, [f"Child {n}: name, surname", f"Child {n}: date, place, state of birth and nationality"])
+    fields(d, ["Name and place of school", "10. Address in Croatia", "11. Address abroad", "12. Purpose of stay"])
+    d.add_heading("13. Family member on whose status the permit is requested", 2)
+    fields(d, ["a) Surname and given name(s)", "b) Date, place and state of birth", "c) Nationality", "OIB"])
+    options(d, "d) Status of family member", ["Conjugal community", "Family relationship"])
+    fields(d, ["Date of marriage", "Family relationship", "e) Address", "f) If no joint address, reasons"])
+    d.add_heading("14. Travel document of the applicant", 2)
+    fields(d, ["Issuing authority", "Place and date of issue", "Number", "Valid until"])
+    d.add_heading("15. Entry into Croatia", 2)
+    options(d, "a) Visa required", ["Yes", "No"])
+    fields(d, ["b) Visa number", "Visa valid until", "Visa issued by"])
+    d.add_heading("16. Means of subsistence", 2)
+    options(d, "A. Personal income from", ["Employment", "Self-employment"])
+    fields(d, ["Employer or company name and address", "OIB", "Amount of income"])
+    fields(d, ["B. Sponsor\u2019s employer name and address", "Employer\u2019s OIB", "Sponsor\u2019s income",
+               "C. Other financial resources", "17. Health insurance", "18. Legal duty to support other persons",
+               "19. Education and occupation", "20. Period of stay: from", "20. Period of stay: to",
+               "21. Reasons for the application", "22. Military service"])
+    d.add_heading("23. Final statement", 2)
+    d.add_paragraph("Read and sign the statement on the official form. By signing you confirm that the information is "
+                    "complete and true and that certificates in another language are attached in Croatian translation.")
+    fields(d, ["Place and date"])
+    signature(d, "Signature of the applicant")
+    d.save(HR / "croatia-temporary-stay-form-1a.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -652,4 +768,8 @@ if __name__ == "__main__":
     pt_visa()
     pt_modelo4()
     pt_checklist()
+    hr_guarantee()
+    hr_visa_d()
+    hr_checklist()
+    hr_form_1a()
     print("Built:", *sorted(p.name for p in [*DIR.glob("*.docx"), *RO.glob("*.docx")]), sep="\n  ")

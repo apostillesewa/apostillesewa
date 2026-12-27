@@ -342,6 +342,99 @@ export const FORMS: ReunificationForm[] = [
       },
     ],
   },
+  {
+    id: "hr-form-1a",
+    country: "croatia",
+    title: "Form 1a: temporary stay application",
+    description: "One for each applicant. Part 4 of our series explains every box.",
+    issuer: "Republic of Croatia",
+    edition: "Obrazac 1a",
+    updated: "2026-12-27",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/croatia/croatia-temporary-stay-form-1a.pdf",
+        sizeKB: 30,
+        note: "Official form",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/croatia/croatia-temporary-stay-form-1a.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
+    id: "hr-checklist",
+    country: "croatia",
+    title: "Family reunification tick list",
+    description: "Our own tick list for the sponsor and the applicant. Not an official checklist.",
+    issuer: "Apostille Sewa",
+    edition: "December 2026",
+    updated: "2026-12-27",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/croatia/croatia-family-reunification-checklist.pdf",
+        sizeKB: 47,
+        note: "Print and tick",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/croatia/croatia-family-reunification-checklist.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
+    id: "hr-visa-d",
+    country: "croatia",
+    title: "Visa D preparation sheet",
+    description:
+      "Our worksheet of the official visa D fields, used after approval. Not the official form.",
+    issuer: "Apostille Sewa",
+    edition: "December 2026",
+    updated: "2026-12-27",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/croatia/croatia-visa-d-preparation-sheet.pdf",
+        sizeKB: 76,
+        note: "Print and fill",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/croatia/croatia-visa-d-preparation-sheet.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
+    id: "hr-guarantee",
+    country: "croatia",
+    title: "Letter of Guarantee (visit visa)",
+    description: "For a short family visit only, not for reunification. Certified by a notary.",
+    issuer: "Government of Croatia",
+    edition: "Annex 5, July 2026 copy",
+    updated: "2026-12-27",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/croatia/croatia-letter-of-guarantee.pdf",
+        sizeKB: 2043,
+        note: "Official form",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/croatia/croatia-letter-of-guarantee.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
 ];
 
 export const FORMS_DISCLAIMER =
