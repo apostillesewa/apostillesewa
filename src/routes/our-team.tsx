@@ -21,7 +21,7 @@ export const Route = createFileRoute("/our-team")({
               <div>
                 <h2 className="font-bold">{m.name}</h2>
                 <p className="text-muted-foreground">{m.role}</p>
-                <p>{m.experience}</p>
+                {m.experience && <p>{m.experience}</p>}
               </div>
             </li>
           ))}

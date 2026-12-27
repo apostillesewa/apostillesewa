@@ -1,7 +1,7 @@
 ---
 title: "Czech Republic Superlegalization Guide: Navigating MoFA and the New Delhi Embassy Pipeline"
 slug: "czech-republic-document-superlegalization-nepal"
-excerpt: "Headed to Prague? Learn how to navigate the strict Czech \"Superlegalization\" process via MoFA Kathmandu and the Czech Embassy in New Delhi."
+excerpt: "Headed to Prague? Learn how to navigate the strict Czech 'Superlegalization' process via MoFA Kathmandu and the Czech Embassy in New Delhi."
 cover_image_url: null
 category: "Embassy Updates"
 tags: ["czech embassy delhi", "czech republic visa nepal", "superlegalization nepal", "mofa attestation", "employee card czechia", "european work visa"]

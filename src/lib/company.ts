@@ -2,20 +2,28 @@
 // An empty page stays hidden: noindex, not in the sitemap, not linked in the footer.
 
 export const FEES: { item: string; governmentFee: string; serviceFee: string; time: string }[] = [
-  { item: "Police clearance (PCC) for UAE: Nepal MOFA attestation", governmentFee: "NPR 500", serviceFee: "NPR 1,500", time: "Ask for current timing" },
+  { item: "Nepal MOFA attestation, per document", governmentFee: "NPR 500", serviceFee: "Written quote", time: "Ask for current timing" },
 ];
-export const FEES_UPDATED = "2026-12-25";
+export const FEES_UPDATED = "2026-12-27";
 
 export const REFUND_TERMS: string[] = [
   // "Before we file: ...",
 ];
 
 export const DOCUMENT_SAFETY: string[] = [
-  // Write only what you really do, e.g. "You get a numbered receipt for every original."
+  // These are promises to clients. Change the list if the practice changes.
+  "Send a photo first. We tell you which originals are needed and take only those.",
+  "When we receive your originals, we send you a written list of them on WhatsApp.",
+  "We scan each original before it goes anywhere.",
+  "Your originals stay together in one folder marked with your name.",
+  "We use them only for the steps you asked for, and tell you when they go to a ministry, an embassy or a courier.",
+  "We return them to you, or to a person you name in writing. If we send them by courier, you get the tracking number.",
+  "We keep scans only as long as your file and our legal duties need, then delete them. You can ask us to delete them sooner.",
+  "If an original is damaged or lost, we tell you as soon as we know and help you apply for a replacement.",
 ];
 
 export const TEAM: { name: string; role: string; experience: string; photo?: string }[] = [
-  // { name: "...", role: "Checks Gulf files", experience: "..." },
+  { name: "Binita Pahadi", role: "CEO", experience: "" },
 ];
 
 // Homepage proof. Leave empty until you can show where each number comes from.
@@ -30,7 +38,7 @@ export const PROOF = {
   replyTime: "", // e.g. "Usually replies within 30 minutes, Sun–Fri"
 };
 
-export const REGISTRATION = ""; // company registration number
+export const REGISTRATION = "409752/83/84"; // company registration number
 export const OFFICE_ADDRESS = ""; // full street address
 
 export type TrustPage = { to: "/fees" | "/document-safety" | "/our-team"; label: string };

@@ -1,7 +1,7 @@
 ---
 title: "UAE Police Clearance and Document Attestation From Nepal: Steps and Fees"
 slug: "uae-document-attestation-guide-nepal"
-excerpt: "How to attest a Nepal police clearance (PCC) for the UAE: Nepal MOFA first, then one online UAE application. Government fees and our NPR 1,500 service charge shown separately."
+excerpt: "How to attest a Nepal police clearance (PCC) for the UAE: Nepal MOFA first, then one online UAE application. Government fees, with our service charge quoted in writing."
 cover_image_url: null
 category: "Embassy Updates"
 tags: ["uae pcc attestation nepal", "uae document attestation nepal", "police report attestation uae", "mofa attestation nepal"]
@@ -16,7 +16,7 @@ A Nepal police clearance certificate (PCC) for the UAE needs two stages. Nepal's
 
 | Charge | Paid to | Amount |
 | --- | --- | --- |
-| Our service charge for UAE PCC MOFA attestation | Apostille Sewa | NPR 1,500 |
+| Our service charge | Apostille Sewa | Written quote |
 | Nepal MOFA attestation, per document | Government of Nepal | NPR 500 |
 | UAE attestation, personal document | UAE Ministry of Foreign Affairs | AED 150 |
 | UAE courier and service provider fee | UAE service provider | Shown when you pay |
@@ -49,7 +49,7 @@ The UAE Embassy page says the courier collects within 24 hours of a successful a
 - **Powers of attorney** are signed before a notary or legal authority in Nepal, then attested by Nepal MOFA.
 - **Commercial invoices and certificates of origin** use a separate UAE system (eDAS 2.0).
 
-The NPR 1,500 charge above is for the police clearance. Ask us for a written quote for other documents.
+Ask us for a written quote for our service charge.
 
 ## Get your PCC checked free
 

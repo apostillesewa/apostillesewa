@@ -72,7 +72,7 @@ Courier and translation come on top.
 3. Do not buy a ticket before the entry permit is issued.
 4. Get a receipt for every payment.
 
-Our NPR 1,500 service charge applies to UAE attestation of a **police clearance**. For family certificates, ask us for a written quote on [WhatsApp](https://wa.me/9779827689960).
+We quote our service charge in writing. Ask us on [WhatsApp](https://wa.me/9779827689960).
 
 ---
 

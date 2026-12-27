@@ -5,7 +5,7 @@ import { LogoMark } from "./Logo";
 import { PHONE_DISPLAY, PHONE_E164, EMAIL, ADDRESS_LINE } from "@/lib/contact";
 import { subscribeNewsletter } from "@/lib/newsletter.functions";
 import { listPublishedPostsBundled } from "@/lib/blog-bundled";
-import { publishedTrustPages } from "@/lib/company";
+import { publishedTrustPages, REGISTRATION } from "@/lib/company";
 import { FOOTER_DOCUMENTS } from "@/lib/serviceDocuments";
 
 
@@ -187,7 +187,10 @@ export function Footer() {
             {publishedTrustPages().map((t) => (
               <Link key={t.to} to={t.to} className="hover:text-foreground">{t.label}</Link>
             ))}
-            <span>Registered document legalization facilitator · Kathmandu</span>
+            <span>
+              Registered document legalization facilitator · Kathmandu
+              {REGISTRATION && <> · Reg. No. {REGISTRATION}</>}
+            </span>
           </p>
         </div>
       </div>

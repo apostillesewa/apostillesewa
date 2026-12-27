@@ -50,14 +50,16 @@ export function VideoStrip({ videos }: { videos: Video[] }) {
         {videos.map((v) => (
           <li key={v.slug}>
             <Link to="/videos/$slug" params={{ slug: v.slug }} className="block">
-              <img
-                src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`}
-                alt=""
-                loading="lazy"
-                width={480}
-                height={360}
-                className={`w-full rounded-lg object-cover ${v.vertical ? "aspect-[9/16]" : "aspect-video"}`}
-              />
+              <span className="flex aspect-video justify-center overflow-hidden rounded-lg bg-slate-900">
+                <img
+                  src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`}
+                  alt=""
+                  loading="lazy"
+                  width={480}
+                  height={360}
+                  className={`h-full object-cover ${v.vertical ? "aspect-[9/16]" : "w-full"}`}
+                />
+              </span>
               <span className="mt-2 block text-sm font-semibold text-foreground">{v.title}</span>
             </Link>
           </li>

@@ -1,7 +1,7 @@
 ---
 title: "Qatar Document Attestation Guide: Navigating MoFA and the Regular Student Degree Rule in Nepal"
 slug: "qatar-document-attestation-guide-nepal"
-excerpt: "Headed to Doha? Learn the strict rules for Qatar document attestation in Kathmandu, including mandatory university letters and the \"Regular Student\" policy."
+excerpt: "Headed to Doha? Learn the strict rules for Qatar document attestation in Kathmandu, including mandatory university letters and the 'Regular Student' policy."
 cover_image_url: null
 category: "Embassy Updates"
 tags: ["qatar embassy kathmandu", "qatar visa center", "mofa attestation nepal", "degree attestation qatar", "work in doha", "pcc legalization"]
