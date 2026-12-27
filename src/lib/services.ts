@@ -8,9 +8,13 @@ export type ServiceContent = {
   description: string;
   intro: string;
   documents: string[];
+  /** Papers handled, with who issues each one */
+  papers?: { name: string; from: string }[];
   steps: string[];
   pitfalls: string[];
   note?: string;
+  /** Shows the separate rate for files sent in bulk */
+  bulkRate?: boolean;
   related: { label: string; to: string }[];
   /** WhatsApp button text and prefilled message, for partner pages. */
   cta?: { label: string; message: string };
@@ -279,6 +283,22 @@ export const SERVICES: ServiceContent[] = [
       "The invoice, certificate or contract",
       "Destination country requirement",
     ],
+    papers: [
+      { name: "Company registration certificate", from: "Office of Company Registrar" },
+      { name: "Memorandum and Articles of Association", from: "Office of Company Registrar" },
+      { name: "PAN or VAT certificate and tax clearance", from: "Inland Revenue Department" },
+      { name: "Audit report", from: "Your registered auditor" },
+      {
+        name: "Certificate of origin",
+        from: "A recognised chamber, such as FNCCI or Nepal Chamber of Commerce",
+      },
+      { name: "Commercial invoice and contracts", from: "Your company, then a chamber if asked" },
+      {
+        name: "Board resolution, authorisation letter and power of attorney",
+        from: "Your company, notarised where asked",
+      },
+      { name: "Tender documents", from: "Your company and the offices named in the tender" },
+    ],
     steps: [
       "Send scans and the destination.",
       "We map the chain: notary, chamber or ministry, MOFA, embassy.",
@@ -287,6 +307,12 @@ export const SERVICES: ServiceContent[] = [
     pitfalls: [
       "UAE commercial invoices and certificates of origin use a separate electronic system (eDAS 2.0).",
     ],
+    bulkRate: true,
+    cta: {
+      label: "Ask for a company quote",
+      message:
+        "Hi Apostille Sewa, we are a company. Destination: ___ Documents: ___ Number of files: ___",
+    },
     related: [
       { label: "Company papers for Europe", to: "/documents/commercial-documents" },
       {
@@ -397,6 +423,7 @@ export const SERVICES: ServiceContent[] = [
       "Name or date mismatches found only at the embassy.",
       "Police clearances that expire before the visa is filed.",
     ],
+    bulkRate: true,
     related: [PCC, UAE, MOFA],
     cta: {
       label: "Send your batch list",
@@ -429,6 +456,7 @@ export const SERVICES: ServiceContent[] = [
       "Starting attestation after the visa appointment is booked.",
       "Assuming two countries accept the same chain.",
     ],
+    bulkRate: true,
     related: [
       { label: "University certificates", to: "/services/university-certificate" },
       { label: "WES and Canada ECA", to: "/services/wes-canada-eca" },

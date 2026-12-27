@@ -91,6 +91,20 @@ function ServicePage() {
             ))}
           </ul>
 
+          {s.papers && (
+            <>
+              <h2 className="mt-10 text-xl font-bold text-foreground">Company papers we handle</h2>
+              <ul className="mt-3 space-y-2">
+                {s.papers.map((p) => (
+                  <li key={p.name} className="rounded-xl border border-border bg-card p-4">
+                    <h3 className="text-sm font-bold text-foreground">{p.name}</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">Issued by: {p.from}</p>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
           <h2 className="mt-10 text-xl font-bold text-foreground">Steps</h2>
           <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm text-foreground">
             {s.steps.map((d) => (
@@ -106,6 +120,11 @@ function ServicePage() {
           </ul>
 
           {s.note && <p className="mt-6 text-xs text-muted-foreground">{s.note}</p>}
+          {s.bulkRate && (
+            <p className="mt-6 text-sm font-semibold text-foreground">
+              Sending files in bulk? We have a separate B2B rate. Contact us for it.
+            </p>
+          )}
           <p className="mt-6 text-sm text-muted-foreground">
             Cost and timing depend on the document and destination. Ask for both in writing before
             you pay.
