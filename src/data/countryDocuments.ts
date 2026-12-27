@@ -19,6 +19,7 @@ export type CountryDocumentPage = {
 
 const PCC = "police-clearance-certificate";
 const CIVIL = "civil-certificates";
+const EDU = "education-certificates";
 
 /** Wording and links that depend on the kind of document. */
 export const COUNTRY_DOCUMENT_KINDS: Record<
@@ -48,6 +49,12 @@ export const COUNTRY_DOCUMENT_KINDS: Record<
       },
     ],
   },
+  [EDU]: {
+    label: "Degree and school certificates",
+    link: "Degree and school certificates",
+    need: "help with degree or school certificates",
+    others: [{ document: EDU, label: "Degree certificates for other countries" }],
+  },
 };
 
 const APPLY = {
@@ -62,6 +69,11 @@ const MOFA = {
 const RECORDS = {
   step: "Get the original certificates",
   detail: "From the ward office. Names and dates must match the passports.",
+};
+
+const VERIFY = {
+  step: "Verify at the source",
+  detail: "Your board or university first, then the Ministry of Education where required.",
 };
 
 export const COUNTRY_DOCUMENT_PAGES: CountryDocumentPage[] = [
@@ -1069,6 +1081,501 @@ export const COUNTRY_DOCUMENT_PAGES: CountryDocumentPage[] = [
       },
     ],
     guides: [],
+  },
+  {
+    country: "spain",
+    countryName: "Spain",
+    document: EDU,
+    h1: "Using your Nepali degree or school certificate in Spain",
+    metaTitle: "Nepal Degree Certificates for Spain",
+    description:
+      "Nepali degrees for Spain: verification, MOFA, Spanish Embassy legalisation and sworn Spanish translation for degree recognition.",
+    answer:
+      "For recognition of a degree in Spain: verify, attest at MOFA, legalise at the Spanish Embassy in New Delhi, then get a sworn Spanish translation.",
+    checked: "27 December 2026",
+    rules: [
+      {
+        label: "Recognition",
+        text: "Official recognition (homologación) is needed only in certain cases, such as regulated professions. Ask your university or employer.",
+      },
+      {
+        label: "Legalisation",
+        text: "The Foreign Ministry of the issuing country, then Spain's diplomatic mission.",
+      },
+      {
+        label: "Translation",
+        text: "Recognition files need an official translation into Spanish.",
+      },
+      { label: "Nepal Embassy", text: "Its stamp is not needed for Spain." },
+    ],
+    steps: [
+      VERIFY,
+      MOFA,
+      { step: "Spanish Embassy, New Delhi", detail: "Legalisation of the MOFA-attested original." },
+      { step: "Sworn Spanish translation", detail: "For the recognition file." },
+    ],
+    mistakes: [
+      "Applying for recognition when your university only needs the certificate for admission.",
+      "Using a translation that is not sworn for a recognition file.",
+      "Going to MOFA before the source verification.",
+    ],
+    sources: [
+      {
+        label: "Spanish Ministry: legalising documents",
+        url: "https://www.ciencia.gob.es/en/Universidades/validate/legalizaciones.html",
+      },
+      {
+        label: "Complutense University: recognition",
+        url: "https://www.ucm.es/english/recognition",
+      },
+    ],
+    guides: ["spain-document-legalization-visa-nepal"],
+  },
+  {
+    country: "lithuania",
+    countryName: "Lithuania",
+    document: EDU,
+    h1: "Using your Nepali degree or school certificate in Lithuania",
+    metaTitle: "Nepal Degree Certificates for Lithuania",
+    description:
+      "Nepali degrees for Lithuania: verification, legalisation and academic recognition through SKVC or your university.",
+    answer:
+      "First ask your university or employer who will recognise your qualification, and whether they need legalised papers.",
+    checked: "27 December 2026",
+    rules: [
+      {
+        label: "Recognition",
+        text: "The centre SKVC or a university assesses foreign qualifications.",
+      },
+      {
+        label: "Language",
+        text: "SKVC needs no translation for documents in English, Russian, Polish, Belarusian or Ukrainian.",
+      },
+      {
+        label: "Previous study",
+        text: "For a Master's degree, SKVC also asks for the Bachelor's diploma and transcript.",
+      },
+      {
+        label: "Nepal Embassy",
+        text: "If legalisation is asked, the Nepal Embassy in Berlin covers Lithuania.",
+      },
+    ],
+    steps: [
+      VERIFY,
+      MOFA,
+      { step: "Nepal Embassy, Berlin", detail: "If your checklist asks for legalisation." },
+      { step: "Lithuanian legalisation", detail: "If your checklist asks for it." },
+      { step: "Apply for recognition", detail: "To SKVC or the university." },
+    ],
+    mistakes: [
+      "Sending a degree without its transcript.",
+      "Paying for a Lithuanian translation of an English certificate before anyone asks.",
+      "Treating a legalisation stamp as recognition.",
+    ],
+    sources: [
+      {
+        label: "SKVC: study in Lithuania",
+        url: "https://skvc.lrv.lt/en/qualification-recognition/study-in-lithuania/",
+      },
+      {
+        label: "Nepal MOFA: missions with concurrent accreditation",
+        url: "https://mofa.gov.np/pages/concurrent-accreditation-20/",
+      },
+    ],
+    guides: [],
+  },
+  {
+    country: "portugal",
+    countryName: "Portugal",
+    document: EDU,
+    h1: "Using your Nepali degree or school certificate in Portugal",
+    metaTitle: "Nepal Degree Certificates for Portugal",
+    description:
+      "Nepali degrees for Portugal: verification, MOFA, Nepal Embassy, Portuguese legalisation and degree recognition.",
+    answer:
+      "For degree recognition in Portugal, documents from outside the EU must be validated by the Portuguese mission for the country that issued them.",
+    checked: "27 December 2026",
+    rules: [
+      {
+        label: "Recognition",
+        text: "Applied through Portugal's online platform, to DGES or a public higher education institution.",
+      },
+      {
+        label: "Legalisation",
+        text: "Documents from non-EU countries must be validated by the Portuguese Embassy or Consulate.",
+      },
+      { label: "Nepal Embassy", text: "Its stamp comes after MOFA for papers going to Portugal." },
+      { label: "Translation", text: "Ask the institution which translator it accepts." },
+    ],
+    steps: [
+      VERIFY,
+      MOFA,
+      { step: "Nepal Embassy, New Delhi", detail: "Attestation of the MOFA-attested original." },
+      { step: "Portuguese legalisation", detail: "In New Delhi." },
+      { step: "Apply for recognition", detail: "Choose the type the institution tells you." },
+    ],
+    mistakes: [
+      "Stopping at the Nepal Embassy stamp for a recognition file.",
+      "Sending only the diploma without the transcript.",
+      "Translating before asking which translator is accepted.",
+    ],
+    sources: [
+      {
+        label: "DGES: recognition questions",
+        url: "https://www.dges.gov.pt/en/faq/recognition-faqs",
+      },
+      {
+        label: "University of Coimbra: foreign degrees",
+        url: "https://www.uc.pt/en/academic-services/exams-recognition/foreign",
+      },
+    ],
+    guides: ["portugal-aima-trc-document-legalization-nepal"],
+  },
+  {
+    country: "bulgaria",
+    countryName: "Bulgaria",
+    document: EDU,
+    h1: "Using your Nepali degree or school certificate in Bulgaria",
+    metaTitle: "Nepal Degree Certificates for Bulgaria",
+    description:
+      "Nepali degrees for Bulgaria: verification, legalisation, Bulgarian translation and recognition by a university or NACID.",
+    answer:
+      "Ask who will recognise your degree. Studies go to the university rector. Recognition files need a Bulgarian translation.",
+    checked: "27 December 2026",
+    rules: [
+      {
+        label: "For further study",
+        text: "The rector of the Bulgarian university recognises your qualification.",
+      },
+      {
+        label: "For most jobs",
+        text: "A non-regulated profession gives direct access. The employer judges the degree.",
+      },
+      {
+        label: "Translation",
+        text: "The diploma and supplement need a Bulgarian translation for recognition.",
+      },
+      {
+        label: "Legalisation",
+        text: "The order depends on the issuing country. Check NACID's rules for your diploma.",
+      },
+    ],
+    steps: [
+      VERIFY,
+      MOFA,
+      { step: "Bulgarian Embassy, New Delhi", detail: "Legalisation where the rules ask for it." },
+      { step: "Bulgarian translation", detail: "As the recognition office instructs." },
+      { step: "Apply for recognition", detail: "To the university or NACID." },
+    ],
+    mistakes: [
+      "Applying to NACID when the university is the right office.",
+      "Submitting a diploma without its supplement or transcript.",
+      "Translating before the stamps are complete.",
+    ],
+    sources: [
+      { label: "NACID: who recognises what", url: "https://nacid.bg/en/bm_page_2/" },
+      { label: "NACID: Bachelor and Master recognition", url: "https://nacid.bg/en/bm_page_3/" },
+    ],
+    guides: [],
+  },
+  {
+    country: "denmark",
+    countryName: "Denmark",
+    document: EDU,
+    h1: "Using your Nepali degree or school certificate in Denmark",
+    metaTitle: "Nepal Degree Certificates for Denmark",
+    description:
+      "Nepali degrees for Denmark: the free assessment of foreign qualifications and when embassy legalisation is needed.",
+    answer:
+      "For jobs or study, Denmark offers a free assessment of your qualification. Check whether your application asks for legalisation at all.",
+    checked: "27 December 2026",
+    rules: [
+      {
+        label: "Assessment",
+        text: "The Danish Agency for Higher Education and Science states what your qualification matches in Denmark.",
+      },
+      {
+        label: "Fee and time",
+        text: "Free, and normally one to two months. Translation is not included.",
+      },
+      { label: "Completed study", text: "The Agency assesses completed qualifications." },
+      { label: "Legalisation", text: "Do it only if a school, employer or authority asks for it." },
+    ],
+    steps: [
+      VERIFY,
+      MOFA,
+      { step: "Translate if required", detail: "Follow the Agency's translation rules." },
+      {
+        step: "Danish Embassy, New Delhi",
+        detail: "Only if asked. Email for an appointment first.",
+      },
+      { step: "Apply for assessment", detail: "With certificates and transcripts." },
+    ],
+    mistakes: [
+      "Paying for embassy stamps that no one asked for.",
+      "Applying before the programme is completed.",
+      "Leaving out the transcript.",
+    ],
+    sources: [
+      {
+        label: "Danish Agency: documentation requirements",
+        url: "https://ufm.dk/en/education/recognition-and-transparency/get-assessment/documentation-requirements",
+      },
+      {
+        label: "Life in Denmark: recognition",
+        url: "https://lifeindenmark.borger.dk/school-and-education/recognition-of-foreign-qualifications",
+      },
+    ],
+    guides: ["denmark-document-legalization-siri-visa-guide-nepal"],
+  },
+  {
+    country: "italy",
+    countryName: "Italy",
+    document: EDU,
+    h1: "Using your Nepali degree or school certificate in Italy",
+    metaTitle: "Nepal Degree Certificates for Italy",
+    description:
+      "Nepali degrees for Italy: legalisation at the Kathmandu Consulate, Italian translation and Declaration of Value.",
+    answer:
+      "Ask whether you need legalisation, a Declaration of Value or both. They are filed in different places in Kathmandu.",
+    checked: "27 December 2026",
+    rules: [
+      {
+        label: "Legalisation",
+        text: "At the Honorary Consulate General of Italy in Kathmandu, with an Italian translation.",
+      },
+      {
+        label: "Declaration of Value",
+        text: "Submitted through VFS Kathmandu, only if the Italian institution asks.",
+      },
+      { label: "Appointment", text: "Consulate, by phone: +977-1-4538388 or +977-1-4529089." },
+      {
+        label: "Two different things",
+        text: "Legalisation proves the stamps are genuine. Recognition decides what your qualification is worth. One does not replace the other.",
+      },
+    ],
+    steps: [
+      VERIFY,
+      MOFA,
+      { step: "Italian translation", detail: "When legalising, or if the institution asks." },
+      {
+        step: "Submit in Kathmandu",
+        detail: "Consulate for legalisation, VFS for a Declaration of Value.",
+      },
+    ],
+    mistakes: [
+      "Ordering a Declaration of Value when the university did not ask.",
+      "Using a translator the Consulate does not know.",
+      "Leaving out class 10 and 12 certificates from a Declaration of Value file.",
+    ],
+    sources: [
+      {
+        label: "Consulate of Italy: legalisation of Nepali documents",
+        url: "https://conscalcutta.esteri.it/wp-content/uploads/2026/08/Legalization-procedure_Nepal.pdf",
+      },
+    ],
+    guides: ["italy-document-legalization-dov-nepal"],
+  },
+  {
+    country: "poland",
+    countryName: "Poland",
+    document: EDU,
+    h1: "Using your Nepali degree or school certificate in Poland",
+    metaTitle: "Nepal Degree Certificates for Poland",
+    description:
+      "Nepali degrees for Poland: verification, MOFA, Polish Embassy legalisation and NAWA recognition.",
+    answer:
+      "Verify and attest your certificate, legalise it at the Polish Embassy in New Delhi, then complete any recognition your university asks for.",
+    checked: "27 December 2026",
+    rules: [
+      {
+        label: "Legalisation days",
+        text: "Wednesdays and Fridays, 9:30 to 12:00. No appointment.",
+      },
+      {
+        label: "School certificates",
+        text: "Admission to a Polish university may need a recognition statement from NAWA.",
+      },
+      {
+        label: "Degrees",
+        text: "A university may ask for the diploma with legalisation, and more for some degrees.",
+      },
+      { label: "Fee", text: "The Embassy lists INR 4,224 per document." },
+    ],
+    steps: [
+      VERIFY,
+      MOFA,
+      { step: "Polish Embassy, New Delhi", detail: "Legalisation of the MOFA-attested original." },
+      { step: "Recognition and translation", detail: "As your university or employer asks." },
+    ],
+    mistakes: [
+      "Applying without the school certificate recognition your university needs.",
+      "Bringing a photocopy or printout to the Embassy.",
+      "Arriving on a day when legalisation is not accepted.",
+    ],
+    sources: [
+      { label: "Poland in India: legalisation", url: "https://www.gov.pl/web/india/legalisation" },
+      {
+        label: "Poland in India: consular fees",
+        url: "https://www.gov.pl/web/india/consular-fees",
+      },
+      {
+        label: "NAWA: school certificate recognition",
+        url: "https://nawa.gov.pl/en/recognition/how-to-obtain-a-recognition-statement/secondary-school-certificate",
+      },
+    ],
+    guides: ["poland-document-legalization-delhi-embassy-nepal"],
+  },
+  {
+    country: "croatia",
+    countryName: "Croatia",
+    document: EDU,
+    h1: "Using your Nepali degree or school certificate in Croatia",
+    metaTitle: "Nepal Degree Certificates for Croatia",
+    description:
+      "Nepali degrees for Croatia: legalisation, certified translation and ENIC/NARIC assessment for work.",
+    answer:
+      "Ask your school or employer what it needs. A degree used for work is assessed by the Croatian ENIC/NARIC Office.",
+    checked: "27 December 2026",
+    rules: [
+      {
+        label: "For work",
+        text: "The ENIC/NARIC Office of the Agency for Science and Higher Education assesses higher education qualifications.",
+      },
+      { label: "For study", text: "The university or polytechnic handles academic recognition." },
+      {
+        label: "Translation",
+        text: "The assessment needs certified Croatian or English translations.",
+      },
+      {
+        label: "Legalisation",
+        text: "Confirm the chain for education papers before sending originals to New Delhi.",
+      },
+    ],
+    steps: [
+      VERIFY,
+      MOFA,
+      { step: "Nepal Embassy, New Delhi", detail: "After MOFA, where the Croatian chain applies." },
+      { step: "Croatian legalisation", detail: "By the Embassy of Croatia, after confirming." },
+      { step: "Apply for assessment", detail: "With certificate and subject and grade record." },
+    ],
+    mistakes: [
+      "Sending the diploma without the record of subjects and grades.",
+      "Couriering originals before confirming the chain.",
+      "Using an uncertified translation.",
+    ],
+    sources: [
+      {
+        label: "Agency for Science and Higher Education: starting an assessment",
+        url: "https://azvo.hr/en/foreign-education-qualifications/assessment-of-foreign-higher-education-qualifications/guidelines-for-starting-the-procedure-for-assessment-of-foreign-higher-education-qualification/",
+      },
+      {
+        label: "gov.hr: recognition of qualifications",
+        url: "https://www.gov.hr/en/recognition-of-education-qualifications-from-other-countries/1076",
+      },
+    ],
+    guides: ["moving-nepal-to-croatia-pcc-degree-legalization-guide"],
+  },
+  {
+    country: "romania",
+    countryName: "Romania",
+    document: EDU,
+    h1: "Using your Nepali degree or school certificate in Romania",
+    metaTitle: "Nepal Degree Certificates for Romania",
+    description:
+      "Nepali degrees for Romania: legalisation and CNRED recognition, with when a translation is not needed.",
+    answer:
+      "Recognition is done by the national centre CNRED. Get your certificates legalised first and confirm the chain with the Romanian Embassy.",
+    checked: "27 December 2026",
+    rules: [
+      {
+        label: "Recognition",
+        text: "CNRED recognises foreign study documents for study and work.",
+      },
+      {
+        label: "Language",
+        text: "For work recognition, documents in Romanian, English, French, Spanish or Italian need no translation.",
+      },
+      { label: "Other languages", text: "A certified Romanian translation is needed." },
+      {
+        label: "Nepal Embassy",
+        text: "Ask the Embassy of Romania whether it needs this stamp first.",
+      },
+    ],
+    steps: [
+      VERIFY,
+      MOFA,
+      {
+        step: "Romanian Embassy, New Delhi",
+        detail: "Legalisation of the MOFA-attested original.",
+      },
+      { step: "Apply to CNRED", detail: "For the purpose you need: study or work." },
+    ],
+    mistakes: [
+      "Translating an English certificate that needs no translation.",
+      "Using the recognition form for the wrong purpose.",
+      "Travelling to Delhi before asking about the Nepal Embassy stamp.",
+    ],
+    sources: [
+      {
+        label: "CNRED: secondary study documents, third-country citizens",
+        url: "https://cnred.edu.ro/en/recognition-of-pre-university-study-documents-for-third-countries-citizens-to-facilitate-the-access-to-labour-market-in-romania/",
+      },
+      { label: "CNRED", url: "https://cnred.edu.ro/en/preuniversity-studies/" },
+    ],
+    guides: ["romania-work-permit-study-visa-legalization-nepal"],
+  },
+  {
+    country: "germany",
+    countryName: "Germany",
+    document: EDU,
+    h1: "Using your Nepali degree or school certificate in Germany",
+    metaTitle: "Nepal Degree Certificates for Germany",
+    description:
+      "Germany does not legalise Nepali degrees. What uni-assist, universities and employers ask for instead.",
+    answer:
+      "No embassy stamp: Germany does not legalise Nepali documents. Follow your university, uni-assist or visa checklist.",
+    checked: "27 December 2026",
+    rules: [
+      {
+        label: "Legalisation",
+        text: "The German Embassy in Kathmandu has stopped legalising Nepali public documents.",
+      },
+      {
+        label: "uni-assist",
+        text: "Upload certificates in the original language, plus a German or English translation if they are in another language.",
+      },
+      {
+        label: "Certified copies",
+        text: "Many universities ask for officially certified copies, sent by post.",
+      },
+      {
+        label: "Which certificates",
+        text: "For Nepal, uni-assist asks for Grade X and XII certificates and any university diploma with transcript.",
+      },
+    ],
+    steps: [
+      VERIFY,
+      { step: "Translate if needed", detail: "Only parts that are not in German or English." },
+      { step: "Certified copies", detail: "As the checklist asks." },
+      { step: "Apply", detail: "Through uni-assist, the university or the office named." },
+    ],
+    mistakes: [
+      "Paying for a German legalisation that does not exist.",
+      "Retranslating an English transcript without being asked.",
+      "Assuming a Nepali notary stamp makes a certified copy Germany accepts.",
+    ],
+    sources: [
+      {
+        label: "German Embassy Kathmandu: document verification",
+        url: "https://kathmandu.diplo.de/np-de/service/2313888-2313888",
+      },
+      { label: "uni-assist", url: "https://www.uni-assist.de/en/" },
+    ],
+    guides: [
+      "german-document-translation-nepal-uni-assist-embassy-guide",
+      "germany-student-visa-document-legalization-nepal",
+    ],
   },
 ];
 
