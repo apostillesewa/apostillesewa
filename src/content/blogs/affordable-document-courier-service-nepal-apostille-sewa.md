@@ -1,13 +1,23 @@
 ---
-title: "Affordable Document Courier Service in Nepal | Apostille Sewa"
+title: "Sending Original Documents Safely: Courier Guide"
 slug: "affordable-document-courier-service-nepal-apostille-sewa"
-excerpt: "Sending visa or apostille documents abroad? Learn how Apostille Sewa's document-only courier service offers reliable, affordable international shipping."
+excerpt: "How to send originals to us, and how our document-only courier sends them abroad."
 cover_image_url: null
 category: "Document Legalization"
 tags: ["document courier", "international courier nepal", "apostille sewa", "affordable courier", "visa documents", "courier service nepal"]
 status: "published"
 date: "2026-09-21T05:10:05.044Z"
 ---
+
+## How to Send Us Original Documents Safely
+
+1. **Send photos first** on [WhatsApp](https://wa.me/9779827689960). We tell you which originals are needed. Do not send papers nobody asked for.
+2. **Keep a full scan** of every page, front and back.
+3. **Write a list** of what is inside the envelope, and keep a copy.
+4. **Protect the pages.** Use a stiff, water-resistant envelope. Do not staple, laminate or fold certificates.
+5. **Use a tracked courier** and send us the tracking number.
+6. **Confirm the address with us** on our official number, +977 9827689960, before you post.
+7. **Keep your passport** unless we have told you a step needs it.
 
 ## Introduction
 
@@ -41,3 +51,5 @@ Contact us today for a free document review:
 📱 WhatsApp: +977 982-7689960
 📱 WhatsApp: +977 982-768-9960
 📧 Email: apostillesewa@gmail.com
+
+कागजातको फोटो WhatsApp मा पठाउनुहोस् — जाँच निःशुल्क।

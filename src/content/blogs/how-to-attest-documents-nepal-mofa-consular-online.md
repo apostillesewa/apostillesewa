@@ -6,13 +6,21 @@ cover_image_url: null
 category: "Embassy Updates"
 tags: ["mofa attestation nepal", "consular department appointment", "pcc attestation online", "neats nepal"]
 status: "published"
-date: "2026-12-26T09:00:00.000+05:45"
+date: "2026-12-27T12:00:00.000+05:45"
 ---
 ## The short answer
 
 Nepal's Department of Consular Services, under the Ministry of Foreign Affairs (MOFA), attests documents for use abroad. A police clearance certificate (PCC) is done online. Other documents need an online application, then a visit on your appointment date.
 
 The government fee is **NPR 500 per document**, paid to the Department. ([Official FAQ](https://nepalconsular.gov.np/pages/frequently-asked-questions--faqs-/))
+
+## Before you start
+
+- Passport, and the original document.
+- A clear scan of every page, including the back if it has stamps.
+- Your name and date of birth spelled the same on every paper. If not, [fix that first](/blog/name-mismatch-passport-certificate-nepal).
+- Your destination's checklist, so you do not attest papers nobody asked for.
+- If a police certificate is involved, [check how old it may be](/blog/pcc-expired-before-embassy-appointment).
 
 ## Police clearance (PCC): online
 
@@ -35,7 +43,9 @@ The government fee is **NPR 500 per document**, paid to the Department. ([Offici
 
 ## After MOFA
 
-Many countries also need their own embassy to legalize the document, often in New Delhi. See the [steps for your country](/destinations).
+MOFA is often not the last step. Some countries need their own mission to legalise the document, and some do not legalise at all. See [apostille or embassy legalisation](/blog/apostille-in-nepal-document-legalization-guide) and the [steps for your country](/destinations).
+
+कागजातको फोटो WhatsApp मा पठाउनुहोस् — जाँच निःशुल्क।
 
 ## Need help with the next step?
 

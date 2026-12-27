@@ -39,6 +39,23 @@ A sworn translation is a translation made by a translator who holds an **officia
 
 This is why the phrase "sworn translator Nepal" can mislead you. Some Nepali advertisements use "sworn" loosely to describe a notary-attested translation. A true sworn translator is appointed in the **destination country**, not in Nepal.
 
+## Which Language Does Each Country Ask For?
+
+Checked on 27 December 2026. It can differ between your visa file and offices inside the country, so read your checklist.
+
+| Country | What we found |
+|---|---|
+| [Spain](/destinations/spain/civil-certificates) | English accepted for the visa file. Offices in Spain may ask for sworn Spanish |
+| [Portugal](/destinations/portugal/police-clearance-certificate) | Portuguese or English for the visa file |
+| [Italy](/destinations/italy/civil-certificates) | Italian, by a translator known to the Consulate |
+| [Germany](/destinations/germany/civil-certificates) | English or German for documents in Nepali |
+| [Denmark](/destinations/denmark/civil-certificates) | Danish, English or German, including stamps |
+| [Poland](/destinations/poland/civil-certificates) | Visa lists ask for Polish or English. A family permit file needs sworn Polish |
+| [Croatia](/destinations/croatia/civil-certificates) | Croatian for civil certificates |
+| [Romania](/destinations/romania/police-clearance-certificate) | Police certificate: Romanian, English or French |
+| [Lithuania](/destinations/lithuania/police-clearance-certificate) | Lithuanian for the police certificate |
+| Malta | English or Maltese. A translation made in Nepal needs its own chain of stamps |
+
 ## The Germany Exception
 
 Germany shows why you must read the embassy checklist. The German Embassy in Kathmandu states that there are **no sworn translators in Nepal** and that the embassy cannot translate documents or notarize third-party translations. Its checklists accept documents in **German or English**, or with a certified translation. For German authorities inside Germany, translators sworn in Germany are generally expected, and they are listed in German state justice databases.
@@ -88,5 +105,7 @@ Certified and sworn translations are different tools. One is attested by a Nepal
 
 * **WhatsApp:** +977 9827689960 | +977 9743208282
 * **Email:** info@apostillesewa.com | apostillesewa@gmail.com
+
+कागजातको फोटो WhatsApp मा पठाउनुहोस् — जाँच निःशुल्क।
 
 *Requirements can change. Always confirm the latest checklist with the embassy handling your application.*
