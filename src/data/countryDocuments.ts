@@ -150,6 +150,10 @@ export const COUNTRY_DOCUMENT_PAGES: CountryDocumentPage[] = [
     checked: "27 December 2026",
     rules: [
       {
+        label: "Berlin step in person",
+        text: "The Nepal Embassy often does not answer email or posted documents, so someone must go in person with your power of attorney.",
+      },
+      {
         label: "How recent",
         text: "Issued no more than six months before you apply for the temporary residence permit.",
       },
@@ -261,6 +265,10 @@ export const COUNTRY_DOCUMENT_PAGES: CountryDocumentPage[] = [
       "Attest at MOFA, legalise at the Bulgarian Embassy in New Delhi, then translate into Bulgarian for the work permit.",
     checked: "27 December 2026",
     rules: [
+      {
+        label: "Employer letter",
+        text: "The Embassy now asks for a signed and stamped letter from your Bulgarian employer, with the applicants' names.",
+      },
       {
         label: "Who needs it",
         text: "Applicants over 18, for a first application for permission to stay.",

@@ -335,9 +335,14 @@ export const COUNTRIES: Country[] = [
       MOFA,
       {
         step: "Embassy of Nepal, New Delhi",
-        detail: "For certificates and other documents. A police clearance does not need it at present.",
+        detail:
+          "For certificates and other documents. A police clearance does not need it at present.",
       },
-      { step: "Embassy of Bulgaria, New Delhi", detail: "The Embassy is responsible for Nepal." },
+      {
+        step: "Embassy of Bulgaria, New Delhi",
+        detail:
+          "The Embassy is responsible for Nepal. For a police clearance it asks for a signed and stamped letter from your Bulgarian employer.",
+      },
       {
         step: "Bulgarian translation",
         detail: "Needed when the file goes to immigration for a work permit.",
