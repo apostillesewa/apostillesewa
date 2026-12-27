@@ -69,3 +69,5 @@ Through a legally authorized **Power of Attorney (POA)**, our handling team mana
 Navigating cross-border bureaucracy shouldn't delay your career or educational dreams. With Apostille Sewa, you gain a transparent, secure, and professional handling partner that keeps your timeline completely on track.
 
 **Need your documents legalized for a Romania work permit or study visa?** Contact Apostille Sewa today for a quick pre-submission review, and leave the lines and travel to us.
+
+**Joining family in Romania?** Read the 8-part guide, starting with [Can my family join me in Romania?](/blog/romania-family-reunification-part-1-can-we-apply)

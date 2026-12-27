@@ -7,6 +7,7 @@ import { MobileTabBar } from "@/components/site/MobileTabBar";
 import { WhatsAppButton } from "@/components/site/Shared";
 import { Flag } from "@/components/site/Flag";
 import { MaltaGuide } from "@/components/site/reunification/MaltaGuide";
+import { RomaniaGuide } from "@/components/site/reunification/RomaniaGuide";
 import { StatusBadge, Stepper } from "@/components/site/reunification/Parts";
 import { getDestination, HUB_PATH } from "@/data/reunificationDestinations";
 import { GENERAL_STEPS } from "@/lib/countries";
@@ -85,6 +86,8 @@ function DestinationPage() {
 
         {d.slug === "malta" ? (
           <MaltaGuide />
+        ) : d.slug === "romania" ? (
+          <RomaniaGuide />
         ) : (
           <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
             <h2 className="text-xl font-bold text-foreground">Document route</h2>

@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { AlertTriangle, CheckCircle2 } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 import { formsFor } from "@/data/reunificationForms";
 import { getCountry } from "@/lib/countries";
 import { relatedPostsFor } from "@/lib/related";
 import { PostLinks } from "@/components/site/Shared";
 import * as M from "@/data/reunificationMalta";
-import { FormsList, Stepper } from "./Parts";
+import { Column, FormsList, Stepper } from "./Parts";
 
 const H2 = "text-2xl font-bold tracking-tight text-foreground";
 const LINK = "text-primary underline";
@@ -155,26 +155,6 @@ export function MaltaGuide() {
       </section>
 
       <PostLinks title="Malta guides" posts={relatedPostsFor(getCountry("malta")!, 20)} />
-    </div>
-  );
-}
-
-function Column({ title, sub, items }: { title: string; sub: string; items: M.Item[] }) {
-  return (
-    <div className="rounded-2xl border border-border bg-card p-5 shadow-elegant">
-      <h3 className="text-lg font-bold text-foreground">{title}</h3>
-      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{sub}</p>
-      <ul className="mt-4 space-y-4">
-        {items.map((i) => (
-          <li key={i.text} className="flex gap-3">
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-            <div className="min-w-0">
-              <p className="text-sm font-semibold text-foreground">{i.text}</p>
-              {i.detail && <p className="mt-0.5 text-sm text-muted-foreground">{i.detail}</p>}
-            </div>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

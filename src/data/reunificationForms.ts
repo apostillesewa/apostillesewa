@@ -179,10 +179,104 @@ export const FORMS: ReunificationForm[] = [
       },
     ],
   },
+  {
+    id: "ro-approval-list",
+    country: "romania",
+    title: "Sponsor's document list (IGI approval)",
+    description:
+      "The 13 papers for the approval. The PDF is in Romanian; the Word file is an English checklist.",
+    issuer: "IGI, Romania",
+    edition: "Not dated",
+    updated: "2026-12-27",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/romania/romania-sponsor-approval-document-list.pdf",
+        sizeKB: 274,
+        note: "Reference copy",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/romania/romania-sponsor-approval-document-list.docx",
+        sizeKB: 36,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
+    id: "ro-d-visa",
+    country: "romania",
+    title: "Long-stay (D) visa application form",
+    description: "The Romanian national visa form. Tick Family reunification (D/VF).",
+    issuer: "Romanian consular form",
+    edition: "File marked final, June 2026",
+    updated: "2026-12-27",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/romania/romania-long-stay-d-visa-application-form.pdf",
+        sizeKB: 264,
+        note: "Reference copy",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/romania/romania-long-stay-d-visa-application-form.docx",
+        sizeKB: 40,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
+    id: "ro-authorization",
+    country: "romania",
+    title: "Authorization letter",
+    description:
+      "For someone else to submit your visa file or documents. The template shows an older Embassy address.",
+    issuer: "Embassy of Romania, New Delhi",
+    edition: "Template dated 2015",
+    updated: "2026-12-27",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/romania/romania-authorization-letter.pdf",
+        sizeKB: 205,
+        note: "Reference copy",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/romania/romania-authorization-letter.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
+    id: "ro-permit",
+    country: "romania",
+    title: "Residence permit application form",
+    description: "For after arrival: extends temporary stay for family reunification.",
+    issuer: "IGI, Romania",
+    edition: "2022 upload",
+    updated: "2026-12-27",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/romania/romania-residence-permit-application-form.pdf",
+        sizeKB: 261,
+        note: "Reference copy",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/romania/romania-residence-permit-application-form.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
 ];
 
 export const FORMS_DISCLAIMER =
-  "Forms change. Before you submit to Identità, VFS or an embassy, check that you have the latest official edition. The Word files are working copies we prepared, not official editions.";
+  "Forms change. Before you submit to an immigration office, visa centre or embassy, check that you have the latest official edition. The Word files are working copies we prepared, not official editions.";
 
 export function formsFor(country: string) {
   return FORMS.filter((f) => f.country === country);

@@ -1,4 +1,4 @@
-import { Download, FileText } from "lucide-react";
+import { CheckCircle2, Download, FileText } from "lucide-react";
 import { FORMS_DISCLAIMER, type ReunificationForm } from "@/data/reunificationForms";
 
 export function StatusBadge({
@@ -41,7 +41,13 @@ export function Stepper({ steps }: { steps: { step: string; detail: string }[] }
   );
 }
 
-export function FormsList({ forms }: { forms: ReunificationForm[] }) {
+export function FormsList({
+  forms,
+  country = "Malta",
+}: {
+  forms: ReunificationForm[];
+  country?: string;
+}) {
   return (
     <>
       <ul className="mt-5 grid gap-4 md:grid-cols-3">
@@ -56,7 +62,7 @@ export function FormsList({ forms }: { forms: ReunificationForm[] }) {
             <h3 className="mt-3 text-base font-semibold text-foreground">{f.title}</h3>
             <p className="mt-1 text-sm text-muted-foreground">{f.description}</p>
             <p className="mt-3 text-xs text-muted-foreground">
-              Malta · {f.issuer}
+              {country} · {f.issuer}
               <br />
               {f.edition} · added {f.updated}
             </p>
@@ -82,5 +88,33 @@ export function FormsList({ forms }: { forms: ReunificationForm[] }) {
       </ul>
       <p className="mt-4 text-xs text-muted-foreground">{FORMS_DISCLAIMER}</p>
     </>
+  );
+}
+
+export function Column({
+  title,
+  sub,
+  items,
+}: {
+  title: string;
+  sub: string;
+  items: { text: string; detail?: string }[];
+}) {
+  return (
+    <div className="rounded-2xl border border-border bg-card p-5 shadow-elegant">
+      <h3 className="text-lg font-bold text-foreground">{title}</h3>
+      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{sub}</p>
+      <ul className="mt-4 space-y-4">
+        {items.map((i) => (
+          <li key={i.text} className="flex gap-3">
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-foreground">{i.text}</p>
+              {i.detail && <p className="mt-0.5 text-sm text-muted-foreground">{i.detail}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

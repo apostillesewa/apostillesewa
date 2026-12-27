@@ -1,4 +1,4 @@
-"""Build fillable Word working copies of the Malta forms.
+"""Build fillable Word working copies of the Malta and Romania forms.
 
     pip install python-docx pypdf
     python scripts/forms/build_docx.py
@@ -110,7 +110,9 @@ def pdf_lines(name, start, end):
 
 # Words the PDF text layer splits in two.
 SPLITS = {"sup plied": "supplied", "ex ternal": "external", "i dentifying": "identifying",
-          "annulme nt": "annulment", "th e relevant": "the relevant"}
+          "annulme nt": "annulment", "th e relevant": "the relevant", "p ertaining": "pertaining", "th e right": "the right",
+          "Ro manian": "Romanian", "p urpose": "purpose", "Buchares t": "Bucharest", "fingerpri nts": "fingerprints",
+          "wel l": "well"}
 
 
 def paragraphs(d, raw):
@@ -438,6 +440,125 @@ def declaration_of_proof():
     d.save(DIR / "malta-declaration-of-proof.docx")
 
 
+RO = DIR.parent / "romania"
+
+
+def ro_d_visa():
+    d = new_doc("Romanian D visa application form (file marked final, June 2026)")
+    d.add_heading("Solicitare de viz\u0103 / Visa application form (TYPE D)", 1)
+    fields(d, ["1. Surname(s) (family name)", "2. Surname(s) at birth", "3. First names (given names)", "4. Date of birth (day-month-year)",
+               "5. CNP / ID number", "6. Place and country of birth", "7. Current citizenship", "8. Citizenship at birth"])
+    options(d, "9. Sex", ["Male", "Female", "Other"])
+    options(d, "10. Marital status", ["Single", "Married", "Separated", "Divorced", "Widow(er)", "Other"])
+    fields(d, ["11. Father\u2019s name", "12. Mother\u2019s name",
+               "13. Parental authority / legal guardian (for minors): name, address, phone, e-mail, nationality"])
+    options(d, "14. Type of passport", ["National passport", "Travel document (1951 Convention)", "Alien\u2019s passport",
+                                       "Seaman\u2019s passport", "Other (specify)"])
+    fields(d, ["15. Passport number", "16. Issued by", "17. Date of issue", "18. Valid until"])
+    options(d, "19. If you live outside your own country, may you return there?", ["No", "Yes"])
+    fields(d, ["Permission number and validity", "20. Current occupation", "21. Employer or school: name, address, phone",
+               "22. Main destination"])
+    options(d, "23. Entries requested", ["Single", "Two", "Multiple"])
+    fields(d, ["24. Visa is requested for (days)", "25. Other visas in the past three years and their validity",
+               "26. Previous stays in Romania"])
+    options(d, "27. Purpose (long-stay D visa)", ["Economic (D/AE)", "Professional (D/AP)", "Commercial (D/AC)", "Employment (D/AM)",
+                                                 "Employment (D/AM1)", "Employment (D/AM2)", "Secondment (D/DT)",
+                                                 "Family reunification (D/VF)", "Studies (D/SD)", "Other (D/AS)",
+                                                 "Religious (D/AR)", "Research (D/CS)", "Holiday and Work (D/VM)"])
+    fields(d, ["28. Date of arrival", "29. Date of departure", "30. Border of first entry", "31. Means of transport",
+               "32. Host or company in Romania (or temporary address): name", "Phone and fax", "Full address", "E-mail"])
+    options(d, "33. Who pays for the trip and stay", ["Myself", "Host person", "Host company"])
+    fields(d, ["Details and supporting documents"])
+    options(d, "34. Means of support", ["Cash", "Travellers\u2019 cheques", "Credit cards", "Accommodation paid", "Other",
+                                       "Travel / health insurance"])
+    fields(d, ["Insurance valid until", "35. Spouse\u2019s family name", "36. Spouse\u2019s family name at birth",
+               "37. Spouse\u2019s first name", "38. Spouse\u2019s date of birth", "39. Spouse\u2019s place of birth"])
+    d.add_heading("40. Children (a separate application for each passport holder)", 2)
+    for n in (1, 2, 3):
+        fields(d, [f"Child {n}: surname, first name, date of birth"])
+    d.add_heading("Only for dependants of a Romanian, EU, EEA or Swiss citizen", 2)
+    fields(d, ["Surname", "First name", "Passport number", "Date of birth", "Family relationship"])
+    fields(d, ["41. Do you have other relatives in Romania?"])
+    d.add_heading("42. Data protection notice and declaration", 2)
+    text = "\n".join(pg.extract_text() for pg in PdfReader(RO / "romania-long-stay-d-visa-application-form.pdf").pages)
+    start = text.index("I have been informed of the fact that the competent Romanian")
+    end = text.index("43. Adresa", start)
+    paragraphs(d, text[start:end])
+    fields(d, ["43. Applicant\u2019s home address", "44. Phone number", "45. Place and date"])
+    signature(d, "46. Signature (for minors, the guardian)")
+    d.save(RO / "romania-long-stay-d-visa-application-form.docx")
+
+
+def ro_authorization():
+    d = new_doc("Embassy of Romania authorization letter template")
+    d.add_heading("Letter of Authorization", 1)
+    d.add_paragraph("To: Consular Section, Embassy of Romania, New Delhi (check the Embassy\u2019s current address before you send it)")
+    fields(d, ["Date"])
+    d.add_paragraph("Subject: Submission of the visa application file / documents for legalization")
+    d.add_paragraph("Dear Sir or Madam,")
+    fields(d, ["I (full name)", "Residing at (full address, including country)", "Holder of passport number"])
+    d.add_paragraph("hereby authorize:")
+    fields(d, ["Name of the person or travel agency", "Holder of passport / ID number"])
+    d.add_paragraph("Specimen signature of the authorized person (attested by me): ______________________")
+    d.add_paragraph("to represent me and submit the Visa Application File and all necessary supporting documents attached / documents "
+                    "for legalization, make inquiries, effect payments, receive documents and collect my passport on my behalf, in order "
+                    "to obtain the Romanian visa. This authorization is valid until further written notice from me.")
+    d.add_paragraph("I also confirm that all the documents and information provided with this Visa Application File are authentic and "
+                    "correct, for which I take the full responsibility. I understand that the Consular Section of the Embassy of Romania "
+                    "in New Delhi will not be held responsible for their authenticity or validity under any circumstances.")
+    fields(d, ["Full name"])
+    signature(d, "Specimen signature")
+    d.add_paragraph("Applicant\u2019s photo:")
+    d.save(RO / "romania-authorization-letter.docx")
+
+
+def ro_permit():
+    d = new_doc("IGI application to extend temporary stay for family reunification")
+    d.add_heading("Cerere de prelungire a dreptului de \u0219edere temporar\u0103 pentru re\u00eentregirea familiei", 1)
+    d.add_paragraph("Application to extend temporary stay for family reunification. Fill in CAPITAL LETTERS. "
+                    "Leave the authority\u2019s boxes at the top of the official form empty.")
+    d.add_heading("Applicant", 2)
+    fields(d, ["Name and surname", "Father\u2019s name and surname", "Mother\u2019s name and surname",
+               "Date of birth (day-month-year)", "Place of birth: country and locality", "Citizenship"])
+    options(d, "Sex", ["M", "F"])
+    options(d, "Marital status", ["Married", "Not married", "Divorced", "Widow(er)"])
+    fields(d, ["Profession", "Occupation", "Passport series and number", "Issued by", "Issued on", "Valid until",
+               "Residence: locality", "Street and number", "Block, floor, apartment", "Sector / county", "Telephone",
+               "Date of last entry in Romania", "Border check point", "Purpose of entry"])
+    d.add_heading("Romanian citizen / sponsor", 2)
+    fields(d, ["Name and surname", "Date of birth", "Citizenship", "Identity document series and number", "Issued by",
+               "Issued on", "Valid until", "CNP (compulsory for a Romanian citizen)"])
+    d.add_heading("Statements", 2)
+    d.add_paragraph("I declare, at my own risk, knowing the provisions of art. 326 of the Criminal Code regarding false "
+                    "statements, that I have no other marriages performed in Romania or in any other country.")
+    d.add_paragraph("I declare, at my own risk, that I live at the address mentioned in the form.")
+    d.add_paragraph("The official form also has a long personal data notice. Read it on the official copy before you sign.")
+    signature(d, "Signature")
+    d.save(RO / "romania-residence-permit-application-form.docx")
+
+
+def ro_admission():
+    d = new_doc("IGI document list for family reunification approval (non-EU sponsor)")
+    d.add_heading("Family reunification approval: sponsor\u2019s checklist", 1)
+    d.add_paragraph("An English summary of the Romanian list. Tick each item.")
+    for item in ["1. Application (created by the IGI portal)",
+                 "2. Family member\u2019s passport: copy of the details page and validity page",
+                 "3. Copy of the sponsor\u2019s residence permit",
+                 "4. Proof of relationship, legalised and translated",
+                 "5. For parents: sponsor\u2019s authentic statement with the required wording",
+                 "6. Shared custody: other parent\u2019s authentic consent",
+                 "7. Child not accompanying the sponsor: other parent\u2019s consent to live in Romania with the sponsor",
+                 "8. Authentic statement that the family will live with the sponsor",
+                 "9. Authentic statement or documents showing no bigamy or polygamy",
+                 "10. Proof of legal housing",
+                 "11. Proof of means: gross minimum wage for each family member, on top of the sponsor\u2019s own needs",
+                 "12. Proof of the sponsor\u2019s social health insurance",
+                 "13. Recent colour photo of the family member, 3/4"]:
+        checkbox(d.add_paragraph(), item)
+    d.add_paragraph("A sponsor with refugee status or subsidiary protection does not have to prove housing, means or insurance.")
+    d.save(RO / "romania-sponsor-approval-document-list.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -446,4 +567,8 @@ if __name__ == "__main__":
     declaration_of_proof()
     cvu_checklist()
     documentation_declaration()
-    print("Built:", *sorted(p.name for p in DIR.glob("*.docx")), sep="\n  ")
+    ro_d_visa()
+    ro_authorization()
+    ro_permit()
+    ro_admission()
+    print("Built:", *sorted(p.name for p in [*DIR.glob("*.docx"), *RO.glob("*.docx")]), sep="\n  ")
