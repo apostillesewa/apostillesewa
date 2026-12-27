@@ -33,6 +33,12 @@ export type NrnService = {
   seoTitle: string;
   /** "What's included" list */
   included: string[];
+  /** Extra plain-language help, shown below "What's included" */
+  guide?: {
+    documents: { name: string; from: string; send: string }[];
+    steps: string[];
+    note: string;
+  };
   /** Shown as "Starting from …" when not null */
   startingFrom: string | null;
 };
@@ -108,6 +114,43 @@ export const NRN_SERVICES: NrnService[] = [
       "Translation + MOFA attestation bundle",
       "Tracked international courier with scan-before-dispatch",
     ],
+    guide: {
+      documents: [
+        {
+          name: "Police clearance certificate",
+          from: "Nepal Police, applied for online",
+          send: "Passport and citizenship copies, photo and your address abroad",
+        },
+        {
+          name: "Citizenship certificate copy",
+          from: "District Administration Office",
+          send: "A scan of the old certificate, if you have one, and your passport",
+        },
+        {
+          name: "Birth, marriage and relationship certificates",
+          from: "Your ward office",
+          send: "Citizenship copies of the people named, and your ward number",
+        },
+        {
+          name: "SEE and +2 certificates and transcripts",
+          from: "National Examinations Board",
+          send: "Scans of the mark sheet or certificate and your registration number",
+        },
+        {
+          name: "University degree and transcripts",
+          from: "Your university, for example Tribhuvan University",
+          send: "Scans of your mark sheets and your registration number",
+        },
+      ],
+      steps: [
+        "Send us the scans on WhatsApp or with the form below.",
+        "We check if someone can collect it for you, and send a quote.",
+        "You sign the authorization letter or power of attorney we name.",
+        "We collect it, attest it if you need that, and send you a scan.",
+        "We courier the original to you or hand it to your family.",
+      ],
+      note: "Some offices ask for the applicant or a close family member in person. We tell you this before you pay.",
+    },
     startingFrom: null,
   },
   {

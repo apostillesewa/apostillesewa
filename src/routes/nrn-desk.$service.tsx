@@ -92,6 +92,30 @@ function NrnServicePage() {
                 ))}
               </ul>
 
+              {service.guide && (
+                <>
+                  <h2 className="mt-10 text-xl font-semibold text-foreground">
+                    Which document do you need?
+                  </h2>
+                  <ul className="mt-5 space-y-3">
+                    {service.guide.documents.map((d) => (
+                      <li key={d.name} className="rounded-xl border border-border bg-card p-4">
+                        <h3 className="text-sm font-bold text-foreground">{d.name}</h3>
+                        <p className="mt-1 text-sm text-muted-foreground">Issued by: {d.from}</p>
+                        <p className="mt-1 text-sm text-foreground">Send us: {d.send}</p>
+                      </li>
+                    ))}
+                  </ul>
+                  <h2 className="mt-10 text-xl font-semibold text-foreground">How it works</h2>
+                  <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-foreground">
+                    {service.guide.steps.map((s) => (
+                      <li key={s}>{s}</li>
+                    ))}
+                  </ol>
+                  <p className="mt-4 text-sm text-muted-foreground">{service.guide.note}</p>
+                </>
+              )}
+
               {service.slug === "power-of-attorney" && (
                 <div className="mt-10">
                   <PoaEligibilityChecker />
