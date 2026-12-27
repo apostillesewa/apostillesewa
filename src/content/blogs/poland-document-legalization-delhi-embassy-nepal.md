@@ -41,11 +41,11 @@ This is not a standard translation. It must be executed by a Sworn Translator (*
 
 ---
 
-## The Appointment Hurdle: Navigating e-Consulat
+## Appointments and timing
 
-Independent applicants routinely face weeks of delays due to the high-demand nature of the Polish consular booking framework. The Polish Embassy in New Delhi utilizes a strict online system called **e-Consulat** for scheduling document legalization and visa appointments. 
+For **legalisation**, the Embassy in New Delhi states that documents are accepted on Wednesdays and Fridays from 9:30 to 12:00 with **no appointment**, and may take up to 30 days ([Embassy](https://www.gov.pl/web/india/legalisation)). The **national visa** is filed through VFS with an appointment ([Embassy](https://www.gov.pl/web/india/d-type-national-visa)). Check both pages before you travel.
 
-Slots are highly competitive and fill up almost instantly. Failing to organize your document portfolio or arriving at your hard-won appointment with a missing stamp or a minor typo means immediate rejection, forcing you to restart the scheduling process from scratch.
+Bringing your family later? Read the [Poland family reunification guide](/family-reunification/poland).
 
 ---
 
@@ -55,7 +55,7 @@ Managing a multi-city authentication pipeline between Kathmandu and New Delhi in
 
 *   **End-to-End Kathmandu Logistics:** We handle the extensive local legwork—clearing your academic and personal credentials through the necessary education boards, line ministries, and MoFA Tripureshwor seamlessly.
 *   **Pre-Submission Compliance Audit:** Our team conducts a rigorous check of your entire file, cross-referencing spelling, dates, and names against your Polish Work Permit to eliminate errors before your papers leave Nepal.
-*   **Secure New Delhi Processing:** Via a legally binding Power of Attorney (POA), our specialized transit team takes your documents safely to New Delhi. We manage the complex embassy scheduling, handle the physical submission to the Polish Embassy, pay the exact consular fees, and return your fully legalized portfolio directly to you in Kathmandu.
+*   **Secure New Delhi Processing:** Via a legally binding Power of Attorney (POA), our specialized transit team takes your documents safely to New Delhi. We manage the embassy visit, handle the physical submission to the Polish Embassy, pay the exact consular fees, and return your fully legalized portfolio directly to you in Kathmandu.
 
 ## Secure Your European Future on Schedule
 

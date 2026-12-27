@@ -795,6 +795,71 @@ def ae_data_sheet():
     d.save(AE / "uae-family-visa-details-sheet.docx")
 
 
+PL = DIR.parent / "poland"
+
+
+def pl_visa_sheet():
+    d = new_doc("Polish National Visa application form. This is an Apostille Sewa preparation sheet, not the official form")
+    d.add_heading("Poland National (D) visa: preparation sheet", 1)
+    d.add_paragraph("Numbers match the official form. Write here first, then type into the VFS online form.")
+    fields(d, ["1. Surname", "2. Surname at birth", "3. First name(s)", "4. Date of birth (day-month-year)",
+               "5. Place of birth", "6. Country of birth", "7. Current nationality (and at birth, if different)"])
+    options(d, "8. Sex", ["Male", "Female"])
+    options(d, "9. Marital status", ["Single", "Married", "Separated", "Divorced", "Widowed", "Other"])
+    fields(d, ["10. For a child: parent or guardian name, address, nationality", "11. National ID number"])
+    options(d, "12. Type of travel document", ["Ordinary passport", "Other"])
+    fields(d, ["13. Passport number", "14. Date of issue", "15. Valid until", "16. Issued by",
+               "17. Home address and e-mail; telephone"])
+    options(d, "18. Living outside your country of nationality", ["No", "Yes (give permit number and validity)"])
+    fields(d, ["19. Current occupation", "20. Employer or school, address and telephone"])
+    options(d, "21. Main purpose", ["Visiting family or friends", "Other (write it)"])
+    fields(d, ["22. Member State of destination (Poland)", "23. Member State of first entry"])
+    options(d, "24. Entries requested", ["Single", "Two", "Multiple"])
+    fields(d, ["25. Duration of stay (days)"])
+    options(d, "26. National visa in the last three years", ["No", "Yes (give dates)"])
+    options(d, "27. Schengen fingerprints taken before", ["No", "Yes (give date if known)"])
+    fields(d, ["28. Entry permit for final destination (not applicable)", "29. Intended arrival date",
+               "30. Intended departure date", "31. Inviting person in Poland: name, address, e-mail, telephone",
+               "32. Inviting company (if any)", "33. Who pays travel and living costs, and how",
+               "34. EU / EEA / Swiss family member (only if this applies)", "35. Relationship to that person",
+               "36. Place and date"])
+    signature(d, "37. Signature (sign twice on the real form)")
+    d.save(PL / "poland-visa-preparation-sheet.docx")
+
+
+def pl_cover_letter():
+    d = new_doc("document checklist, which asks for a covering letter. This is an Apostille Sewa sample, not an official form")
+    d.add_heading("Covering letter for a Polish national visa", 1)
+    d.add_paragraph("To: The Consul, Embassy of the Republic of Poland, New Delhi")
+    fields(d, ["Applicant name", "Passport number", "Address in Nepal", "Telephone and e-mail"])
+    d.add_heading("Purpose of travel", 2)
+    d.add_paragraph("I am applying for a national visa to join my ______________ (relationship), "
+                    "______________ (name), who lives at ______________ in Poland.")
+    d.add_paragraph("I plan to travel from ______________ to ______________.")
+    d.add_heading("Documents attached", 2)
+    for i in range(1, 11):
+        d.add_paragraph(f"{i}. ______________________________________________")
+    d.add_heading("Anything the Consul should know", 2)
+    d.add_paragraph("______________________________________________\n______________________________________________")
+    signature(d, "Signature of applicant")
+    d.save(PL / "poland-cover-letter-sample.docx")
+
+
+def pl_invitation():
+    d = new_doc("document checklist, which asks for an invitation letter. This is an Apostille Sewa sample, not an official form and not the Voivodeship invitation (Zaproszenie)")
+    d.add_heading("Personal invitation letter from a family member in Poland", 1)
+    fields(d, ["My name", "My date of birth", "My passport number", "My permit or visa type, number and validity",
+               "My address in Poland", "My telephone and e-mail", "My employer"])
+    d.add_heading("The person I invite", 2)
+    fields(d, ["Name", "Date of birth", "Passport number", "Relationship to me", "Dates of stay"])
+    d.add_heading("What I will provide", 2)
+    options(d, "Accommodation", ["At my address", "Elsewhere (give address)"])
+    options(d, "Living costs", ["I cover all living expenses", "I cover part", "The visitor pays"])
+    d.add_paragraph("I confirm that the information above is true.")
+    signature(d, "Signature of inviting person")
+    d.save(PL / "poland-invitation-letter-sample.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -816,4 +881,7 @@ if __name__ == "__main__":
     hr_form_1a()
     ae_checklist()
     ae_data_sheet()
+    pl_visa_sheet()
+    pl_cover_letter()
+    pl_invitation()
     print("Built:", *sorted(p.name for p in [*DIR.glob("*.docx"), *RO.glob("*.docx")]), sep="\n  ")

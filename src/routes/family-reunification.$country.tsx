@@ -9,6 +9,7 @@ import { Flag } from "@/components/site/Flag";
 import { MaltaGuide } from "@/components/site/reunification/MaltaGuide";
 import { CroatiaGuide } from "@/components/site/reunification/CroatiaGuide";
 import { UaeGuide } from "@/components/site/reunification/UaeGuide";
+import { PolandGuide } from "@/components/site/reunification/PolandGuide";
 import { PortugalGuide } from "@/components/site/reunification/PortugalGuide";
 import { RomaniaGuide } from "@/components/site/reunification/RomaniaGuide";
 import { StatusBadge, Stepper } from "@/components/site/reunification/Parts";
@@ -89,6 +90,8 @@ function DestinationPage() {
 
         {d.slug === "malta" ? (
           <MaltaGuide />
+        ) : d.slug === "poland" ? (
+          <PolandGuide />
         ) : d.slug === "uae" ? (
           <UaeGuide />
         ) : d.slug === "croatia" ? (

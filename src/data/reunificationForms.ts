@@ -481,6 +481,126 @@ export const FORMS: ReunificationForm[] = [
       },
     ],
   },
+  {
+    id: "poland-national-visa-form",
+    country: "poland",
+    title: "National visa application form",
+    description: "The blank form. VFS also asks you to complete its online form.",
+    issuer: "Republic of Poland",
+    edition: "As supplied",
+    updated: "2026-12-27",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/poland/poland-national-visa-form.pdf",
+        sizeKB: 173,
+        note: "Official form",
+      },
+    ],
+  },
+  {
+    id: "poland-checklist-dependent",
+    country: "poland",
+    title: "National visa checklist: dependent",
+    description: "For spouse and children. Written for applicants in India.",
+    issuer: "Embassy of Poland checklist",
+    edition: "18-02-26 copy",
+    updated: "2026-12-27",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/poland/poland-checklist-dependent.pdf",
+        sizeKB: 579,
+        note: "Checklist",
+      },
+    ],
+  },
+  {
+    id: "poland-checklist-others",
+    country: "poland",
+    title: "National visa checklist: others",
+    description: "Includes family visits on a national visa.",
+    issuer: "Embassy of Poland checklist",
+    edition: "18-02-26 copy",
+    updated: "2026-12-27",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/poland/poland-checklist-others.pdf",
+        sizeKB: 219,
+        note: "Checklist",
+      },
+    ],
+  },
+  {
+    id: "poland-visa-preparation-sheet",
+    country: "poland",
+    title: "Visa form preparation sheet",
+    description: "Write your answers before using the online form.",
+    issuer: "Apostille Sewa (not an official form)",
+    edition: "December 2026",
+    updated: "2026-12-27",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/poland/poland-visa-preparation-sheet.pdf",
+        sizeKB: 72,
+        note: "Print",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/poland/poland-visa-preparation-sheet.docx",
+        sizeKB: 37,
+        note: "Editable",
+      },
+    ],
+  },
+  {
+    id: "poland-cover-letter-sample",
+    country: "poland",
+    title: "Covering letter sample",
+    description: "The checklist asks for a covering letter.",
+    issuer: "Apostille Sewa (not an official form)",
+    edition: "December 2026",
+    updated: "2026-12-27",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/poland/poland-cover-letter-sample.pdf",
+        sizeKB: 41,
+        note: "Print",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/poland/poland-cover-letter-sample.docx",
+        sizeKB: 36,
+        note: "Editable",
+      },
+    ],
+  },
+  {
+    id: "poland-invitation-letter-sample",
+    country: "poland",
+    title: "Invitation letter sample",
+    description: "From the family member in Poland.",
+    issuer: "Apostille Sewa (not an official form)",
+    edition: "December 2026",
+    updated: "2026-12-27",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/poland/poland-invitation-letter-sample.pdf",
+        sizeKB: 53,
+        note: "Print",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/poland/poland-invitation-letter-sample.docx",
+        sizeKB: 37,
+        note: "Editable",
+      },
+    ],
+  },
 ];
 
 export const FORMS_DISCLAIMER =
