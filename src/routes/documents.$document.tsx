@@ -6,6 +6,7 @@ import { MobileTabBar } from "@/components/site/MobileTabBar";
 import { PostLinks, WhatsAppButton } from "@/components/site/Shared";
 import { Stepper } from "@/components/site/reunification/Parts";
 import { DOCUMENT_PAGES, getDocumentPage } from "@/data/documents";
+import { ORIGIN_PAGES } from "@/data/origins";
 import { countryPageForDocument } from "@/data/countryDocuments";
 import { listPublishedPostsBundled } from "@/lib/blog-bundled";
 import { breadcrumbs, pageMeta, pageTitle } from "@/lib/seo";
@@ -126,6 +127,16 @@ function DocumentPageView() {
                       The apostille does not work for: {o.notFor}.
                     </p>
                   )}
+                  {ORIGIN_PAGES.filter((p) => p.country === o.country).map((p) => (
+                    <Link
+                      key={p.slug}
+                      to="/from/$country"
+                      params={{ country: p.slug }}
+                      className={`mt-2 inline-block text-sm ${LINK}`}
+                    >
+                      Guide for documents from {p.country} →
+                    </Link>
+                  ))}
                 </li>
               ))}
             </ul>

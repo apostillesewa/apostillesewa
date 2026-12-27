@@ -5,6 +5,7 @@ import { DESTINATIONS, HUB_PATH } from "@/data/reunificationDestinations";
 import { SERVICES } from "@/lib/services";
 import { DOCUMENT_PAGES } from "@/data/documents";
 import { COUNTRY_DOCUMENT_PAGES } from "@/data/countryDocuments";
+import { ORIGIN_PAGES } from "@/data/origins";
 import { publishedVideos } from "@/lib/videos";
 import { listPublishedPostsBundled } from "@/lib/blog-bundled";
 import { publishedTrustPages } from "@/lib/company";
@@ -61,6 +62,12 @@ export const Route = createFileRoute("/sitemap.xml")({
             lastmod: "2026-12-27",
             changefreq: "monthly" as const,
             priority: "0.8",
+          })),
+          ...ORIGIN_PAGES.map((p) => ({
+            path: `/from/${p.slug}`,
+            lastmod: "2026-12-27",
+            changefreq: "monthly" as const,
+            priority: "0.7",
           })),
           ...SERVICES.map((s) => ({
             path: `/services/${s.slug}`,
