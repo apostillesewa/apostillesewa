@@ -6,6 +6,7 @@ import { PHONE_DISPLAY, PHONE_E164, EMAIL, ADDRESS_LINE } from "@/lib/contact";
 import { subscribeNewsletter } from "@/lib/newsletter.functions";
 import { listPublishedPostsBundled } from "@/lib/blog-bundled";
 import { publishedTrustPages } from "@/lib/company";
+import { FOOTER_DOCUMENTS } from "@/lib/serviceDocuments";
 
 
 export function Footer() {
@@ -82,15 +83,33 @@ export function Footer() {
               { label: "All destinations →", to: "/destinations" },
             ]}
           />
-          <FooterCol
-            title="Nepalis Abroad"
-            items={[
-              { label: "NRN Desk", to: "/nrn-desk" },
-              { label: "Power of Attorney", to: "/nrn-desk/power-of-attorney" },
-              { label: "Property & Land", to: "/nrn-desk/property-land" },
-              { label: "Parent Care", to: "/parent-care" },
-            ]}
-          />
+          <div>
+            <FooterCol
+              title="Nepalis Abroad"
+              items={[
+                { label: "NRN Desk", to: "/nrn-desk" },
+                { label: "Power of Attorney", to: "/nrn-desk/power-of-attorney" },
+                { label: "Property & Land", to: "/nrn-desk/property-land" },
+                { label: "Parent Care", to: "/parent-care" },
+              ]}
+            />
+            <h4 className="mt-8 text-xs font-semibold uppercase tracking-wider text-foreground">
+              Documents
+            </h4>
+            <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
+              {FOOTER_DOCUMENTS.map((d) => (
+                <li key={d.document}>
+                  <Link
+                    to="/documents/$document"
+                    params={{ document: d.document }}
+                    className="hover:text-foreground"
+                  >
+                    {d.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
           <div>
             <h4 className="text-xs font-semibold uppercase tracking-wider text-foreground">Latest Articles</h4>
             <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
