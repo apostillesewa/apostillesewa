@@ -37,6 +37,8 @@ Your educational degrees or transcripts must be verified by the National Examina
 Once local departments sign off, your documents must be submitted to the Consular Services Department under the Ministry of Foreign Affairs (MoFA) in Tripureshwor, Kathmandu. MoFA checks the localized signatures and applies the official Nepalese government attestation sticker.
 
 ### Step 3: Czech Embassy Superlegalization (New Delhi)
+A Nepal Embassy stamp is not needed for the Czech Republic.
+
 With the baseline MoFA sticker secured, your original documents must physically travel to New Delhi. The papers are presented to the Consular Section of the Embassy of the Czech Republic, where diplomatic officers apply the final international superlegalization stamps required for your final visa processing.
 
 ---

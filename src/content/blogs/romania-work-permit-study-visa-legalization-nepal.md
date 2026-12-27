@@ -40,8 +40,11 @@ Before any central government office will look at your paperwork, it must be ver
 ### 2. Ministry of Foreign Affairs (MoFA) Attestation
 Once the source departments verify your certificates, they must be submitted to the Consular Services Department under the Ministry of Foreign Affairs (MoFA) in Tripureshwor, Kathmandu. MoFA checks the previous signatures and applies an official government attestation sticker.
 
-### 3. Romanian Embassy Legalization (New Delhi)
-The final step requires taking those MoFA-attested documents directly to the Romanian Embassy in New Delhi. The embassy verifies Nepal's MoFA sticker and applies their own consular stamp, legally preparing your documents for Romanian immigration.
+### 3. Nepal Embassy Attestation (New Delhi)
+The MoFA-attested documents go to the Embassy of Nepal in New Delhi.
+
+### 4. Romanian Embassy Legalization (New Delhi)
+The final step requires taking the documents to the Romanian Embassy in New Delhi. The embassy verifies Nepal's MoFA sticker and applies their own consular stamp, legally preparing your documents for Romanian immigration.
 
 ---
 

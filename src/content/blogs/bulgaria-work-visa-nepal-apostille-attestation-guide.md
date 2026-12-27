@@ -34,7 +34,7 @@ For employment specifically, here's what's required:
 
 1. **Secure a job offer** from a licensed Bulgarian employer.
 2. **Employer applies for your work permit** with the Ministry of Labour and Social Policy in Bulgaria.
-3. **Legalize your Police Clearance Certificate (PCC)**: Nepal Police ePCC portal → Ministry of Foreign Affairs (Tripureshwor) → Bulgarian Embassy, New Delhi.
+3. **Legalize your Police Clearance Certificate (PCC)**: Nepal Police ePCC portal → Ministry of Foreign Affairs (Tripureshwor) → Bulgarian Embassy, New Delhi → Bulgarian translation for the work permit file.
 4. **Legalize your education certificate (if required for your role)**: SEE Controller Office → Ministry of Education → MoFA Nepal → Embassy of Nepal, Delhi → Bulgarian Embassy, Delhi.
 5. **Assemble supporting documents**: passport, photos, insurance, financial proof, accommodation proof, and certified translations.
 6. **Book and attend your Type D visa appointment** at the Bulgarian Embassy in New Delhi — apply at least 3 months before your intended travel date, since processing typically takes 1–2 months.

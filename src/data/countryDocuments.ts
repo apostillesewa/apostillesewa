@@ -258,7 +258,7 @@ export const COUNTRY_DOCUMENT_PAGES: CountryDocumentPage[] = [
     description:
       "Nepal police clearance for a Bulgarian long-stay visa: MOFA, then the Bulgarian Embassy in New Delhi. Who needs it and what to check.",
     answer:
-      "Attest at MOFA, then legalise at the Bulgarian Embassy in New Delhi, which covers Nepal.",
+      "Attest at MOFA, legalise at the Bulgarian Embassy in New Delhi, then translate into Bulgarian for the work permit.",
     checked: "27 December 2026",
     rules: [
       {
@@ -274,8 +274,16 @@ export const COUNTRY_DOCUMENT_PAGES: CountryDocumentPage[] = [
         text: "Long-stay (D) visas are filed at a Bulgarian embassy or consulate. For Nepal this is New Delhi.",
       },
       {
-        label: "How recent and which language",
-        text: "Confirm both with the Embassy before you order the certificate or pay for a translation.",
+        label: "Nepal Embassy",
+        text: "Its stamp is not needed for a police certificate at present.",
+      },
+      {
+        label: "Translation",
+        text: "Into Bulgarian, after the Embassy stamp. It is needed when the file goes to immigration for a work permit.",
+      },
+      {
+        label: "How recent",
+        text: "Confirm the age limit with the Embassy before you order the certificate.",
       },
     ],
     steps: [
@@ -285,7 +293,10 @@ export const COUNTRY_DOCUMENT_PAGES: CountryDocumentPage[] = [
         step: "Bulgarian Embassy, New Delhi",
         detail: "Legalisation of the MOFA-attested original.",
       },
-      { step: "Translate if asked", detail: "Into the language your checklist names." },
+      {
+        step: "Bulgarian translation",
+        detail: "Of the stamped certificate, for the work permit file.",
+      },
     ],
     mistakes: [
       "Ordering the certificate long before the appointment.",
@@ -465,7 +476,7 @@ export const COUNTRY_DOCUMENT_PAGES: CountryDocumentPage[] = [
     description:
       "Nepal police clearance for a Romanian long-stay visa: MOFA and Romanian legalisation in New Delhi, in Romanian, English or French.",
     answer:
-      "Attest at MOFA, then legalise for Romania in New Delhi. Ask whether the Nepal Embassy stamp is needed before it.",
+      "Attest at MOFA and the Nepal Embassy in New Delhi, then legalise at the Romanian Embassy.",
     checked: "27 December 2026",
     rules: [
       {
@@ -479,14 +490,12 @@ export const COUNTRY_DOCUMENT_PAGES: CountryDocumentPage[] = [
     steps: [
       APPLY,
       MOFA,
-      {
-        step: "Romanian Embassy, New Delhi",
-        detail: "Ask first whether it needs the Nepal Embassy stamp.",
-      },
+      { step: "Nepal Embassy, New Delhi", detail: "Attestation after MOFA." },
+      { step: "Romanian Embassy, New Delhi", detail: "Legalisation." },
       { step: "Submit with the visa file", detail: "With your work permit or family approval." },
     ],
     mistakes: [
-      "Travelling to Delhi before asking about the Nepal Embassy stamp.",
+      "Skipping the Nepal Embassy stamp.",
       "Translating a certificate that is already in English.",
       "Getting the certificate before the approval that lets you apply.",
     ],
@@ -754,7 +763,7 @@ export const COUNTRY_DOCUMENT_PAGES: CountryDocumentPage[] = [
     description:
       "Nepali birth and marriage certificates for Bulgaria: MOFA, then the Bulgarian Embassy in New Delhi.",
     answer:
-      "Attest at MOFA, then legalise at the Bulgarian Embassy in New Delhi, which covers Nepal.",
+      "Attest at MOFA and the Nepal Embassy in New Delhi, then legalise at the Bulgarian Embassy.",
     checked: "27 December 2026",
     rules: [
       { label: "Embassy", text: "The Bulgarian Embassy in New Delhi is responsible for Nepal." },
@@ -764,21 +773,27 @@ export const COUNTRY_DOCUMENT_PAGES: CountryDocumentPage[] = [
       },
       {
         label: "Translation",
-        text: "Ask whether a Bulgarian translation is needed and who may do it.",
+        text: "Into Bulgarian, when the file goes to immigration.",
+      },
+      {
+        label: "Nepal Embassy",
+        text: "Its stamp is needed before the Bulgarian Embassy.",
       },
       { label: "How recent", text: "Confirm the age limit before you order a fresh copy." },
     ],
     steps: [
       RECORDS,
       MOFA,
+      { step: "Nepal Embassy, New Delhi", detail: "Attestation after MOFA." },
       {
         step: "Bulgarian Embassy, New Delhi",
         detail: "Legalisation of the MOFA-attested original.",
       },
-      { step: "Translate if asked", detail: "Into the language your checklist names." },
+      { step: "Bulgarian translation", detail: "For the immigration file." },
     ],
     mistakes: [
       "Translating before you know which translator is accepted.",
+      "Skipping the Nepal Embassy stamp.",
       "Sending only one certificate when the file needs marriage and birth.",
       "Stamping a certificate with a spelling that differs from the passport.",
     ],
@@ -934,7 +949,7 @@ export const COUNTRY_DOCUMENT_PAGES: CountryDocumentPage[] = [
     description:
       "Nepali birth and marriage certificates for Croatia: MOFA, Nepal Embassy New Delhi, then Croatian legalisation.",
     answer:
-      "Attest at MOFA and the Nepal Embassy in New Delhi, then ask the Embassy of Croatia to confirm legalisation for your certificate.",
+      "Attest at MOFA and the Nepal Embassy in New Delhi, then have it legalised by the Embassy of Croatia.",
     checked: "27 December 2026",
     rules: [
       {
@@ -944,7 +959,7 @@ export const COUNTRY_DOCUMENT_PAGES: CountryDocumentPage[] = [
       { label: "Nepal Embassy", text: "Its attestation comes after MOFA." },
       {
         label: "Croatian legalisation",
-        text: "Published VFS steps are written for police certificates. Confirm that marriage and birth certificates follow the same route.",
+        text: "Marriage and birth certificates follow the same route as police certificates.",
       },
       { label: "Translation", text: "Into Croatian, certified as the office requires." },
     ],
@@ -954,13 +969,13 @@ export const COUNTRY_DOCUMENT_PAGES: CountryDocumentPage[] = [
       { step: "Nepal Embassy, New Delhi", detail: "Attestation after MOFA." },
       {
         step: "Croatian legalisation",
-        detail: "By the Embassy of Croatia, after confirming the route.",
+        detail: "By the Embassy of Croatia.",
       },
       { step: "Translate", detail: "Into Croatian." },
     ],
     mistakes: [
       "Starting a year ahead, so the papers are too old.",
-      "Couriering originals before confirming the route.",
+      "Sending originals before checking how old they may be.",
       "Skipping the Nepal Embassy stamp.",
     ],
     sources: [
@@ -984,7 +999,7 @@ export const COUNTRY_DOCUMENT_PAGES: CountryDocumentPage[] = [
     description:
       "Nepali birth and marriage certificates for Romania: MOFA, Romanian legalisation in New Delhi and translation.",
     answer:
-      "Attest at MOFA, then legalise for Romania in New Delhi. Ask whether the Nepal Embassy stamp is needed before it.",
+      "Attest at MOFA and the Nepal Embassy in New Delhi, then legalise at the Romanian Embassy.",
     checked: "27 December 2026",
     rules: [
       {
@@ -993,7 +1008,7 @@ export const COUNTRY_DOCUMENT_PAGES: CountryDocumentPage[] = [
       },
       {
         label: "Nepal Embassy",
-        text: "Ask the Embassy of Romania whether it needs this stamp first.",
+        text: "Its stamp is needed before the Romanian Embassy.",
       },
       {
         label: "Translation",
@@ -1007,15 +1022,13 @@ export const COUNTRY_DOCUMENT_PAGES: CountryDocumentPage[] = [
     steps: [
       RECORDS,
       MOFA,
-      {
-        step: "Romanian Embassy, New Delhi",
-        detail: "Ask about the Nepal Embassy stamp, then have it legalised.",
-      },
+      { step: "Nepal Embassy, New Delhi", detail: "Attestation after MOFA." },
+      { step: "Romanian Embassy, New Delhi", detail: "Legalisation." },
       { step: "Translate", detail: "As Immigration instructs." },
     ],
     mistakes: [
       "Starting the stamps only after the approval arrives.",
-      "Travelling to Delhi before asking about the Nepal Embassy stamp.",
+      "Skipping the Nepal Embassy stamp.",
       "Stamping a certificate with a spelling that differs from the passport.",
     ],
     sources: [
@@ -1257,13 +1270,14 @@ export const COUNTRY_DOCUMENT_PAGES: CountryDocumentPage[] = [
       },
       {
         label: "Legalisation",
-        text: "The order depends on the issuing country. Check NACID's rules for your diploma.",
+        text: "MOFA, then the Nepal Embassy in New Delhi, then the Bulgarian Embassy.",
       },
     ],
     steps: [
       VERIFY,
       MOFA,
-      { step: "Bulgarian Embassy, New Delhi", detail: "Legalisation where the rules ask for it." },
+      { step: "Nepal Embassy, New Delhi", detail: "Attestation after MOFA." },
+      { step: "Bulgarian Embassy, New Delhi", detail: "Legalisation." },
       { step: "Bulgarian translation", detail: "As the recognition office instructs." },
       { step: "Apply for recognition", detail: "To the university or NACID." },
     ],
@@ -1449,19 +1463,19 @@ export const COUNTRY_DOCUMENT_PAGES: CountryDocumentPage[] = [
       },
       {
         label: "Legalisation",
-        text: "Confirm the chain for education papers before sending originals to New Delhi.",
+        text: "MOFA, then the Nepal Embassy in New Delhi, then the Embassy of Croatia.",
       },
     ],
     steps: [
       VERIFY,
       MOFA,
-      { step: "Nepal Embassy, New Delhi", detail: "After MOFA, where the Croatian chain applies." },
-      { step: "Croatian legalisation", detail: "By the Embassy of Croatia, after confirming." },
+      { step: "Nepal Embassy, New Delhi", detail: "Attestation after MOFA." },
+      { step: "Croatian legalisation", detail: "By the Embassy of Croatia." },
       { step: "Apply for assessment", detail: "With certificate and subject and grade record." },
     ],
     mistakes: [
       "Sending the diploma without the record of subjects and grades.",
-      "Couriering originals before confirming the chain.",
+      "Skipping the Nepal Embassy stamp.",
       "Using an uncertified translation.",
     ],
     sources: [
@@ -1485,7 +1499,7 @@ export const COUNTRY_DOCUMENT_PAGES: CountryDocumentPage[] = [
     description:
       "Nepali degrees for Romania: legalisation and CNRED recognition, with when a translation is not needed.",
     answer:
-      "Recognition is done by the national centre CNRED. Get your certificates legalised first and confirm the chain with the Romanian Embassy.",
+      "Recognition is done by the national centre CNRED. Get your certificates legalised first: MOFA, Nepal Embassy in New Delhi, then the Romanian Embassy.",
     checked: "27 December 2026",
     rules: [
       {
@@ -1499,22 +1513,20 @@ export const COUNTRY_DOCUMENT_PAGES: CountryDocumentPage[] = [
       { label: "Other languages", text: "A certified Romanian translation is needed." },
       {
         label: "Nepal Embassy",
-        text: "Ask the Embassy of Romania whether it needs this stamp first.",
+        text: "Its stamp is needed before the Romanian Embassy.",
       },
     ],
     steps: [
       VERIFY,
       MOFA,
-      {
-        step: "Romanian Embassy, New Delhi",
-        detail: "Legalisation of the MOFA-attested original.",
-      },
+      { step: "Nepal Embassy, New Delhi", detail: "Attestation after MOFA." },
+      { step: "Romanian Embassy, New Delhi", detail: "Legalisation." },
       { step: "Apply to CNRED", detail: "For the purpose you need: study or work." },
     ],
     mistakes: [
       "Translating an English certificate that needs no translation.",
       "Using the recognition form for the wrong purpose.",
-      "Travelling to Delhi before asking about the Nepal Embassy stamp.",
+      "Skipping the Nepal Embassy stamp.",
     ],
     sources: [
       {

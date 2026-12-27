@@ -54,6 +54,7 @@ Checked on 27 December 2026. It can differ between your visa file and offices in
 | [Croatia](/destinations/croatia/civil-certificates) | Croatian for civil certificates |
 | [Romania](/destinations/romania/police-clearance-certificate) | Police certificate: Romanian, English or French |
 | [Lithuania](/destinations/lithuania/police-clearance-certificate) | Lithuanian for the police certificate |
+| [Bulgaria](/destinations/bulgaria/police-clearance-certificate) | Bulgarian, for the work permit file at immigration |
 | Malta | English or Maltese. A translation made in Nepal needs its own chain of stamps |
 
 ## The Germany Exception

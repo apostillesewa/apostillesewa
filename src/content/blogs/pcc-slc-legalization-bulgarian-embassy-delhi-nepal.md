@@ -42,7 +42,9 @@ Bring your original PCC to the MoFA office in Tripureshwor, Kathmandu. MoFA will
 **Step 3 — Bulgarian Embassy, Chanakyapuri, New Delhi**
 The MoFA-attested PCC must be physically submitted at the Bulgarian Embassy counter in New Delhi for the final consular legalization stamp. This is the step that gives your document full legal standing in Bulgaria.
 
-> **Summary:** Department of Police → MoFA Nepal → Bulgarian Embassy New Delhi
+> **Summary:** Department of Police → MoFA Nepal → Bulgarian Embassy New Delhi → Bulgarian translation
+
+The Nepal Embassy stamp is not needed for a police certificate at present. Translate the stamped certificate into Bulgarian when your file goes to immigration for the work permit.
 
 ---
 

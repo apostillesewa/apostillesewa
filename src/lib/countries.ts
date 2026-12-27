@@ -333,11 +333,14 @@ export const COUNTRIES: Country[] = [
     steps: [
       PREPARE,
       MOFA,
+      {
+        step: "Embassy of Nepal, New Delhi",
+        detail: "For certificates and other documents. A police clearance does not need it at present.",
+      },
       { step: "Embassy of Bulgaria, New Delhi", detail: "The Embassy is responsible for Nepal." },
       {
-        step: "Confirm the full chain",
-        detail:
-          "We check your employer's or visa checklist for any extra step or translation before you pay.",
+        step: "Bulgarian translation",
+        detail: "Needed when the file goes to immigration for a work permit.",
       },
     ],
     source: {
@@ -353,6 +356,14 @@ export const COUNTRIES: Country[] = [
     region: "Schengen",
     keywords: ["czech"],
     note: "Superlegalization for Czech visa applications.",
+    steps: [
+      PREPARE,
+      MOFA,
+      {
+        step: "Embassy of the Czech Republic, New Delhi",
+        detail: "Superlegalization. No Nepal Embassy stamp is needed.",
+      },
+    ],
   },
   {
     slug: "denmark",
@@ -451,9 +462,8 @@ export const COUNTRIES: Country[] = [
       PREPARE,
       MOFA,
       {
-        step: "Ask about the Nepal Embassy stamp",
-        detail:
-          "Ask the Embassy of Romania whether it needs the Embassy of Nepal, New Delhi stamp first.",
+        step: "Embassy of Nepal, New Delhi",
+        detail: "Attestation of the MOFA-attested original.",
       },
       {
         step: "Embassy of Romania, New Delhi",

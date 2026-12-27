@@ -39,7 +39,7 @@ Ask for the certificate in English. The police clearance certificate comes from 
 
 ## Step 3: New Delhi
 
-1. **Ask the Embassy of Romania whether it needs the Embassy of Nepal stamp first.** If it does, visit the Embassy of Nepal and check its current fee.
+1. Get the **Embassy of Nepal** stamp first, and check its current fee.
 2. The Embassy of Romania adds its legalisation. Ask for the fee and how to book.
 
 ## Translation

@@ -29,7 +29,11 @@ const c = (slug: string, name: string, route: string): Route => ({ slug, name, r
 
 /** Routes shared by civil, education, private and company papers issued in Nepal. */
 const GENERAL_ROUTES: Route[] = [
-  c("bulgaria", "Bulgaria", "MOFA, then the Bulgarian Embassy in New Delhi."),
+  c(
+    "bulgaria",
+    "Bulgaria",
+    "MOFA, Nepal Embassy in New Delhi, then the Bulgarian Embassy, with Bulgarian translation.",
+  ),
   c("croatia", "Croatia", "MOFA, Nepal Embassy in New Delhi, then Croatian legalisation."),
   c(
     "denmark",
@@ -54,11 +58,7 @@ const GENERAL_ROUTES: Route[] = [
     "Portugal",
     "For a visa from Nepal: MOFA, then Nepal Embassy in New Delhi. For AIMA in Portugal: also Portuguese legalisation through VFS New Delhi.",
   ),
-  c(
-    "romania",
-    "Romania",
-    "MOFA, then the Romanian Embassy in New Delhi. Ask whether it needs the Nepal Embassy stamp first.",
-  ),
+  c("romania", "Romania", "MOFA, Nepal Embassy in New Delhi, then the Romanian Embassy."),
   c(
     "slovenia",
     "Slovenia",
@@ -150,7 +150,7 @@ export const DOCUMENT_PAGES: DocumentPage[] = [
       {
         slug: "bulgaria",
         name: "Bulgaria",
-        route: "MOFA, then the Bulgarian Embassy in New Delhi.",
+        route: "MOFA, then the Bulgarian Embassy in New Delhi, with Bulgarian translation.",
       },
       {
         slug: "croatia",
@@ -196,8 +196,7 @@ export const DOCUMENT_PAGES: DocumentPage[] = [
       {
         slug: "romania",
         name: "Romania",
-        route:
-          "MOFA, then the Romanian Embassy in New Delhi. Ask whether it needs the Nepal Embassy stamp first.",
+        route: "MOFA, Nepal Embassy in New Delhi, then the Romanian Embassy.",
       },
       {
         slug: "slovenia",

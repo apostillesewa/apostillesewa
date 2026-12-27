@@ -86,7 +86,7 @@ export const CIVIL_STEPS = [
   { step: "MOFA, Nepal", detail: "Attestation by the Department of Consular Services." },
   {
     step: "Embassy of Nepal, New Delhi",
-    detail: "Ask the Embassy of Romania whether it needs this stamp first.",
+    detail: "Attestation of the MOFA-attested paper.",
   },
   { step: "Embassy of Romania, New Delhi", detail: "Legalisation." },
   {
@@ -108,7 +108,7 @@ export const PAY_SOURCES = [S.pay, S.contact];
 export const VERIFY = [
   "The visa fee in rupees: the Embassy page and the €300 figure do not match.",
   "The bank details on the Embassy page, on the day you pay.",
-  "Whether the Embassy of Nepal stamp is needed before Romanian legalisation, and each fee.",
+  "The current fee for the Embassy of Nepal and the Embassy of Romania.",
   "How many months of income IGI wants to see.",
   "Whether the applicant must attend in person, and the Embassy's current document list.",
 ];
