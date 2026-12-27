@@ -38,8 +38,10 @@ Nepal does not issue apostilles.
 1. Get the online police certificate from Nepal Police.
 2. Attest it at the Department of Consular Services, MOFA, Tripureshwor.
 3. Legalise it at the Embassy of Spain in New Delhi. A stamp from the Embassy of Nepal is not needed for this route.
-4. Get a sworn Spanish translation.
+4. For Extranjería inside Spain, get a sworn Spanish translation.
 5. Submit it to Extranjería.
+
+Applying for a visa at the Embassy in New Delhi instead? English is accepted there. See [Nepal police certificate for a Spain visa](/destinations/spain/police-clearance-certificate).
 
 For the Nepal route through New Delhi our target is typically 10 to 18 business days. It is not guaranteed.
 

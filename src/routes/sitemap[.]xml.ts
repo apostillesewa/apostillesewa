@@ -4,20 +4,23 @@ import { COUNTRIES } from "@/lib/countries";
 import { DESTINATIONS, HUB_PATH } from "@/data/reunificationDestinations";
 import { SERVICES } from "@/lib/services";
 import { DOCUMENT_PAGES } from "@/data/documents";
+import { COUNTRY_DOCUMENT_PAGES } from "@/data/countryDocuments";
 import { publishedVideos } from "@/lib/videos";
 import { listPublishedPostsBundled } from "@/lib/blog-bundled";
 import { publishedTrustPages } from "@/lib/company";
 import { NRN_SERVICES } from "@/lib/nrn-config";
-
-
 
 const BASE_URL = "https://apostillesewa.com";
 
 // Change these dates when the content of those pages really changes.
 const SERVICES_UPDATED = "2026-12-25";
 const ROUTES_UPDATED: Record<string, string> = {
-  uae: "2026-12-25", germany: "2026-12-25", italy: "2026-12-25",
-  "saudi-arabia": "2026-12-25", qatar: "2026-12-25", kuwait: "2026-12-25",
+  uae: "2026-12-25",
+  germany: "2026-12-25",
+  italy: "2026-12-25",
+  "saudi-arabia": "2026-12-25",
+  qatar: "2026-12-25",
+  kuwait: "2026-12-25",
 };
 
 interface Entry {
@@ -53,6 +56,12 @@ export const Route = createFileRoute("/sitemap.xml")({
             changefreq: "monthly" as const,
             priority: "0.8",
           })),
+          ...COUNTRY_DOCUMENT_PAGES.map((p) => ({
+            path: `/destinations/${p.country}/${p.document}`,
+            lastmod: "2026-12-27",
+            changefreq: "monthly" as const,
+            priority: "0.8",
+          })),
           ...SERVICES.map((s) => ({
             path: `/services/${s.slug}`,
             lastmod: SERVICES_UPDATED,
@@ -74,7 +83,10 @@ export const Route = createFileRoute("/sitemap.xml")({
             priority: "0.8",
           })),
           ...(publishedVideos().length ? [{ path: "/videos", changefreq: "weekly" as const }] : []),
-          ...publishedVideos().map((v) => ({ path: `/videos/${v.slug}`, lastmod: v.uploadDate.slice(0, 10) })),
+          ...publishedVideos().map((v) => ({
+            path: `/videos/${v.slug}`,
+            lastmod: v.uploadDate.slice(0, 10),
+          })),
           ...posts.map((p) => ({
             path: `/blog/${p.slug}`,
             changefreq: "weekly" as const,
@@ -95,7 +107,6 @@ export const Route = createFileRoute("/sitemap.xml")({
             .filter(Boolean)
             .join("\n"),
         );
-
 
         const xml = [
           '<?xml version="1.0" encoding="UTF-8"?>',

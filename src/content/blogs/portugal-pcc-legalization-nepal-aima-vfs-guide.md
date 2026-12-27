@@ -21,7 +21,7 @@ In reality, consular rules strictly differentiate between applicants applying fr
 
 Before starting the authentication process, you must verify if your application category requires diplomatic legalization:
 
-* **Applicants Applying from Nepal (Work / Study / D1 Visas):** The Embassy of Portugal in New Delhi **does NOT accept or perform** PCC document legalization for applicants who are still residing in Nepal applying for initial entry visas. Initial visa applicants submit their standard Nepal MoFA-attested documents directly with their visa file as instructed by VFS/Consular guidelines.
+* **Applicants Applying from Nepal (Work / Study / D1 Visas):** The Embassy of Portugal in New Delhi **does NOT accept or perform** PCC document legalization for applicants who are still residing in Nepal applying for initial entry visas. Initial visa applicants need the certificate attested by Nepal MoFA and then by the Embassy of Nepal in New Delhi before they submit the visa file. See [Nepal police certificate for a Portugal visa](/destinations/portugal/police-clearance-certificate).
 * **Applicants Already in Portugal (AIMA / Status Regularization / Renewals):** If you are already residing in Lisbon, Porto, or elsewhere in Portugal and need to submit or extend your Police Clearance Certificate for **AIMA (Agência para a Integração, Migrações e Asilo)** status regularization, **full embassy legalization is mandatory.**
 
 ---

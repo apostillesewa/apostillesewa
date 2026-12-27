@@ -38,6 +38,7 @@ import { Route as DestinationsCountryRouteImport } from './routes/destinations.$
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as DestinationsCountryDocumentRouteImport } from './routes/destinations.$country_.$document'
 
 const VisaSupportRoute = VisaSupportRouteImport.update({
   id: '/visa-support',
@@ -185,6 +186,12 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const DestinationsCountryDocumentRoute =
+  DestinationsCountryDocumentRouteImport.update({
+    id: '/destinations/$country_/$document',
+    path: '/destinations/$country/$document',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -215,6 +222,7 @@ export interface FileRoutesByFullPath {
   '/family-reunification/': typeof FamilyReunificationIndexRoute
   '/nrn-desk/': typeof NrnDeskIndexRoute
   '/videos/': typeof VideosIndexRoute
+  '/destinations/$country/$document': typeof DestinationsCountryDocumentRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -245,6 +253,7 @@ export interface FileRoutesByTo {
   '/family-reunification': typeof FamilyReunificationIndexRoute
   '/nrn-desk': typeof NrnDeskIndexRoute
   '/videos': typeof VideosIndexRoute
+  '/destinations/$country/$document': typeof DestinationsCountryDocumentRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -277,6 +286,7 @@ export interface FileRoutesById {
   '/family-reunification/': typeof FamilyReunificationIndexRoute
   '/nrn-desk/': typeof NrnDeskIndexRoute
   '/videos/': typeof VideosIndexRoute
+  '/destinations/$country_/$document': typeof DestinationsCountryDocumentRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -309,6 +319,7 @@ export interface FileRouteTypes {
     | '/family-reunification/'
     | '/nrn-desk/'
     | '/videos/'
+    | '/destinations/$country/$document'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -339,6 +350,7 @@ export interface FileRouteTypes {
     | '/family-reunification'
     | '/nrn-desk'
     | '/videos'
+    | '/destinations/$country/$document'
   id:
     | '__root__'
     | '/'
@@ -370,6 +382,7 @@ export interface FileRouteTypes {
     | '/family-reunification/'
     | '/nrn-desk/'
     | '/videos/'
+    | '/destinations/$country_/$document'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -401,6 +414,7 @@ export interface RootRouteChildren {
   FamilyReunificationIndexRoute: typeof FamilyReunificationIndexRoute
   NrnDeskIndexRoute: typeof NrnDeskIndexRoute
   VideosIndexRoute: typeof VideosIndexRoute
+  DestinationsCountryDocumentRoute: typeof DestinationsCountryDocumentRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -608,6 +622,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/destinations/$country_/$document': {
+      id: '/destinations/$country_/$document'
+      path: '/destinations/$country/$document'
+      fullPath: '/destinations/$country/$document'
+      preLoaderRoute: typeof DestinationsCountryDocumentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -652,6 +673,7 @@ const rootRouteChildren: RootRouteChildren = {
   FamilyReunificationIndexRoute: FamilyReunificationIndexRoute,
   NrnDeskIndexRoute: NrnDeskIndexRoute,
   VideosIndexRoute: VideosIndexRoute,
+  DestinationsCountryDocumentRoute: DestinationsCountryDocumentRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

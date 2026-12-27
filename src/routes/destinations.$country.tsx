@@ -5,6 +5,7 @@ import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
 import { Footer } from "@/components/site/Footer";
 import { getCountry, processWord, GENERAL_STEPS } from "@/lib/countries";
 import { getDestination } from "@/data/reunificationDestinations";
+import { getCountryDocumentPage } from "@/data/countryDocuments";
 import { relatedPostsFor } from "@/lib/related";
 import { videosFor } from "@/lib/videos";
 import { breadcrumbs, pageMeta, pageTitle } from "@/lib/seo";
@@ -28,7 +29,11 @@ export const Route = createFileRoute("/destinations/$country")({
   loader: ({ params }) => {
     const country = getCountry(params.country);
     if (!country) throw notFound();
-    return { country, related: relatedPostsFor(country), videos: videosFor("countries", country.slug) };
+    return {
+      country,
+      related: relatedPostsFor(country),
+      videos: videosFor("countries", country.slug),
+    };
   },
   head: ({ loaderData, params }) => {
     const c = loaderData?.country;
@@ -42,7 +47,13 @@ export const Route = createFileRoute("/destinations/$country")({
         `Steps, documents and guides for ${c.name} document ${word} from Nepal. Send a photo on WhatsApp for a free check.`,
         path,
       ),
-      scripts: [breadcrumbs([["Home", "/"], ["Destinations", "/destinations"], [c.name, path]])],
+      scripts: [
+        breadcrumbs([
+          ["Home", "/"],
+          ["Destinations", "/destinations"],
+          [c.name, path],
+        ]),
+      ],
     };
   },
   component: CountryPage,
@@ -69,7 +80,10 @@ function CountryPage() {
       <main>
         <section className="border-b border-border bg-[var(--surface)]">
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14">
-            <Link to="/destinations" className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground">
+            <Link
+              to="/destinations"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground"
+            >
               <ArrowLeft className="h-3.5 w-3.5" /> Back to all destinations
             </Link>
             <div className="mt-6 flex flex-wrap items-center gap-5">
@@ -87,7 +101,11 @@ function CountryPage() {
               </div>
             </div>
             <div className="mt-5">
-              <WhatsAppButton message={message} page={`hub:${country.slug}`} service={country.slug} />
+              <WhatsAppButton
+                message={message}
+                page={`hub:${country.slug}`}
+                service={country.slug}
+              />
             </div>
           </div>
         </section>
@@ -102,10 +120,16 @@ function CountryPage() {
                 {country.source ? (
                   <>
                     Based on the{" "}
-                    <a href={country.source.url} target="_blank" rel="noreferrer" className="text-primary underline">
+                    <a
+                      href={country.source.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-primary underline"
+                    >
                       {country.source.label}
                     </a>
-                    , checked {country.source.checked}. Rules change, so we confirm again for your file.
+                    , checked {country.source.checked}. Rules change, so we confirm again for your
+                    file.
                   </>
                 ) : (
                   "This is the general route. We confirm the exact steps for your document and visa type before you pay."
@@ -134,6 +158,16 @@ function CountryPage() {
                 ))}
               </ol>
 
+              {getCountryDocumentPage(country.slug, "police-clearance-certificate") && (
+                <Link
+                  to="/destinations/$country/$document"
+                  params={{ country: country.slug, document: "police-clearance-certificate" }}
+                  className="mt-6 block rounded-2xl border border-primary/30 bg-primary/5 p-5 text-sm font-semibold text-primary"
+                >
+                  Police certificate for {country.name}: rules and steps →
+                </Link>
+              )}
+
               {getDestination(country.slug)?.hasGuide && (
                 <Link
                   to="/family-reunification/$country"
@@ -150,9 +184,27 @@ function CountryPage() {
               <PostLinks title={`${country.name} guides`} posts={related} />
 
               <div className="mt-10 flex flex-wrap gap-4 text-sm font-semibold text-primary">
-                <Link to="/services/$slug" params={{ slug: "mofa-attestation" }} className="underline">MOFA attestation</Link>
-                <Link to="/services/$slug" params={{ slug: "pcc-authentication" }} className="underline">Police clearance</Link>
-                <Link to="/services/$slug" params={{ slug: "attestation-from-abroad" }} className="underline">Apply from abroad</Link>
+                <Link
+                  to="/services/$slug"
+                  params={{ slug: "mofa-attestation" }}
+                  className="underline"
+                >
+                  MOFA attestation
+                </Link>
+                <Link
+                  to="/services/$slug"
+                  params={{ slug: "pcc-authentication" }}
+                  className="underline"
+                >
+                  Police clearance
+                </Link>
+                <Link
+                  to="/services/$slug"
+                  params={{ slug: "attestation-from-abroad" }}
+                  className="underline"
+                >
+                  Apply from abroad
+                </Link>
               </div>
             </div>
 
@@ -161,7 +213,9 @@ function CountryPage() {
                 {!submitted ? (
                   <>
                     <h2 className="text-lg font-bold text-foreground">Prefer a call back?</h2>
-                    <p className="text-sm text-muted-foreground">Leave your number. Cost and timing are confirmed for your file.</p>
+                    <p className="text-sm text-muted-foreground">
+                      Leave your number. Cost and timing are confirmed for your file.
+                    </p>
 
                     <form
                       onSubmit={async (e) => {
