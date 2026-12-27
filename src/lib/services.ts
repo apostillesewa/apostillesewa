@@ -56,7 +56,7 @@ export const SERVICES: ServiceContent[] = [
     documents: ["Original PCC from Nepal Police", "Citizenship copy", "Passport copy", "Authorization letter if someone applies for you"],
     steps: ["Check the PCC details against your passport.", "MOFA attestation.", "Embassy legalization where the destination needs it.", "Scan and courier."],
     pitfalls: ["Letting the PCC expire while waiting for an embassy appointment."],
-    related: [MOFA, EMB, UAE],
+    related: [{ label: "Police clearance for Europe", to: "/documents/police-clearance-certificate" }, MOFA, EMB, UAE],
   },
   {
     slug: "document-verification",

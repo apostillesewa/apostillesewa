@@ -33,6 +33,7 @@ import { Route as VideosSlugRouteImport } from './routes/videos.$slug'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as NrnDeskServiceRouteImport } from './routes/nrn-desk.$service'
 import { Route as FamilyReunificationCountryRouteImport } from './routes/family-reunification.$country'
+import { Route as DocumentsDocumentRouteImport } from './routes/documents.$document'
 import { Route as DestinationsCountryRouteImport } from './routes/destinations.$country'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
@@ -159,6 +160,11 @@ const FamilyReunificationCountryRoute =
     path: '/family-reunification/$country',
     getParentRoute: () => rootRouteImport,
   } as any)
+const DocumentsDocumentRoute = DocumentsDocumentRouteImport.update({
+  id: '/documents/$document',
+  path: '/documents/$document',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DestinationsCountryRoute = DestinationsCountryRouteImport.update({
   id: '/destinations/$country',
   path: '/destinations/$country',
@@ -199,6 +205,7 @@ export interface FileRoutesByFullPath {
   '/admin/login': typeof AdminLoginRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/destinations/$country': typeof DestinationsCountryRoute
+  '/documents/$document': typeof DocumentsDocumentRoute
   '/family-reunification/$country': typeof FamilyReunificationCountryRoute
   '/nrn-desk/$service': typeof NrnDeskServiceRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -228,6 +235,7 @@ export interface FileRoutesByTo {
   '/admin/login': typeof AdminLoginRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/destinations/$country': typeof DestinationsCountryRoute
+  '/documents/$document': typeof DocumentsDocumentRoute
   '/family-reunification/$country': typeof FamilyReunificationCountryRoute
   '/nrn-desk/$service': typeof NrnDeskServiceRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -259,6 +267,7 @@ export interface FileRoutesById {
   '/admin/login': typeof AdminLoginRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/destinations/$country': typeof DestinationsCountryRoute
+  '/documents/$document': typeof DocumentsDocumentRoute
   '/family-reunification/$country': typeof FamilyReunificationCountryRoute
   '/nrn-desk/$service': typeof NrnDeskServiceRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -290,6 +299,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/blog/$slug'
     | '/destinations/$country'
+    | '/documents/$document'
     | '/family-reunification/$country'
     | '/nrn-desk/$service'
     | '/services/$slug'
@@ -319,6 +329,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/blog/$slug'
     | '/destinations/$country'
+    | '/documents/$document'
     | '/family-reunification/$country'
     | '/nrn-desk/$service'
     | '/services/$slug'
@@ -349,6 +360,7 @@ export interface FileRouteTypes {
     | '/admin/login'
     | '/blog/$slug'
     | '/destinations/$country'
+    | '/documents/$document'
     | '/family-reunification/$country'
     | '/nrn-desk/$service'
     | '/services/$slug'
@@ -379,6 +391,7 @@ export interface RootRouteChildren {
   AdminLoginRoute: typeof AdminLoginRoute
   BlogSlugRoute: typeof BlogSlugRoute
   DestinationsCountryRoute: typeof DestinationsCountryRoute
+  DocumentsDocumentRoute: typeof DocumentsDocumentRoute
   FamilyReunificationCountryRoute: typeof FamilyReunificationCountryRoute
   NrnDeskServiceRoute: typeof NrnDeskServiceRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
@@ -560,6 +573,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FamilyReunificationCountryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/documents/$document': {
+      id: '/documents/$document'
+      path: '/documents/$document'
+      fullPath: '/documents/$document'
+      preLoaderRoute: typeof DocumentsDocumentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/destinations/$country': {
       id: '/destinations/$country'
       path: '/destinations/$country'
@@ -622,6 +642,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminLoginRoute: AdminLoginRoute,
   BlogSlugRoute: BlogSlugRoute,
   DestinationsCountryRoute: DestinationsCountryRoute,
+  DocumentsDocumentRoute: DocumentsDocumentRoute,
   FamilyReunificationCountryRoute: FamilyReunificationCountryRoute,
   NrnDeskServiceRoute: NrnDeskServiceRoute,
   ServicesSlugRoute: ServicesSlugRoute,
