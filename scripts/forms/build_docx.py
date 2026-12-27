@@ -753,6 +753,48 @@ def hr_form_1a():
     d.save(HR / "croatia-temporary-stay-form-1a.docx")
 
 
+AE = DIR.parent / "uae"
+
+
+def ae_checklist():
+    d = new_doc("UAE government guidance. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("UAE family visa: tick list for Nepali families", 1)
+    fields(d, ["Sponsor name", "Emirate", "Monthly salary (AED)", "Accommodation provided by employer (yes / no)"])
+    d.add_heading("Sponsor (in the UAE)", 2)
+    for item in ["Valid residence visa and Emirates ID",
+                 "Salary of AED 4,000, or AED 3,000 plus accommodation",
+                 "Employment contract and, where asked, salary certificate",
+                 "Registered tenancy contract (Ejari in Dubai, Tawtheeq in Abu Dhabi) or housing proof",
+                 "Passport copy and latest utility bill if asked"]:
+        checkbox(d.add_paragraph(), item)
+    d.add_heading("Each family member (from Nepal)", 2)
+    for item in ["Passport valid at least 6 months, and a copy",
+                 "Photo with white background",
+                 "Marriage or birth certificate: Nepal MOFA attested, then UAE attested, original",
+                 "Certified Arabic translation where the certificate is not in Arabic",
+                 "Health insurance as your emirate requires",
+                 "Medical fitness test after arrival (18 and over)",
+                 "Child of a wife sponsor: no objection from the father where asked",
+                 "Stepchild: no objection from the other parent"]:
+        checkbox(d.add_paragraph(), item)
+    d.save(AE / "uae-family-visa-checklist.docx")
+
+
+def ae_data_sheet():
+    d = new_doc("usual details asked for a family visa application. This is an Apostille Sewa preparation sheet, not an official form")
+    d.add_heading("UAE family visa: details to give the typing centre or Amer centre", 1)
+    d.add_paragraph("Copy every name exactly as in the passport. Check the typed application before you pay.")
+    d.add_heading("Sponsor", 2)
+    fields(d, ["Full name", "Passport number", "Emirates ID number", "Residence expiry date", "Employer", "Job title",
+               "Monthly salary (AED)", "Address and tenancy contract number", "UAE mobile", "E-mail"])
+    for n in (1, 2, 3):
+        d.add_heading(f"Family member {n}", 2)
+        fields(d, ["Full name", "Relationship to sponsor", "Date and place of birth", "Passport number",
+                   "Passport expiry date", "Mother\u2019s name", "Nepal address and phone"])
+        options(d, "Where now", ["Outside the UAE", "Inside the UAE"])
+    d.save(AE / "uae-family-visa-details-sheet.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -772,4 +814,6 @@ if __name__ == "__main__":
     hr_visa_d()
     hr_checklist()
     hr_form_1a()
+    ae_checklist()
+    ae_data_sheet()
     print("Built:", *sorted(p.name for p in [*DIR.glob("*.docx"), *RO.glob("*.docx")]), sep="\n  ")

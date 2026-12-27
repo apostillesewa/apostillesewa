@@ -435,6 +435,52 @@ export const FORMS: ReunificationForm[] = [
       },
     ],
   },
+  {
+    id: "uae-family-visa-checklist",
+    country: "uae",
+    title: "Family visa tick list",
+    description: "Sponsor and family member papers on one sheet.",
+    issuer: "Apostille Sewa (not an official form)",
+    edition: "December 2026",
+    updated: "2026-12-27",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/uae/uae-family-visa-checklist.pdf",
+        sizeKB: 48,
+        note: "Print",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/uae/uae-family-visa-checklist.docx",
+        sizeKB: 37,
+        note: "Editable",
+      },
+    ],
+  },
+  {
+    id: "uae-family-visa-details-sheet",
+    country: "uae",
+    title: "Family visa details sheet",
+    description: "Write down details before visiting a typing or Amer centre.",
+    issuer: "Apostille Sewa (not an official form)",
+    edition: "December 2026",
+    updated: "2026-12-27",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/uae/uae-family-visa-details-sheet.pdf",
+        sizeKB: 70,
+        note: "Print",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/uae/uae-family-visa-details-sheet.docx",
+        sizeKB: 37,
+        note: "Editable",
+      },
+    ],
+  },
 ];
 
 export const FORMS_DISCLAIMER =
