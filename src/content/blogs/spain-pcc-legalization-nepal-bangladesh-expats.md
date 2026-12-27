@@ -1,7 +1,7 @@
 ---
-title: "Stuck in Spain? How to Legalize Your Nepal or Bangladesh PCC Without Flying Home"
+title: "Police Clearance for Spain: Bangladesh Apostille and Nepal Embassy Route"
 slug: "spain-pcc-legalization-nepal-bangladesh-expats"
-excerpt: "Living in Spain and need your Nepal or Bangladesh Police Clearance Certificate legalized for Extranjería? Here's the exact process — no flight home required."
+excerpt: "Bangladesh police certificates for Spain take an apostille in Dhaka. Nepali certificates go through MOFA and the Spanish Embassy in New Delhi."
 cover_image_url: null
 category: "Document Legalization"
 tags: ["pcc", "apostille", "spain", "nepal", "bangladesh", "extranjeria", "embassy legalization", "arraigo", "sworn translation", "new delhi"]
@@ -9,51 +9,46 @@ status: "published"
 date: "2026-07-24T05:16:32.971Z"
 ---
 
-## Introduction
 
-If you're a Nepali or Bangladeshi national living in Spain and working through Arraigo Social, Arraigo Laboral, long-term residency, or Spanish citizenship, chances are Extranjería has asked for a legalized Police Clearance Certificate (PCC) from your home country. The problem: you can't just walk into an embassy in Spain to get this done, and flying back home — or to New Delhi — could jeopardize your legal stay, your job, or your visa timeline.
+*Updated 27 December 2026. The Bangladesh route in an earlier version of this article was out of date.*
 
-Here's the good news: the Embassy of Spain in New Delhi holds regional jurisdiction over legalization for Nepal, Bangladesh, Bhutan, and Sri Lanka. That means your document has a clear, defined path — you just need to follow it correctly, and someone can walk that path on your behalf.
+Living in Spain and asked by Extranjería for a police clearance certificate (PCC) from home? The route depends on which country issued it.
 
-## Key Requirements / What Changed
+| Certificate from | Route | Embassy stamp in New Delhi? |
+| --- | --- | --- |
+| Bangladesh | Apostille from the Ministry of Foreign Affairs, then Spanish translation | No |
+| Nepal | MOFA attestation, Spanish Embassy New Delhi, then Spanish translation | Yes, the Spanish Embassy |
 
-Both Nepal and Bangladesh route through the Spanish Embassy in New Delhi, but the paths leading there are different:
+## Bangladesh police certificate for Spain
 
-**Nepal PCC** — a shorter, 4-step chain. Notably, Nepali applicants do **not** need a stamp from the Embassy of Nepal in New Delhi before Spanish legalization — a step other countries in the region do require.
+Bangladesh has been part of the Apostille Convention [since 30 March 2025](https://www.hcch.net/en/news-archive/details/?varevent=1060). Some European countries objected to this, but [Spain is not one of them](https://treatydatabase.overheid.nl/en/Verdrag/Details/009051_db.html). So you do not need the Bangladesh High Commission in New Delhi or legalisation by the Spanish Embassy for this certificate.
 
-**Bangladesh PCC** — a longer, 5-step chain that includes mandatory stamping by the Bangladesh High Commission in New Delhi before the Spanish Embassy will process it.
+1. Get your police clearance certificate from Bangladesh Police.
+2. Apply to the Ministry of Foreign Affairs in Dhaka for an **e-Apostille**. These have been [issued since 23 April 2025](https://assets.hcch.net/docs/c0923c8c-b3b1-4662-904c-edbc25765f07.pdf).
+3. Check it on the [official e-register](https://mofa-servicedirectory.apostille.mygov.bd).
+4. Get a sworn Spanish translation (**traducción jurada**).
+5. Submit it to Extranjería.
 
-In both cases, the final document must carry a **Traducción Jurada** — a sworn Spanish translation completed by a MAEC-certified translator based in Spain — before it can be submitted to Extranjería.
+This route is for Spain. Germany, France, Austria, Belgium, the Netherlands and some other countries objected, so the apostille does not work there.
 
-## Step-by-Step Process
+## Nepal police certificate for Spain
 
-**Nepal:**
-1. Online e-PCC issued by Nepal Police Headquarters, Kathmandu
-2. Attestation by the Department of Consular Services, MOFA Nepal (Tripureshwor)
-3. Legalization at the Embassy of Spain, New Delhi
-4. Sworn translation into Spanish, completed in Spain
+Nepal does not issue apostilles.
 
-**Bangladesh:**
-1. PCC issued by Bangladesh Police
-2. Authentication by MOFA, Dhaka
-3. Stamping by the Bangladesh High Commission, New Delhi
-4. Legalization at the Embassy of Spain, New Delhi
-5. Sworn translation into Spain
+1. Get the online police certificate from Nepal Police.
+2. Attest it at the Department of Consular Services, MOFA, Tripureshwor.
+3. Legalise it at the Embassy of Spain in New Delhi. A stamp from the Embassy of Nepal is not needed for this route.
+4. Get a sworn Spanish translation.
+5. Submit it to Extranjería.
 
-A critical detail applicants often miss: PCCs typically carry only a 3–6 month validity window. Any delay in this chain — a missed embassy slot, a rejected authorization letter, a courier delay — can push you past that window, forcing you to restart the entire process from your home country.
+For the Nepal route through New Delhi our target is typically 10 to 18 business days. It is not guaranteed.
 
-## How Apostille Sewa Can Help
+## Watch the date
 
-You don't need to leave Spain, and you don't need to send your original documents into a black hole of international couriers and unclear timelines. We manage the entire chain on your behalf:
+A police certificate is accepted only while it is recent. Check how old it may be on your submission date, then order it at the right time.
 
-- **Door-to-door document handling** — we collect your paperwork in Spain and return it fully legalized
-- **On-ground representation in New Delhi** — our team manages embassy queues, daily slot limits, and submission at the Consular Section directly
-- **Formal Power of Attorney handling** — so third-party submission is never a rejection risk
-- **Built-in sworn translation** — Traducción Jurada completed and ready for Extranjería, no separate vendor needed
-- **A target timeline** — typically 10–18 business days, not guaranteed, protecting your PCC's validity window
+## How Apostille Sewa can help
 
-## Conclusion & Call to Action
+Send a clear photo of your certificate on [WhatsApp](https://wa.me/9779827689960) for a free check. We will tell you which route it needs and which steps we can handle for you, before you pay anything.
 
-Your residency, work permit, or citizenship application shouldn't be held hostage by a bureaucratic chain across two countries. Whether you're navigating the Nepal PCC path or the more complex Bangladesh chain, Apostille Sewa handles the New Delhi leg so you can stay focused on your life in Spain.
-
-**DM us today or reach out for a free document review** — we'll tell you exactly where your PCC stands and what it needs before you submit to Extranjería.
+Offices can change their rules. Check your Extranjería request before you submit.
