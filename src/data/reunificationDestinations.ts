@@ -21,7 +21,7 @@ const GUIDE_SLUGS = ["malta", "romania", "portugal", "croatia", "uae", "poland",
 export const INTAKE_STATUS = "Legalization & Intake Available / Rules Updating";
 
 /** These do not legalize Nepali documents (see their notes in lib/countries.ts). */
-const NO_LEGALIZATION = ["germany", "denmark"];
+const NO_LEGALIZATION = ["germany"];
 
 type Record = {
   slug: string;

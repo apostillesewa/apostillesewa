@@ -165,6 +165,7 @@ export const COUNTRIES: Country[] = [
     steps: [
       PREPARE,
       MOFA,
+      { step: "Embassy of Nepal, New Delhi", detail: "Attestation of the MOFA-attested original." },
       {
         step: "Croatian Embassy legalization",
         detail: "The police clearance is legalized by the Embassy of Croatia in New Delhi.",
@@ -200,10 +201,11 @@ export const COUNTRIES: Country[] = [
     steps: [
       PREPARE,
       MOFA,
+      { step: "Embassy of Nepal, New Delhi", detail: "Attestation of the MOFA-attested original." },
       {
-        step: "Portuguese Embassy legalization",
+        step: "Portuguese legalization (AIMA files)",
         detail:
-          "Nepali documents are submitted at the VFS Portugal centre in New Delhi for legalization by the Embassy.",
+          "Only for papers used with AIMA in Portugal: submitted at the VFS centre in New Delhi. A visa file from Nepal stops at the Nepal Embassy step.",
       },
       {
         step: "Visa submission",
@@ -304,15 +306,14 @@ export const COUNTRIES: Country[] = [
       },
       MOFA,
       {
-        step: "Translation",
-        detail:
-          "Documents must be in Danish, English or German, translated by an authorised translator.",
+        step: "Email for an appointment",
+        detail: "The Danish Embassy in New Delhi needs an appointment arranged by email.",
       },
       {
-        step: "Check what the Danish authority asks",
-        detail:
-          "Danish missions do not legalize foreign documents. The authority asking for your paper, such as the Agency of Family Law, says what it needs.",
+        step: "Embassy of Denmark, New Delhi",
+        detail: "Legalization of the MOFA-attested original. No Nepal Embassy stamp is needed.",
       },
+      { step: "Translation", detail: "Danish, English or German, including the stamps." },
     ],
     source: {
       label: "Danish Agency of Family Law",
@@ -359,9 +360,12 @@ export const COUNTRIES: Country[] = [
       PREPARE,
       MOFA,
       {
-        step: "Lithuanian Embassy legalization",
-        detail:
-          "A second legalization by the Lithuanian Embassy responsible for Nepal, in New Delhi.",
+        step: "Embassy of Nepal, Berlin",
+        detail: "The Nepali Embassy in Germany, which covers Lithuania.",
+      },
+      {
+        step: "Lithuanian legalisation",
+        detail: "Second legalisation by the Lithuanian Ministry of Foreign Affairs or mission.",
       },
       {
         step: "Translation if asked",
@@ -369,8 +373,8 @@ export const COUNTRIES: Country[] = [
       },
     ],
     source: {
-      label: "Lithuanian university guidance on double legalization",
-      url: "https://www.mruni.eu/en/university/internationalization/for-accepted-degree-seeking-students/",
+      label: "Nepal MOFA: missions with concurrent accreditation",
+      url: "https://mofa.gov.np/pages/concurrent-accreditation-20/",
       checked: "December 2026",
     },
   },

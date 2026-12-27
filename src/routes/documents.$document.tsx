@@ -5,7 +5,7 @@ import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
 import { MobileTabBar } from "@/components/site/MobileTabBar";
 import { PostLinks, WhatsAppButton } from "@/components/site/Shared";
 import { Stepper } from "@/components/site/reunification/Parts";
-import { getDocumentPage } from "@/data/documents";
+import { DOCUMENT_PAGES, getDocumentPage } from "@/data/documents";
 import { listPublishedPostsBundled } from "@/lib/blog-bundled";
 import { breadcrumbs, pageMeta, pageTitle } from "@/lib/seo";
 
@@ -87,7 +87,7 @@ function DocumentPageView() {
           <section>
             <h2 className={H2}>Route by destination country</h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              For certificates issued in Nepal. Your checklist has the last word.
+              For documents issued in Nepal. Your checklist has the last word.
             </p>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {d.countries.map((c) => (
@@ -102,7 +102,7 @@ function DocumentPageView() {
           </section>
 
           <section>
-            <h2 className={H2}>Certificate from another South Asian country</h2>
+            <h2 className={H2}>Document from another South Asian country</h2>
             <ul className="mt-4 space-y-3">
               {d.origins.map((o) => (
                 <li key={o.country} className={CARD}>
@@ -135,6 +135,16 @@ function DocumentPageView() {
             </p>
             <div className="mt-4">{button}</div>
             <PostLinks title="Related guides" posts={posts} />
+            <h3 className="mt-8 text-sm font-semibold text-foreground">Other documents</h3>
+            <ul className="mt-2 space-y-1 text-sm">
+              {DOCUMENT_PAGES.filter((x) => x.slug !== d.slug).map((x) => (
+                <li key={x.slug}>
+                  <Link to="/documents/$document" params={{ document: x.slug }} className={LINK}>
+                    {x.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
             <p className="mt-6 text-xs text-muted-foreground">
               Sources:{" "}
               {d.sources.map((s, i) => (

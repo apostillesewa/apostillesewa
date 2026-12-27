@@ -28,7 +28,7 @@ There is no single European process. Read your university's admission letter fir
 | [Italy](/destinations/italy) | Italian translation and legalization, or a Declaration of Value if the institution asks |
 | [Germany](/destinations/germany) | No legalization. Follow your university or uni-assist checklist |
 | [Slovakia](/destinations/slovakia) | Superlegalization in New Delhi first, then official translation |
-| [Lithuania](/destinations/lithuania) | Lithuanian Embassy legalization in New Delhi |
+| [Lithuania](/destinations/lithuania) | Nepal Embassy in Berlin, then Lithuanian legalisation |
 | [Latvia](/destinations/latvia) | Legalization by a Latvian mission or the Latvian Foreign Ministry |
 
 Each country page links the source we used. For other countries, [find yours here](/destinations).
