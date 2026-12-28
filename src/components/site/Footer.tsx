@@ -61,6 +61,7 @@ export function Footer() {
               { label: "Attest From Abroad", to: "/services/attestation-from-abroad" },
               { label: "Get Documents From Nepal", to: "/nrn-desk/documents-records" },
               { label: "Track Your Documents", to: "/track" },
+              { label: "Company & Accounting", to: "/company-registration-accounting" },
               { label: "MEA Apostille (India)", to: "/services/mea-apostille-india" },
               { label: "Commercial Documents", to: "/services/commercial-document-legalization" },
               { label: "Degree Equivalence", to: "/services/degree-equivalence" },

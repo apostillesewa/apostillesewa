@@ -22,6 +22,7 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as FeesRouteImport } from './routes/fees'
 import { Route as DocumentSafetyRouteImport } from './routes/document-safety'
 import { Route as ContactUsRouteImport } from './routes/contact-us'
+import { Route as CompanyRegistrationAccountingRouteImport } from './routes/company-registration-accounting'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
@@ -107,6 +108,12 @@ const ContactUsRoute = ContactUsRouteImport.update({
   path: '/contact-us',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CompanyRegistrationAccountingRoute =
+  CompanyRegistrationAccountingRouteImport.update({
+    id: '/company-registration-accounting',
+    path: '/company-registration-accounting',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -208,6 +215,7 @@ const DestinationsCountryDocumentRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/company-registration-accounting': typeof CompanyRegistrationAccountingRoute
   '/contact-us': typeof ContactUsRoute
   '/document-safety': typeof DocumentSafetyRoute
   '/fees': typeof FeesRoute
@@ -241,6 +249,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/company-registration-accounting': typeof CompanyRegistrationAccountingRoute
   '/contact-us': typeof ContactUsRoute
   '/document-safety': typeof DocumentSafetyRoute
   '/fees': typeof FeesRoute
@@ -276,6 +285,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/about': typeof AboutRoute
+  '/company-registration-accounting': typeof CompanyRegistrationAccountingRoute
   '/contact-us': typeof ContactUsRoute
   '/document-safety': typeof DocumentSafetyRoute
   '/fees': typeof FeesRoute
@@ -311,6 +321,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/company-registration-accounting'
     | '/contact-us'
     | '/document-safety'
     | '/fees'
@@ -344,6 +355,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/company-registration-accounting'
     | '/contact-us'
     | '/document-safety'
     | '/fees'
@@ -378,6 +390,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/about'
+    | '/company-registration-accounting'
     | '/contact-us'
     | '/document-safety'
     | '/fees'
@@ -413,6 +426,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   AboutRoute: typeof AboutRoute
+  CompanyRegistrationAccountingRoute: typeof CompanyRegistrationAccountingRoute
   ContactUsRoute: typeof ContactUsRoute
   DocumentSafetyRoute: typeof DocumentSafetyRoute
   FeesRoute: typeof FeesRoute
@@ -534,6 +548,13 @@ declare module '@tanstack/react-router' {
       path: '/contact-us'
       fullPath: '/contact-us'
       preLoaderRoute: typeof ContactUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/company-registration-accounting': {
+      id: '/company-registration-accounting'
+      path: '/company-registration-accounting'
+      fullPath: '/company-registration-accounting'
+      preLoaderRoute: typeof CompanyRegistrationAccountingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -688,6 +709,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
   AboutRoute: AboutRoute,
+  CompanyRegistrationAccountingRoute: CompanyRegistrationAccountingRoute,
   ContactUsRoute: ContactUsRoute,
   DocumentSafetyRoute: DocumentSafetyRoute,
   FeesRoute: FeesRoute,

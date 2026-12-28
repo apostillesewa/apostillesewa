@@ -314,6 +314,7 @@ export const SERVICES: ServiceContent[] = [
         "Hi Apostille Sewa, we are a company. Destination: ___ Documents: ___ Number of files: ___",
     },
     related: [
+      { label: "Company registration and accounting", to: "/company-registration-accounting" },
       { label: "Company papers for Europe", to: "/documents/commercial-documents" },
       {
         label: "Corporate legalization guide",
