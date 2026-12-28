@@ -976,6 +976,128 @@ def mx_visa_form():
     d.save(MX / "mexico-visa-application-form.docx")
 
 
+AT = DIR.parent / "austria"
+
+
+def at_checklist():
+    d = new_doc("Austrian government information, December 2026. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("Austria family reunification: tick list for Nepali families", 1)
+    fields(d, ["Applicant name", "Passport number", "Sponsor name", "Sponsor\u2019s permit type and expiry date"])
+    d.add_heading("Sponsor (in Austria)", 2)
+    for item in ["Residence permit that allows family members, and a copy",
+                 "Passport copy",
+                 "Payslips, employment contract or other proof of income",
+                 "Rent and loan amounts written down",
+                 "Rental contract or other proof of accommodation",
+                 "Health insurance for the family"]:
+        checkbox(d.add_paragraph(), "  " + item)
+    d.add_heading("Each applicant (from Nepal)", 2)
+    for item in ["Application form, signed only in front of the official",
+                 "Passport photo 35 x 45 mm, not older than 6 months",
+                 "Valid passport and copies",
+                 "Marriage or birth certificate in English: MOFA, then Austrian Consulate Kathmandu (80 euros a paper)",
+                 "Divorce or death certificate, if it applies",
+                 "Police certificate, legalised (adults; ask about children)",
+                 "German A1 certificate, less than 1 year old, unless an exception applies",
+                 "Application fee: 218 euros"]:
+        checkbox(d.add_paragraph(), "  " + item)
+    fields(d, ["Embassy appointment date"])
+    AT.mkdir(parents=True, exist_ok=True)
+    d.save(AT / "austria-family-reunification-checklist.docx")
+
+
+def at_details():
+    d = new_doc("official application form for residence permits (form B). This is an Apostille Sewa preparation sheet, not the official form")
+    d.add_heading("Austria residence permit: preparation sheet", 1)
+    d.add_paragraph("Numbers follow the official explanation for the Red-White-Red Card plus. One sheet for each applicant.")
+    d.add_heading("A. My data", 2)
+    fields(d, ["8. Surname(s)", "9. First name(s)", "10. Former surnames"])
+    options(d, "11. Sex", ["Male", "Female", "Other / not specified"])
+    fields(d, ["12. Date of birth", "13. Country of birth", "14. Place of birth"])
+    options(d, "15. Marital status", ["Single", "Married", "Divorced", "Widowed"])
+    fields(d, ["16. Nationality", "17. Held since", "18. Former nationality", "19. Held until",
+               "20. Current residence permit, if any", "21. Its expiry date", "22. Health insurance in Austria",
+               "23. Austrian social security number, if any", "24. Current country of residence",
+               "25. Postal code", "26. Street and house number", "27. Town", "28. Planned postal code in Austria",
+               "29. Planned street address in Austria", "30. Planned town in Austria", "31. Phone", "32. E-mail",
+               "33-39. Person who receives letters for you: name, address, phone, e-mail"])
+    d.add_heading("C. Family members", 2)
+    fields(d, ["40-46. Father (only for applicants under 18): name, birth date, nationality, permit",
+               "47-53. Mother (only for applicants under 18): name, birth date, nationality, permit",
+               "54-60. Husband or wife: name, birth date, nationality, permit",
+               "61-65. Children: name, birth date, nationality, Austrian permit yes/no"])
+    d.add_heading("D. Funds and expenses", 2)
+    fields(d, ["66-67. Assets or property and value in euros", "68-69. Source of the money, and is it shared",
+               "70. Type of regular income", "71. Monthly amount in euros", "72. Declaration of liability (yes / no)",
+               "73-74. Regular expenses; monthly rent", "75-76. Loan payments; court-ordered payments",
+               "77-78. Maintenance you pay; other regular payments"])
+    AT.mkdir(parents=True, exist_ok=True)
+    d.save(AT / "austria-application-preparation-sheet.docx")
+
+
+def at_visa_d():
+    d = new_doc("Austrian Visa D application form (Formular D1)")
+    d.add_heading("Application for a visa for a stay exceeding 3 months (Visa D)", 1)
+    d.add_paragraph("Each applicant fills in their own form.")
+    fields(d, ["Surname (family name)", "Surname at birth", "First name(s)", "Date of birth (day-month-year)",
+               "Place of birth", "Country of birth", "Current nationality", "Nationality at birth, if different"])
+    options(d, "Sex", ["Male", "Female", "Other"])
+    options(d, "Marital status", ["Single", "Married", "Separated", "Divorced", "Widowed", "Other"])
+    fields(d, ["Under 18: parent or guardian name, address, nationality"])
+    options(d, "Type of travel document", ["Ordinary", "Diplomatic", "Service", "Official", "Special", "Other"])
+    fields(d, ["Number of travel document", "Date of issue", "Valid until", "Issued by",
+               "Home address and e-mail", "Telephone"])
+    options(d, "Residence in a country other than that of nationality", ["No", "Yes (give permit number and validity)"])
+    fields(d, ["Current occupation", "Employer or school: name, address, telephone", "Purpose(s) of the journey",
+               "Border crossing point"])
+    options(d, "Number of entries requested", ["Single", "Multiple"])
+    fields(d, ["Duration of intended stay (days)"])
+    options(d, "Visas issued in the past three years", ["No", "Yes (give number and dates)"])
+    options(d, "Fingerprints given before for an Austrian national visa", ["No", "Yes (date if known)"])
+    fields(d, ["Entry permit for final destination, where applicable", "Intended date of arrival",
+               "Intended date of departure", "Inviting person(s) or hotel", "Their address and e-mail",
+               "Their telephone", "Inviting company, address and telephone", "Contact person in the company"])
+    options(d, "Costs are covered", ["By the applicant", "By a sponsor (specify)", "Other (specify)"])
+    options(d, "Means of support", ["Cash", "Traveller\u2019s cheques", "Credit card", "Free accommodation",
+                                     "All expenses covered", "Pre-paid accommodation", "Pre-paid transport", "Other"])
+    d.add_paragraph("Read the declaration on page 2 of the official form before you sign.")
+    fields(d, ["Place and date"])
+    signature(d, "Signature (parent or guardian for under 18)")
+    d.save(AT / "austria-visa-d-form.docx")
+
+
+def at_visit_checklist():
+    d = new_doc("Austrian Embassy visa checklist for Nepal, updated August 2026 (family visit items only)")
+    d.add_heading("Austria family visit visa: checklist", 1)
+    d.add_paragraph("For a short visit. It is not the list for a family reunification residence permit.")
+    fields(d, ["Name"])
+    for head, items in (
+        ("Documentation", ["Application form in English or German, signed",
+            "Passport: valid 3 months beyond departure, 2 blank pages, issued within 10 years, no alterations",
+            "One photograph to ICAO standard", "Copy of Nepalese citizenship certificate",
+            "Copies of marriage and birth certificates, if relevant",
+            "Non-Nepalese nationals: proof of legal stay in Nepal"]),
+        ("Trip", ["Round-trip flight reservation", "Proof of accommodation",
+            "Travel medical insurance, at least 30,000 euros, for the whole stay"]),
+        ("Work and money", ["Employer letter, PAN and 6 months of statements, student letter, or pension statement",
+            "Bank statements for the last 6 months, stamped and signed",
+            "Other proof of solvency, such as Lal Purja and tax clearance",
+            "Elektronische Verpflichtungserkl\u00e4rung number, if the host pays"]),
+        ("Children", ["Travelling alone: notarised consent from both parents and passport copies",
+            "With one parent: notarised consent from the other, or proof of sole custody",
+            "ID document proving the parents\u2019 signatures"]),
+        ("Private visit", ["Sponsorship form or written invitation with address, contact and dates",
+            "Host\u2019s ID, passport or residence permit copy", "Proof of the host\u2019s home",
+            "Proof of the host\u2019s means", "Official proof of the family link"]),
+    ):
+        d.add_heading(head, 2)
+        for item in items:
+            checkbox(d.add_paragraph(), "  " + item)
+    fields(d, ["Date"])
+    signature(d, "Signature")
+    d.save(AT / "austria-visit-visa-checklist.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -1005,3 +1127,7 @@ if __name__ == "__main__":
     print("Built:", *sorted(p.name for p in [*DIR.glob("*.docx"), *RO.glob("*.docx")]), sep="\n  ")
     mx_checklist()
     mx_visa_form()
+    at_checklist()
+    at_details()
+    at_visa_d()
+    at_visit_checklist()

@@ -1,7 +1,7 @@
 ---
-title: "Austria Document Legalization Guide: Navigating MoFA and the New Delhi Embassy Route"
+title: "Austria Document Legalization Guide: Navigating MoFA and the Austrian Consulate"
 slug: "austria-document-legalization-red-white-red-card-nepal"
-excerpt: "Moving to Vienna or Salzburg? Learn how to navigate the strict Austrian document legalization chain via MoFA Kathmandu and the Austrian Embassy in New Delhi."
+excerpt: "Moving to Vienna or Salzburg? Learn how to navigate the strict Austrian document legalization chain via MoFA and the Austrian Consulate in Kathmandu."
 cover_image_url: null
 category: "Embassy Updates"
 tags: ["austria visa nepal", "red white red card", "austrian embassy delhi", "mofa attestation nepal", "german translation kathmandu", "work visa austria"]
@@ -14,7 +14,7 @@ Austria has become a premier European destination for highly skilled Nepalese pr
 
 However, entering the Austrian immigration system requires passing through a highly precise administrative protocol. Because Austrian authorities maintain rigorous verification standards for foreign documents, you cannot simply submit standard domestic certifications. 
 
-Logistically, **Austria does not maintain a consular mission in Kathmandu** that processes document legalizations or long-term visas for Nepalese citizens. The **Embassy of Austria in Chanakyapuri, New Delhi, India** holds sole diplomatic jurisdiction over Nepal. Navigating this cross-border legal channel is essential to keep your relocation timeline on track.
+Austria has no full embassy in Nepal. The **Embassy of Austria in New Delhi** covers Nepal and takes residence permit applications, and documents can be legalised at the **Austrian Honorary Consulate in Kathmandu**, by appointment.
 
 ---
 
@@ -28,38 +28,36 @@ Your academic diplomas and transcripts must be verified by the National Examinat
 ### Step 2: Nepal MoFA Attestation (Tripureshwor)
 Once local departments sign off, your documents must be submitted to the Consular Services Department under the Ministry of Foreign Affairs (MoFA) in Tripureshwor, Kathmandu. MoFA checks the localized signatures and applies the official Nepalese government attestation sticker.
 
-### Step 3: Austrian Embassy Legalization (New Delhi)
-With the baseline MoFA sticker secured, your original documents must physically travel to New Delhi. The papers are presented to the Consular Section of the Embassy of Austria, where diplomatic officers verify the Nepalese state seals and apply the final international legalization stamps.
+### Step 3: Austrian Legalization (Kathmandu)
+With the MoFA attestation secured, book an appointment with the Austrian Honorary Consulate in Kathmandu. The fee is 80 euros per document.
 
 ---
 
 ## The Red-White-Red Card Prerequisite
 
-A major roadblock for independent applicants is attempting to secure embassy stamps prematurely. For professional migration, Nepalese applicants are typically evaluated under Austria's points-based immigration system, known as the **Red-White-Red Card (Rot-Weiß-Rot-Karte)**. 
+For professional migration, Nepalese applicants are typically evaluated under Austria's points-based system, the **Red-White-Red Card (Rot-Weiß-Rot-Karte)**. Check the document list for your own category, including its job offer requirement, before you pay for legalization.
 
-The Austrian Embassy will generally not legalize your professional credentials, degrees, or experience certificates unless they are directly tied to an active corporate application or a concrete job offer registered with the **Austrian Public Employment Service (AMS)**. Your paperwork must perfectly align with this official labor registry track before the embassy applies its final consular seals.
+Bringing your family? Read our [Austria family reunification guide](/family-reunification/austria).
 
 ---
 
-## Strict German Language Compliance
+## Language of Your Documents
 
-Austria enforces uncompromising rules regarding language and presentation. Submitting standard, un-certified documents or mismatched translations will result in an immediate administrative rejection. 
-
-Any document originally issued in the Nepali language must be accompanied by a professional, certified translation. To satisfy Austrian ministries, these translations should be rendered into **German** by an authorized, certified translator, complete with official professional registration seals, before the files are presented at the embassy window in New Delhi.
+English documents are accepted. A document that exists only in Nepali needs a certified translation first.
 
 ---
 
 ## How Apostille Sewa Streamlines Your Austrian Processing
 
-Managing a multi-city authentication pipeline and navigating rigid German linguistic requirements between Kathmandu and New Delhi independently is logistically complex, time-consuming, and leaves zero room for error. **Apostille Sewa** takes over the entire operational burden:
+Managing the authentication steps on your own is logistically complex, time-consuming, and leaves zero room for error. **Apostille Sewa** takes over the entire operational burden:
 
 *   **Complete Kathmandu Logistics:** We handle the extensive local legwork—clearing your academic and personal credentials through the necessary local boards, education departments, and MoFA Tripureshwor seamlessly.
 *   **Pre-Submission Compliance Audit:** Our team conducts a rigorous check of your entire file, cross-referencing spelling, dates, names, and translation layouts against your Red-White-Red Card application to eliminate discrepancies.
-*   **Certified Language Coordination:** We ensure your documents are translated accurately through certified translation channels meeting strict Austrian consular standards.
-*   **Secure Transit to New Delhi:** Via a legally binding Power of Attorney (POA), our specialized transit team takes your documents safely to India. We manage the physical submission to the Austrian Embassy, handle the complex consular fee structures, and return your fully legalized, visa-ready portfolio directly to you in Kathmandu.
+*   **Certified Language Coordination:** We arrange translation where your document is not in English.
+*   **Consular Appointment:** We help you prepare the file for legalization at the Austrian Consulate in Kathmandu.
 
 ## Advance Your European Career on Schedule
 
-Don't let cross-border bureaucracy or strict German translation rules delay your professional deployment to Austria. Relying on professional document preparation ensures your files are processed with absolute accuracy, keeping your international transition completely on track.
+Don't let cross-border bureaucracy or translation problems delay your professional deployment to Austria. Relying on professional document preparation ensures your files are processed with absolute accuracy, keeping your international transition completely on track.
 
-**Need your degrees, transcripts, or PCC legalized for an Austria Visa?** Contact Apostille Sewa today to schedule your expert pre-submission review and handle your New Delhi embassy processing seamlessly.
+**Need your degrees, transcripts, or PCC legalized for an Austria Visa?** Contact Apostille Sewa today to schedule your expert pre-submission review and prepare your consulate appointment.

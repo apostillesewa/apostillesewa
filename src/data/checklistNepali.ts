@@ -109,4 +109,10 @@ export const ITEM_NEPALI: Record<string, string> = {
   "Visa form and checklist": "भिसा फारम र चेकलिस्ट",
   "Personal photo": "आफ्नो फोटो",
   "Card collection in New Delhi": "नयाँ दिल्लीमा कार्ड बुझ्ने",
+  "A residence permit that allows family": "परिवार बोलाउन मिल्ने रेसिडेन्स पर्मिट",
+  "Enough income after rent and loans": "भाडा र ऋण कटाएपछि पनि पर्याप्त आम्दानी",
+  "Application form and passport photo": "आवेदन फारम र पासपोर्ट साइजको फोटो",
+  "Valid passport and copies": "मान्य राहदानी र प्रतिलिपि",
+  "German A1 certificate": "जर्मन भाषा A1 प्रमाणपत्र",
+  "Application fee": "आवेदन शुल्क",
 };

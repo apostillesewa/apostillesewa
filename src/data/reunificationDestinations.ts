@@ -16,7 +16,17 @@ export const REGIONS = [
 export type ReunificationRegion = (typeof REGIONS)[number]["id"];
 
 /** Countries with a verified, published family reunification guide. */
-const GUIDE_SLUGS = ["malta", "romania", "portugal", "croatia", "uae", "poland", "slovenia", "mexico"];
+const GUIDE_SLUGS = [
+  "malta",
+  "romania",
+  "portugal",
+  "croatia",
+  "uae",
+  "poland",
+  "slovenia",
+  "mexico",
+  "austria",
+];
 
 /** Shown on every destination without a guide. */
 export const INTAKE_STATUS = "Legalization & Intake Available / Rules Updating";

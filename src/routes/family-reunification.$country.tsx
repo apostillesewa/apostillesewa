@@ -8,6 +8,7 @@ import { WhatsAppButton } from "@/components/site/Shared";
 import { Flag } from "@/components/site/Flag";
 import { MaltaGuide } from "@/components/site/reunification/MaltaGuide";
 import { MexicoGuide } from "@/components/site/reunification/MexicoGuide";
+import { AustriaGuide } from "@/components/site/reunification/AustriaGuide";
 import { CroatiaGuide } from "@/components/site/reunification/CroatiaGuide";
 import { UaeGuide } from "@/components/site/reunification/UaeGuide";
 import { PolandGuide } from "@/components/site/reunification/PolandGuide";
@@ -103,6 +104,8 @@ function DestinationPage() {
           <PolandGuide />
         ) : d.slug === "uae" ? (
           <UaeGuide />
+        ) : d.slug === "austria" ? (
+          <AustriaGuide />
         ) : d.slug === "croatia" ? (
           <CroatiaGuide />
         ) : d.slug === "portugal" ? (

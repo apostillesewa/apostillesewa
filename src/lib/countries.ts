@@ -1,6 +1,12 @@
 import type { CountryCode } from "@/components/site/Flag";
 
-export type Region = "Gulf" | "Schengen" | "EU (non-Schengen)" | "Non-EU" | "Asia and Pacific" | "Latin America";
+export type Region =
+  | "Gulf"
+  | "Schengen"
+  | "EU (non-Schengen)"
+  | "Non-EU"
+  | "Asia and Pacific"
+  | "Latin America";
 
 export type RouteStep = { step: string; detail: string };
 
@@ -295,18 +301,19 @@ export const COUNTRIES: Country[] = [
     name: "Austria",
     region: "Schengen",
     keywords: ["austria"],
-    note: "Degrees and other documents for Austrian study and residence permits, legalized through the Austrian Embassy in New Delhi.",
+    note: "Degrees and other documents for Austrian study and residence permits, legalized at the Austrian Honorary Consulate in Kathmandu.",
     steps: [
       PREPARE,
       MOFA,
       {
-        step: "Book an embassy appointment",
-        detail: "One appointment per applicant at the Austrian Embassy in New Delhi.",
+        step: "Book an appointment",
+        detail:
+          "One appointment per applicant. Documents are legalized by appointment at the Austrian Honorary Consulate in Kathmandu.",
       },
       {
-        step: "Legalization and German translation",
+        step: "Legalization and translation",
         detail:
-          "For study permits, all documents must be legalized, and documents not in German need a certified German translation.",
+          "Documents must be legalized. English documents are accepted; other languages need a certified translation.",
       },
     ],
     source: {
