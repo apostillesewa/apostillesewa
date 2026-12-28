@@ -12,6 +12,7 @@ import { UaeGuide } from "@/components/site/reunification/UaeGuide";
 import { PolandGuide } from "@/components/site/reunification/PolandGuide";
 import { SloveniaGuide } from "@/components/site/reunification/SloveniaGuide";
 import { PortugalGuide } from "@/components/site/reunification/PortugalGuide";
+import { NepaliSummary } from "@/components/site/reunification/NepaliSummary";
 import { RomaniaGuide } from "@/components/site/reunification/RomaniaGuide";
 import { StatusBadge, Stepper } from "@/components/site/reunification/Parts";
 import { getDestination, HUB_PATH } from "@/data/reunificationDestinations";
@@ -88,6 +89,8 @@ function DestinationPage() {
             </div>
           </div>
         </section>
+
+        <NepaliSummary slug={d.slug} />
 
         {d.slug === "malta" ? (
           <MaltaGuide />
