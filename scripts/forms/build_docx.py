@@ -1371,6 +1371,48 @@ def dk_remarriage():
         "denmark-divorce-remarriage-checklist.docx")
 
 
+EE = DIR.parent / "estonia"
+
+
+def ee_checklist():
+    d = new_doc("Estonian Police and Border Guard Board information, December 2026. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("Estonia spouse residence permit: tick list for Nepali families", 1)
+    fields(d, ["Applicant name", "Passport number", "Sponsor name", "Sponsor\u2019s citizenship or permit and date"])
+    for head, items in (
+        ("Check first", [
+            "Sponsor is an Estonian citizen or holds a residence permit",
+            "If a student (not doctoral): 2 years lived in Estonia on a permit",
+            "Sponsor does not hold only a short-term employment permit"]),
+        ("Nepal papers", [
+            "Marriage certificate, attested by MOFA and legalised",
+            "Police certificate (14 and over), issued within 6 months",
+            "Police certificate from each other country lived in 3 months or more in the last 3 years",
+            "Translations into Estonian or English"]),
+        ("Forms", [
+            "Application for temporary residence permit",
+            "Close relatives and family members",
+            "Biographical data",
+            "Additional form 1, only if you served in the military or security services",
+            "Spouse invitation from the sponsor"]),
+        ("Appointment in New Delhi", [
+            "Booked online in the applicant\u2019s own name",
+            "Passport and copy",
+            "Digital photo",
+            "Proof of income for the last 6 months",
+            "Health insurance",
+            "State fee proof",
+            "Fingerprints given"]),
+        ("After arrival", [
+            "Residence registered within one month"]),
+    ):
+        d.add_heading(head, 2)
+        for item in items:
+            checkbox(d.add_paragraph(), "  " + item)
+    fields(d, ["Appointment date", "Date application submitted"])
+    EE.mkdir(parents=True, exist_ok=True)
+    d.save(EE / "estonia-spouse-residence-permit-checklist.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -1412,3 +1454,4 @@ if __name__ == "__main__":
     cz_visa()
     dk_checklist()
     dk_remarriage()
+    ee_checklist()

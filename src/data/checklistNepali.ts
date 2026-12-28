@@ -151,4 +151,12 @@ export const ITEM_NEPALI: Record<string, string> = {
   "Proof of your integration points": "Integration सर्तको प्रमाण",
   "One earlier visit to Denmark": "पहिले एक पटक डेनमार्क गएको",
   Biometrics: "बायोमेट्रिक (फोटो र औंठाछाप)",
+  "Estonian citizen or residence permit holder": "एस्टोनियन नागरिक वा residence permit भएको",
+  "Two years first, if a student": "विद्यार्थी भए पहिले २ वर्ष बसेको",
+  "Permanent legal income": "स्थायी कानूनी आम्दानी",
+  "Registered home in Estonia": "एस्टोनियामा दर्ता भएको बसोबास",
+  "Spouse invitation form": "श्रीमान्/श्रीमतीको निमन्त्रणा फारम",
+  "Residence permit application": "Residence permit निवेदन",
+  "Passport and photo": "राहदानी र फोटो",
+  "State fee": "सरकारी शुल्क",
 };
