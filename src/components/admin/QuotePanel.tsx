@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { LogoMark } from "@/components/site/Logo";
 import { getSignature, saveSignature } from "@/lib/signature.functions";
+import { deleteQuote, listQuotes, saveQuote, type SavedQuote } from "@/lib/quotes.functions";
 import { EMAIL, PHONE_DISPLAY, SITE_URL } from "@/lib/contact";
 import { REGISTRATION } from "@/lib/company";
 import { formatOrderDate } from "@/lib/orders";
@@ -25,23 +26,34 @@ async function toSmallPng(file: File) {
   return canvas.toDataURL("image/png");
 }
 
+const BLANK_FORM = {
+  customer: "",
+  phone: "",
+  country: "",
+  document: "",
+  time: "",
+  days: "",
+  note: "",
+};
+const BLANK_ROWS = [
+  { item: "Government and embassy fees", amount: "" },
+  { item: "Translation", amount: "" },
+  { item: "Our service fee", amount: "" },
+];
+
 const rupees = (n: number) => `NPR ${n.toLocaleString("en-IN")}`;
 
 export function QuotePanel({ draft }: { draft?: OrderDraft }) {
   const [form, setForm] = useState({
+    ...BLANK_FORM,
     customer: draft?.customer ?? "",
     phone: draft?.phone ?? "",
     country: draft?.country ?? "",
     document: draft?.document ?? "",
-    time: "",
-    days: "",
-    note: "",
   });
-  const [rows, setRows] = useState([
-    { item: "Government and embassy fees", amount: "" },
-    { item: "Translation", amount: "" },
-    { item: "Our service fee", amount: "" },
-  ]);
+  const [rows, setRows] = useState(BLANK_ROWS);
+  const [current, setCurrent] = useState<SavedQuote>();
+  const [search, setSearch] = useState("");
   const [message, setMessage] = useState("");
   const [signed, setSigned] = useState(true);
   const sheet = useRef<HTMLDivElement>(null);
@@ -61,12 +73,62 @@ export function QuotePanel({ draft }: { draft?: OrderDraft }) {
     }
   };
 
+  const fetchQuotes = useServerFn(listQuotes);
+  const storeQuote = useServerFn(saveQuote);
+  const removeQuote = useServerFn(deleteQuote);
+  const quotes = useQuery({ queryKey: ["admin-quotes"], queryFn: () => fetchQuotes() });
+  const unsaved =
+    !current || JSON.stringify([form, rows]) !== JSON.stringify([current.form, current.rows]);
+
+  // Update the list from the saved record: storage can take a minute to list it.
+  const keep = (change: (list: SavedQuote[]) => SavedQuote[]) =>
+    qc.setQueryData<SavedQuote[]>(["admin-quotes"], (list = []) => change(list));
+
+  const save = async () => {
+    setMessage("Saving…");
+    try {
+      const saved = await storeQuote({ data: { number: current?.number, form, rows } });
+      setCurrent(saved);
+      setForm(saved.form);
+      setRows(saved.rows);
+      keep((list) => [saved, ...list.filter((q) => q.number !== saved.number)]);
+      setMessage(`Saved as ${saved.number}`);
+    } catch (e) {
+      setMessage(e instanceof Error ? e.message : "Could not save the quote.");
+    }
+  };
+
+  const open = (q?: SavedQuote) => {
+    setCurrent(q);
+    setForm(q?.form ?? BLANK_FORM);
+    setRows(q?.rows ?? BLANK_ROWS);
+    setMessage("");
+  };
+
+  const remove = async (number: string) => {
+    if (!confirm(`Delete quote ${number}?`)) return;
+    try {
+      await removeQuote({ data: { number } });
+      keep((list) => list.filter((q) => q.number !== number));
+      if (current?.number === number) open();
+    } catch (e) {
+      setMessage(e instanceof Error ? e.message : "Could not delete the quote.");
+    }
+  };
+
+  const shown = (quotes.data ?? []).filter((q) =>
+    `${q.number} ${q.form.customer} ${q.form.country} ${q.form.document}`
+      .toLowerCase()
+      .includes(search.toLowerCase()),
+  );
+
   const lines = rows.filter((r) => r.item.trim() && r.amount !== "");
   const total = lines.reduce((sum, r) => sum + Number(r.amount), 0);
   const ready = Boolean(form.country.trim() && form.document.trim() && lines.length);
   const quote = [
     "Apostille Sewa: quote",
-    `Date: ${formatOrderDate(new Date().toISOString())}`,
+    current ? `Quote no. ${current.number}` : null,
+    `Date: ${formatOrderDate(current?.createdAt ?? new Date().toISOString())}`,
     form.customer ? `For: ${form.customer}` : null,
     `Destination: ${form.country}`,
     `Document: ${form.document}`,
@@ -130,7 +192,14 @@ export function QuotePanel({ draft }: { draft?: OrderDraft }) {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="space-y-3 rounded-xl border border-border bg-card p-5">
-        <h2 className="text-lg font-bold text-foreground">New quote</h2>
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-lg font-bold text-foreground">
+            {current ? `Quote ${current.number}` : "New quote"}
+          </h2>
+          <button className={button} onClick={() => open()}>
+            Start a blank quote
+          </button>
+        </div>
         <div className="grid gap-3 sm:grid-cols-2">
           {field("customer", "Customer name")}
           {field("phone", "Customer WhatsApp")}
@@ -260,6 +329,9 @@ export function QuotePanel({ draft }: { draft?: OrderDraft }) {
               >
                 Send on WhatsApp
               </a>
+              <button className={button} onClick={save} disabled={!unsaved}>
+                {current ? (unsaved ? "Save changes" : "Saved") : "Save quote"}
+              </button>
               <button className={button} onClick={copy}>
                 Copy
               </button>
@@ -272,6 +344,46 @@ export function QuotePanel({ draft }: { draft?: OrderDraft }) {
             </div>
           </>
         )}
+      </div>
+
+      <div className="rounded-xl border border-border bg-card p-5 lg:col-span-2">
+        <h2 className="text-lg font-bold text-foreground">Saved quotes</h2>
+        <input
+          className={`${input} mt-3`}
+          aria-label="Search saved quotes"
+          placeholder="Search by number, customer, country or document"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+        {quotes.isLoading && <p className="mt-3 text-sm text-muted-foreground">Loading…</p>}
+        {quotes.error && <p className="mt-3 text-sm text-destructive">{quotes.error.message}</p>}
+        {quotes.data && !shown.length && (
+          <p className="mt-3 text-sm text-muted-foreground">No saved quotes found.</p>
+        )}
+        <ul className="mt-2 divide-y divide-border">
+          {shown.map((q) => (
+            <li key={q.number} className="flex flex-wrap items-center justify-between gap-2 py-3">
+              <p className="text-sm text-foreground">
+                <span className="font-bold">{q.number}</span> ·{" "}
+                {q.form.customer || "No customer name"}
+                <span className="block text-xs text-muted-foreground">
+                  {q.form.document} · {q.form.country} · {formatOrderDate(q.createdAt)} ·{" "}
+                  {rupees(
+                    q.rows.reduce((sum, r) => sum + (r.item.trim() ? Number(r.amount) : 0), 0),
+                  )}
+                </span>
+              </p>
+              <span className="flex gap-2">
+                <button className={button} onClick={() => open(q)}>
+                  Open
+                </button>
+                <button className={`${button} text-destructive`} onClick={() => remove(q.number)}>
+                  Delete
+                </button>
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
