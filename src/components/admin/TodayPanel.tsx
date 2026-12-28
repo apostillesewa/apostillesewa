@@ -7,6 +7,7 @@ import { listOrders } from "@/lib/orders.functions";
 import { statusLabel, type Order } from "@/lib/orders";
 import { whatsappDigits } from "@/lib/review-request";
 import { BackupSection } from "./BackupSection";
+import { personFrom, ToolButtons, type OpenTool } from "./ToolButtons";
 
 const button = "rounded-lg border border-border px-3 py-2 text-xs font-semibold hover:bg-muted";
 const npr = (n: number) => `NPR ${n.toLocaleString("en-IN")}`;
@@ -21,7 +22,13 @@ function ago(iso: string) {
   return days <= 0 ? "today" : days === 1 ? "yesterday" : `${days} days ago`;
 }
 
-export function TodayPanel({ onOpenOrder }: { onOpenOrder: (ref: string) => void }) {
+export function TodayPanel({
+  onOpenOrder,
+  onOpenTool,
+}: {
+  onOpenOrder: (ref: string) => void;
+  onOpenTool: OpenTool;
+}) {
   const fetchInquiries = useServerFn(listInquiries);
   const fetchOrders = useServerFn(listOrders);
   const setStatus = useServerFn(updateInquiryStatus);
@@ -103,6 +110,7 @@ export function TodayPanel({ onOpenOrder }: { onOpenOrder: (ref: string) => void
                     Email
                   </a>
                 )}
+                <ToolButtons className={button} onOpen={onOpenTool} person={personFrom(r)} />
                 <button
                   type="button"
                   className="rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground disabled:opacity-60"

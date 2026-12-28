@@ -8,6 +8,7 @@ import {
   saveRepresentative,
   type Representative,
 } from "@/lib/representatives.functions";
+import type { Person } from "./ToolButtons";
 import { printAuthorityLetter, printDocumentReceipt, type LetterDetails } from "./letters";
 
 const input = "w-full rounded-lg border border-input bg-background px-3 py-2 text-sm";
@@ -31,7 +32,7 @@ const EMPTY = {
 };
 const NO_REP: Representative = { name: "", idType: "Citizenship certificate", idNumber: "" };
 
-export function LettersPanel() {
+export function LettersPanel({ person }: { person?: Person }) {
   const fetchReps = useServerFn(listRepresentatives);
   const saveRep = useServerFn(saveRepresentative);
   const removeRep = useServerFn(deleteRepresentative);
@@ -44,7 +45,12 @@ export function LettersPanel() {
     onSuccess: put,
   });
 
-  const [form, setForm] = useState(EMPTY);
+  const [form, setForm] = useState({
+    ...EMPTY,
+    customer: person?.customer ?? "",
+    phone: person?.phone ?? "",
+    documents: person?.document ?? "",
+  });
   const [offices, setOffices] = useState(OFFICES);
   const [rep, setRep] = useState(NO_REP);
   const [message, setMessage] = useState("");

@@ -16,6 +16,7 @@ import { LogoMark } from "@/components/site/Logo";
 import { QuotePanel } from "@/components/admin/QuotePanel";
 import { OrdersPanel, type OrderDraft } from "@/components/admin/OrdersPanel";
 import { TodayPanel } from "@/components/admin/TodayPanel";
+import { personFrom, ToolButtons, type OpenTool, type Person } from "@/components/admin/ToolButtons";
 import { LettersPanel } from "@/components/admin/LettersPanel";
 import { ChecklistPanel } from "@/components/admin/ChecklistPanel";
 
@@ -29,6 +30,11 @@ type Tab = "today" | "letters" | "checklist" | "posts" | "orders" | "quote" | "i
 function AdminDashboard() {
   const [tab, setTab] = useState<Tab>("today");
   const [orderRef, setOrderRef] = useState("");
+  const [person, setPerson] = useState<Person>();
+  const openTool: OpenTool = (tool, next) => {
+    setPerson(next);
+    setTab(tool);
+  };
   const [draft, setDraft] = useState<OrderDraft>();
   const fetchRoles = useServerFn(getMyRoles);
   const {
@@ -92,8 +98,8 @@ function AdminDashboard() {
           <TabButton active={tab === "posts"} onClick={() => setTab("posts")} icon={FileText} label="Blog posts" />
           {isAdmin && <TabButton active={tab === "orders"} onClick={() => { setOrderRef(""); setTab("orders"); }} icon={Truck} label="Orders" />}
           {isAdmin && <TabButton active={tab === "quote"} onClick={() => setTab("quote")} icon={ReceiptText} label="Quote" />}
-          {isAdmin && <TabButton active={tab === "checklist"} onClick={() => setTab("checklist")} icon={ClipboardList} label="Checklist" />}
-          {isAdmin && <TabButton active={tab === "letters"} onClick={() => setTab("letters")} icon={FileSignature} label="Letters" />}
+          {isAdmin && <TabButton active={tab === "checklist"} onClick={() => { setPerson(undefined); setTab("checklist"); }} icon={ClipboardList} label="Checklist" />}
+          {isAdmin && <TabButton active={tab === "letters"} onClick={() => { setPerson(undefined); setTab("letters"); }} icon={FileSignature} label="Letters" />}
           {isAdmin && <TabButton active={tab === "inquiries"} onClick={() => setTab("inquiries")} icon={Inbox} label="Inquiries" />}
           {isAdmin && <TabButton active={tab === "newsletter"} onClick={() => setTab("newsletter")} icon={Mail} label="Newsletter" />}
         </nav>
@@ -101,15 +107,16 @@ function AdminDashboard() {
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         {tab === "today" && isAdmin && <TodayPanel
+          onOpenTool={openTool}
           onOpenOrder={(ref) => {
             setOrderRef(ref);
             setTab("orders");
           }}
         />}
         {tab === "posts" && <PostsPanel />}
-        {tab === "letters" && isAdmin && <LettersPanel />}
-        {tab === "checklist" && isAdmin && <ChecklistPanel />}
-        {tab === "orders" && isAdmin && <OrdersPanel initialSearch={orderRef} draft={draft} onCreated={() => setDraft(undefined)} />}
+        {tab === "letters" && isAdmin && <LettersPanel person={person} />}
+        {tab === "checklist" && isAdmin && <ChecklistPanel person={person} />}
+        {tab === "orders" && isAdmin && <OrdersPanel onOpenTool={openTool} initialSearch={orderRef} draft={draft} onCreated={() => setDraft(undefined)} />}
         {tab === "quote" && isAdmin && <QuotePanel
           draft={draft}
           onCreateOrder={(d) => {
@@ -118,6 +125,7 @@ function AdminDashboard() {
           }}
         />}
         {tab === "inquiries" && isAdmin && <InquiriesPanel
+          onOpenTool={openTool}
           onMakeQuote={(d) => {
             setDraft(d);
             setTab("quote");
@@ -507,7 +515,9 @@ function slugify(s: string) {
 function InquiriesPanel({
   onCreateOrder,
   onMakeQuote,
+  onOpenTool,
 }: {
+  onOpenTool: OpenTool;
   onCreateOrder: (draft: OrderDraft) => void;
   onMakeQuote: (draft: OrderDraft) => void;
 }) {
@@ -585,21 +595,16 @@ function InquiriesPanel({
                         key={label}
                         type="button"
                         className="mt-2 block text-xs font-semibold text-primary hover:underline"
-                        onClick={() =>
-                          open({
-                            customer: i.name,
-                            phone: i.phone ?? "",
-                            country: i.country ?? "",
-                            // Country-page quote requests end with "Document: ...".
-                            document: (i.message?.match(/Document: (.+)$/)?.[1] ?? "")
-                              .replace("To be confirmed", "")
-                              .slice(0, 60),
-                          })
-                        }
+                        onClick={() => open(personFrom(i))}
                       >
                         {label}
                       </button>
                     ))}
+                    <ToolButtons
+                      className="mt-2 block text-xs font-semibold text-primary hover:underline"
+                      onOpen={onOpenTool}
+                      person={personFrom(i)}
+                    />
                     {i.status === "closed" && i.phone && reviewRequestUrl(i.phone) && (
                       <a href={reviewRequestUrl(i.phone)!} target="_blank" rel="noreferrer"
                         className="mt-2 block text-xs font-semibold text-primary hover:underline">

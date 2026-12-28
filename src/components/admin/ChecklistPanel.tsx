@@ -12,6 +12,7 @@ import * as slovenia from "@/data/reunificationSlovenia";
 import * as uae from "@/data/reunificationUae";
 import { PHONE_DISPLAY, SITE_URL } from "@/lib/contact";
 import { whatsappDigits } from "@/lib/review-request";
+import type { Person } from "./ToolButtons";
 
 const input = "w-full rounded-lg border border-input bg-background px-3 py-2 text-sm";
 const button = "rounded-lg border border-border px-3 py-2 text-xs font-semibold hover:bg-muted";
@@ -73,6 +74,23 @@ const COUNTRIES = [
   ...new Map(DOCUMENT_PAGES.flatMap((d) => d.countries).map((c) => [c.slug, c.name])),
 ].sort((a, b) => a[1].localeCompare(b[1]));
 
+/** Picks the matching choices from free text on a request or order. */
+const KEYWORDS: [string, RegExp][] = [
+  ["police-clearance-certificate", /police|pcc/i],
+  ["marriage-and-divorce-certificate", /marriage|divorce/i],
+  ["birth-certificate", /birth/i],
+  ["education-certificates", /degree|diploma|school|academic|education|transcript/i],
+  ["power-of-attorney-and-affidavit", /attorney|affidavit/i],
+  ["commercial-documents", /company|commercial/i],
+];
+
+function countrySlug(name: string) {
+  const wanted = name.trim().toLowerCase();
+  return (
+    COUNTRIES.find(([slug, label]) => slug === wanted || label.toLowerCase() === wanted)?.[0] ?? ""
+  );
+}
+
 type Options = {
   kind: "attest" | "visa";
   customer: string;
@@ -131,19 +149,21 @@ function compose(o: Options) {
   return lines.join("\n");
 }
 
-export function ChecklistPanel() {
+export function ChecklistPanel({ person }: { person?: Person }) {
   const [options, setOptions] = useState<Options>({
     kind: "attest",
-    customer: "",
-    country: "",
-    documents: [],
+    customer: person?.customer ?? "",
+    country: countrySlug(person?.country ?? ""),
+    documents: KEYWORDS.filter(([, words]) => words.test(person?.document ?? "")).map(
+      ([slug]) => slug,
+    ),
     visaIndex: -1,
     sponsor: false,
     applicant: true,
     nepali: true,
     details: true,
   });
-  const [phone, setPhone] = useState("");
+  const [phone, setPhone] = useState(person?.phone ?? "");
   // Staff edits are kept until a choice above changes.
   const [edited, setEdited] = useState<string | null>(null);
   const [status, setStatus] = useState("");

@@ -6,6 +6,7 @@ import { ORDER_STATUSES, formatOrderDate, type Order, type OrderStatus } from "@
 import { SITE_URL } from "@/lib/contact";
 import { whatsappDigits } from "@/lib/review-request";
 import { printReceipt } from "./receipt";
+import { ToolButtons, type OpenTool } from "./ToolButtons";
 
 const input = "w-full rounded-lg border border-input bg-background px-3 py-2 text-sm";
 const button = "rounded-lg border border-border px-3 py-2 text-xs font-semibold hover:bg-muted";
@@ -34,10 +35,12 @@ export function OrdersPanel({
   draft,
   initialSearch = "",
   onCreated,
+  onOpenTool,
 }: {
   draft?: OrderDraft;
   initialSearch?: string;
   onCreated?: () => void;
+  onOpenTool: OpenTool;
 }) {
   const fetchAll = useServerFn(listOrders);
   const save = useServerFn(saveOrder);
@@ -125,6 +128,7 @@ export function OrdersPanel({
           <OrderRow
             key={o.ref}
             order={o}
+            onOpenTool={onOpenTool}
             onSave={async (next) => put(await save({ data: next }))}
             onDelete={async () => {
               await remove({ data: { ref: o.ref } });
@@ -143,8 +147,10 @@ function OrderRow({
   order,
   onSave,
   onDelete,
+  onOpenTool,
 }: {
   order: Order;
+  onOpenTool: OpenTool;
   onSave: (next: Order) => Promise<void>;
   onDelete: () => Promise<void>;
 }) {
@@ -266,6 +272,16 @@ function OrderRow({
         >
           Send on WhatsApp
         </a>
+        <ToolButtons
+          className={button}
+          onOpen={onOpenTool}
+          person={{
+            customer: order.customer,
+            phone: order.phone ?? "",
+            country: order.country,
+            document: order.document,
+          }}
+        />
         <button
           className={`${button} text-destructive`}
           onClick={() => {
