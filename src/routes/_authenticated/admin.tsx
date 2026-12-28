@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import {
-  Loader2, LogOut, FileText, Inbox, Mail, Plus, Pencil, Trash2, ExternalLink, Eye, ShieldCheck, Truck,
+  Loader2, LogOut, FileText, Inbox, Mail, Plus, Pencil, Trash2, ExternalLink, Eye, ShieldCheck, Truck, ReceiptText,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { getMyRoles } from "@/lib/auth.functions";
@@ -14,18 +14,20 @@ import { listInquiries, updateInquiryStatus } from "@/lib/inquiries.functions";
 import { listSubscribers } from "@/lib/newsletter.functions";
 import { reviewRequestUrl } from "@/lib/review-request";
 import { LogoMark } from "@/components/site/Logo";
-import { OrdersPanel } from "@/components/admin/OrdersPanel";
+import { QuotePanel } from "@/components/admin/QuotePanel";
+import { OrdersPanel, type OrderDraft } from "@/components/admin/OrdersPanel";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({ meta: [{ title: "Admin — Apostille Sewa" }, { name: "robots", content: "noindex,nofollow" }] }),
   component: AdminDashboard,
 });
 
-type Tab = "posts" | "orders" | "inquiries" | "newsletter";
+type Tab = "posts" | "orders" | "quote" | "inquiries" | "newsletter";
 
 function AdminDashboard() {
   const navigate = useNavigate();
   const [tab, setTab] = useState<Tab>("posts");
+  const [draft, setDraft] = useState<OrderDraft>();
   const fetchRoles = useServerFn(getMyRoles);
   const {
     data: rolesInfo,
@@ -86,6 +88,7 @@ function AdminDashboard() {
         <nav className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-2 sm:px-4">
           <TabButton active={tab === "posts"} onClick={() => setTab("posts")} icon={FileText} label="Blog posts" />
           {isAdmin && <TabButton active={tab === "orders"} onClick={() => setTab("orders")} icon={Truck} label="Orders" />}
+          {isAdmin && <TabButton active={tab === "quote"} onClick={() => setTab("quote")} icon={ReceiptText} label="Quote" />}
           {isAdmin && <TabButton active={tab === "inquiries"} onClick={() => setTab("inquiries")} icon={Inbox} label="Inquiries" />}
           {isAdmin && <TabButton active={tab === "newsletter"} onClick={() => setTab("newsletter")} icon={Mail} label="Newsletter" />}
         </nav>
@@ -93,8 +96,18 @@ function AdminDashboard() {
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         {tab === "posts" && <PostsPanel />}
-        {tab === "orders" && isAdmin && <OrdersPanel />}
-        {tab === "inquiries" && isAdmin && <InquiriesPanel />}
+        {tab === "orders" && isAdmin && <OrdersPanel draft={draft} onCreated={() => setDraft(undefined)} />}
+        {tab === "quote" && isAdmin && <QuotePanel draft={draft} />}
+        {tab === "inquiries" && isAdmin && <InquiriesPanel
+          onMakeQuote={(d) => {
+            setDraft(d);
+            setTab("quote");
+          }}
+          onCreateOrder={(d) => {
+            setDraft(d);
+            setTab("orders");
+          }}
+        />}
         {tab === "newsletter" && isAdmin && <NewsletterPanel />}
       </main>
     </div>
@@ -449,7 +462,13 @@ function slugify(s: string) {
 }
 
 // ============ INQUIRIES ============
-function InquiriesPanel() {
+function InquiriesPanel({
+  onCreateOrder,
+  onMakeQuote,
+}: {
+  onCreateOrder: (draft: OrderDraft) => void;
+  onMakeQuote: (draft: OrderDraft) => void;
+}) {
   const fetchAll = useServerFn(listInquiries);
   const setStatus = useServerFn(updateInquiryStatus);
   const qc = useQueryClient();
@@ -497,6 +516,29 @@ function InquiriesPanel() {
                       <option value="in_progress">In progress</option>
                       <option value="closed">Closed</option>
                     </select>
+                    {[
+                      ["Make quote", onMakeQuote] as const,
+                      ["Create order", onCreateOrder] as const,
+                    ].map(([label, open]) => (
+                      <button
+                        key={label}
+                        type="button"
+                        className="mt-2 block text-xs font-semibold text-primary hover:underline"
+                        onClick={() =>
+                          open({
+                            customer: i.name,
+                            phone: i.phone ?? "",
+                            country: i.country ?? "",
+                            // Country-page quote requests end with "Document: ...".
+                            document: (i.message?.match(/Document: (.+)$/)?.[1] ?? "")
+                              .replace("To be confirmed", "")
+                              .slice(0, 60),
+                          })
+                        }
+                      >
+                        {label}
+                      </button>
+                    ))}
                     {i.status === "closed" && i.phone && reviewRequestUrl(i.phone) && (
                       <a href={reviewRequestUrl(i.phone)!} target="_blank" rel="noreferrer"
                         className="mt-2 block text-xs font-semibold text-primary hover:underline">
