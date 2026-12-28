@@ -82,6 +82,27 @@ function PageLinks({ title, pages }: { title: string; pages: ApostillePage[] }) 
   );
 }
 
+function UrgentNote() {
+  return (
+    <section className="rounded-xl border border-border bg-card p-4">
+      <h2 className="text-lg font-bold text-foreground">Need it urgently?</h2>
+      <p className="mt-1 text-sm text-muted-foreground">
+        The FCDO keeps its urgent and next-day services for registered businesses. Ask us on
+        WhatsApp whether one can be arranged for your document through a registered partner. It is
+        not available for every document or date, and we confirm the cost and time before you pay.
+      </p>
+      <div className="mt-3">
+        <WhatsAppButton
+          message="Hi Apostille Sewa, I need an urgent UK apostille. Document: ___ Date needed: ___ Destination country: ___"
+          page="apostille:uk-urgent"
+          service="document-legalization"
+          label="Ask about urgent service on WhatsApp"
+        />
+      </div>
+    </section>
+  );
+}
+
 const list = (region: Region, kind: ApostillePage["kind"]) =>
   APOSTILLE_PAGES.filter((p) => p.region === region && p.kind === kind);
 
@@ -115,6 +136,7 @@ export function ApostilleView({ page }: { page: ApostillePage }) {
           ))}
         </dl>
       </section>
+      {page.region === "uk" && <UrgentNote />}
       <section>
         <h2 className={H2}>How it works</h2>
         <Stepper steps={page.steps} />
@@ -196,6 +218,7 @@ export function ApostilleHubView({ region }: { region: Region }) {
           </ul>
         </section>
       )}
+      {region === "uk" && <UrgentNote />}
       <section>
         <h2 className={H2}>How it works</h2>
         <Stepper steps={WORKFLOW(region.toUpperCase())} />
