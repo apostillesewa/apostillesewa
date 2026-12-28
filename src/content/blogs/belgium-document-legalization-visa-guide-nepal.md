@@ -53,11 +53,11 @@ Belgium utilizes a unified immigration framework known as the **Single Permit (P
 
 ---
 
-## Strict Language and Certified Translation Rules
+## Language and Translation
 
-Maltese, French, German, and Dutch administrative bodies are strict about language compliance. Belgium will immediately reject files that are not presented in an official language. 
+The [Belgian Embassy's page for Nepal](https://india.diplomatie.belgium.be/en/travel-belgium/visa-belgium/visa-belgium-if-you-live-nepal) says documents that are not in English must be translated by a sworn translator into a Belgian national language (Dutch, French or German). Universities and employers can have their own language rules, so confirm before you pay for a translation.
 
-Any document originally issued in the Nepali language must be accompanied by a professional, certified translation. These translations must be rendered in **English, French, Dutch, or German** (depending on the specific region of Belgium your employer or university resides in). Translations must feature the professional translator's official credentials, registration stamp, and clear signature.
+Moving to join family? Read [Belgium family reunification from Nepal](/family-reunification/belgium).
 
 ---
 

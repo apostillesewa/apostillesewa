@@ -3,6 +3,13 @@
 // An item with no entry here is sent in English only, so add one when you add an item.
 
 export const ITEM_NEPALI: Record<string, string> = {
+  "A right to stay for more than three months": "बेल्जियममा तीन महिनाभन्दा बढी बस्ने अधिकार",
+  "Enough stable income": "पर्याप्त र स्थिर आम्दानी",
+  "Copy of residence permit, front and back": "बसोबास अनुमतिपत्रको अगाडि र पछाडिको प्रतिलिपि",
+  "Passport valid more than 12 months": "१२ महिनाभन्दा बढी म्याद भएको राहदानी",
+  "Visa On Web form, printed and signed": "Visa On Web को फारम प्रिन्ट गरी हस्ताक्षर गरेको",
+  "Medical certificate": "स्वास्थ्य प्रमाणपत्र",
+  "Proof of both fee payments": "दुवै शुल्क तिरेको प्रमाण",
   "Mexican nationality or residence": "मेक्सिकोको नागरिकता वा रेसिडेन्स",
   "Copy of residence card and passport": "रेसिडेन्ट कार्ड र राहदानीको प्रतिलिपि",
   "Enough income or savings": "पर्याप्त आम्दानी वा बचत",

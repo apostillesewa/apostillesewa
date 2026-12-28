@@ -9,6 +9,7 @@ import { Flag } from "@/components/site/Flag";
 import { MaltaGuide } from "@/components/site/reunification/MaltaGuide";
 import { MexicoGuide } from "@/components/site/reunification/MexicoGuide";
 import { AustriaGuide } from "@/components/site/reunification/AustriaGuide";
+import { BelgiumGuide } from "@/components/site/reunification/BelgiumGuide";
 import { CroatiaGuide } from "@/components/site/reunification/CroatiaGuide";
 import { UaeGuide } from "@/components/site/reunification/UaeGuide";
 import { PolandGuide } from "@/components/site/reunification/PolandGuide";
@@ -106,6 +107,8 @@ function DestinationPage() {
           <UaeGuide />
         ) : d.slug === "austria" ? (
           <AustriaGuide />
+        ) : d.slug === "belgium" ? (
+          <BelgiumGuide />
         ) : d.slug === "croatia" ? (
           <CroatiaGuide />
         ) : d.slug === "portugal" ? (

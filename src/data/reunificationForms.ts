@@ -390,6 +390,53 @@ export const FORMS: ReunificationForm[] = [
     ],
   },
   {
+    id: "be-spouse-checklist",
+    country: "belgium",
+    title: "Spouse visa D checklist (art. 10 and 10bis)",
+    description:
+      "For joining a non-EU husband or wife. Written for India; Part 4 of our series gives the Nepal offices.",
+    issuer: "Embassy of Belgium, New Delhi",
+    edition: "2026",
+    updated: "2026-12-28",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/belgium/belgium-spouse-visa-d-checklist.pdf",
+        sizeKB: 169,
+        note: "Official list",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/belgium/belgium-spouse-visa-d-checklist-nepal.docx",
+        sizeKB: 37,
+        note: "Tick list adapted for Nepal",
+      },
+    ],
+  },
+  {
+    id: "be-vow-sheet",
+    country: "belgium",
+    title: "Visa On Web: preparation sheet",
+    description: "Collect your details before you open the online form.",
+    issuer: "Apostille Sewa",
+    edition: "December 2026",
+    updated: "2026-12-28",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/belgium/belgium-visa-on-web-preparation-sheet.pdf",
+        sizeKB: 65,
+        note: "Print and fill",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/belgium/belgium-visa-on-web-preparation-sheet.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
     id: "at-visa-d",
     country: "austria",
     title: "Visa D application form (D1)",

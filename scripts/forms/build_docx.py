@@ -1098,6 +1098,61 @@ def at_visit_checklist():
     d.save(AT / "austria-visit-visa-checklist.docx")
 
 
+BE = DIR.parent / "belgium"
+
+
+def be_checklist():
+    d = new_doc("Embassy of Belgium, New Delhi checklist for a spouse visa D (art. 10 and 10bis), adapted for Nepal by Apostille Sewa. Not an official checklist")
+    d.add_heading("Belgium spouse visa D: tick list for Nepali families", 1)
+    fields(d, ["Applicant name", "Passport number", "Sponsor name", "Sponsor\u2019s permit type and date it started"])
+    for head, items in (
+        ("Applicant", ["Passport valid more than 12 months, and copy of the identity page (VFS also asks for all pages)",
+            "Visa On Web form, printed and signed, with one recent colour photo, white background",
+            "Proof of payment of the contribution fee",
+            "Proof of payment of the visa handling fee",
+            "Document choosing the language of the decision",
+            "Birth certificate",
+            "Medical certificate from the listed doctor, plus 1 copy",
+            "Police certificate, legalised, plus 1 copy"]),
+        ("Both spouses", ["Marriage certificate",
+            "Divorce certificate, if married before",
+            "Death certificate of a former spouse or partner, if any"]),
+        ("Sponsor in Belgium", ["Residence permit copy, front and back",
+            "Proof of accommodation: ownership or registered rental contract",
+            "Proof of stable income, at least the last 6 months",
+            "Mutualite confirmation, or travel insurance of at least 30,000 euros for 3 months"]),
+        ("Before you go", ["Official papers legalised: MOFA, then Belgian consulate in Kathmandu",
+            "Sworn translation for papers not in English",
+            "Originals and 2 copies, arranged in 2 files in list order"]),
+    ):
+        d.add_heading(head, 2)
+        for item in items:
+            checkbox(d.add_paragraph(), "  " + item)
+    fields(d, ["VFS New Delhi appointment date"])
+    BE.mkdir(parents=True, exist_ok=True)
+    d.save(BE / "belgium-spouse-visa-d-checklist-nepal.docx")
+
+
+def be_sheet():
+    d = new_doc("Visa On Web, the Belgian online visa application. This is an Apostille Sewa preparation sheet, not the official form. Do not write any password on it")
+    d.add_heading("Belgium Visa On Web: preparation sheet", 1)
+    d.add_paragraph("One sheet for each applicant. Copy names and numbers exactly as in the passport.")
+    d.add_heading("Applicant", 2)
+    fields(d, ["Surname", "Surname at birth", "First name(s)", "Date of birth", "Place and country of birth",
+               "Nationality now, and at birth if different"])
+    options(d, "Marital status", ["Single", "Married", "Divorced", "Widowed", "Other"])
+    fields(d, ["Passport number", "Date of issue", "Valid until", "Issued by", "Home address", "E-mail", "Telephone",
+               "Current job or studies", "Employer or school: name, address, phone", "Planned arrival date in Belgium"])
+    d.add_heading("Sponsor in Belgium", 2)
+    fields(d, ["Name exactly as on the permit", "Relationship to you", "Nationality and date of birth",
+               "Residence permit type, number and expiry", "National register number, if on the card",
+               "Address in Belgium", "Telephone and e-mail"])
+    d.add_heading("Purpose", 2)
+    fields(d, ["Box 23: purpose of stay (family reunification)", "Box 24: comment, for example who you join and when you married"])
+    BE.mkdir(parents=True, exist_ok=True)
+    d.save(BE / "belgium-visa-on-web-preparation-sheet.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -1131,3 +1186,5 @@ if __name__ == "__main__":
     at_details()
     at_visa_d()
     at_visit_checklist()
+    be_checklist()
+    be_sheet()
