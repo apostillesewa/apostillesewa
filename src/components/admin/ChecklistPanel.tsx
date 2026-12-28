@@ -5,6 +5,7 @@ import { ITEM_NEPALI } from "@/data/checklistNepali";
 import { DOCUMENT_PAGES } from "@/data/documents";
 import * as austria from "@/data/reunificationAustria";
 import * as belgium from "@/data/reunificationBelgium";
+import * as bulgaria from "@/data/reunificationBulgaria";
 import * as croatia from "@/data/reunificationCroatia";
 import { TRACKS } from "@/data/reunificationMalta";
 import * as mexico from "@/data/reunificationMexico";
@@ -33,6 +34,7 @@ const visa = (label: string, slug: string, data: { SPONSOR: Item[]; APPLICANT: I
 const VISAS: Visa[] = [
   visa("Austria", "austria", austria),
   visa("Belgium", "belgium", belgium),
+  visa("Bulgaria", "bulgaria", bulgaria),
   visa("Croatia", "croatia", croatia),
   ...TRACKS.map((t) => ({
     label: `Malta (sponsor is ${t.id === "eu" ? "an EU citizen" : "not an EU citizen"})`,

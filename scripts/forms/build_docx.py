@@ -1153,6 +1153,78 @@ def be_sheet():
     d.save(BE / "belgium-visa-on-web-preparation-sheet.docx")
 
 
+BG = DIR.parent / "bulgaria"
+
+
+def bg_checklist():
+    d = new_doc("Bulgarian law and Ministry of Foreign Affairs information, December 2026. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("Bulgaria family reunification: tick list for Nepali families", 1)
+    fields(d, ["Applicant name", "Passport number", "Sponsor name", "Sponsor\u2019s permit type and date it started"])
+    for head, items in (
+        ("Sponsor (in Bulgaria): application to the Migration Directorate", [
+            "One year of permitted residence (not needed for EU Blue Card or intra-company transfer)",
+            "Application form for each family member",
+            "Copy of family member\u2019s passport, valid at least 6 months",
+            "Proof of accommodation",
+            "Proof of stable income, without social assistance",
+            "Marriage or birth certificate",
+            "Police certificate of the family member (first application)"]),
+        ("Each applicant: D visa in New Delhi (within 6 months of approval notice)", [
+            "Visa D form, signed, with recent colour photo",
+            "Passport valid 18 months, 2 empty pages, and copies",
+            "Travel medical insurance, at least 30,000 euros, EU-licensed insurer",
+            "Police certificate (18 and over): MOFA, then Bulgarian Embassy",
+            "Marriage or birth certificate: MOFA, Nepal Embassy, Bulgarian Embassy",
+            "Bulgarian translations",
+            "Proof of funds and accommodation"]),
+        ("After arrival (at least 14 days before the visa ends)", [
+            "Passport, visa and entry stamp copies",
+            "Health insurance valid in Bulgaria",
+            "State fee for the residence permit"]),
+    ):
+        d.add_heading(head, 2)
+        for item in items:
+            checkbox(d.add_paragraph(), "  " + item)
+    fields(d, ["Date of approval notice", "Embassy appointment date"])
+    BG.mkdir(parents=True, exist_ok=True)
+    d.save(BG / "bulgaria-family-reunification-checklist.docx")
+
+
+def bg_visa_d():
+    d = new_doc("Bulgarian national visa (type D) application form")
+    d.add_heading("Application for issuing a national visa (type D)", 1)
+    d.add_paragraph("Each applicant fills in their own form. Write in Latin letters, as in the passport.")
+    fields(d, ["1. Surname (family name)", "2. Surname at birth", "3. First name(s)", "4. Date of birth (day-month-year)",
+               "5. Place of birth", "6. Country of birth", "7. Current nationality; at birth; other",
+               "8. Previous nationalities (dates and reasons)"])
+    options(d, "9. Sex", ["Male", "Female"])
+    fields(d, ["10. Residence (exact address), e-mail, telephone"])
+    options(d, "11. Type of travel document", ["Ordinary", "Diplomatic", "Service", "Official", "Special", "Other"])
+    fields(d, ["12. Number of travel document", "13. Date of issue", "14. Valid until", "15. Issued by (country)",
+               "16. National identity number, where applicable"])
+    options(d, "17. Marital status", ["Single", "Married", "Registered partnership", "Separated", "Divorced", "Widow(er)", "Other"])
+    fields(d, ["18. Spouse: names, former names, date of birth, nationality, former nationality, address",
+               "19. Children: names, date and place of birth, nationality, address",
+               "20. Parent or guardian (minors): name, address, phone, e-mail, nationality"])
+    options(d, "21. Purpose of travel", ["Family reunion", "Work", "Education", "Other"])
+    fields(d, ["22. Intended date of arrival", "23. Previous residence in Bulgaria (yes / no, dates, places)",
+               "24. Residence in another country (permit, number, validity)", "25. Intended length of residence: from / to",
+               "26. Place of residence in Bulgaria", "27. Also living outside Bulgaria? (yes / no)",
+               "28. Family members travelling with you", "29. Current occupation",
+               "30. Employer, inviting organisation or school", "31. Other information about the purpose",
+               "32. Permit refused or entry refused before? (details)", "33. Convictions? (details)",
+               "34. Expelled or deported from Bulgaria? (details)"])
+    options(d, "35. Listed infectious diseases", ["No", "Yes"])
+    options(d, "36. Costs covered", ["Own funds", "Sponsor", "Legal entity in field 30", "Other"])
+    options(d, "36. Means of support", ["Cash", "Traveller\u2019s cheques", "Credit card", "Accommodation provided",
+                                        "All expenses covered", "Pre-paid accommodation", "Pre-paid transport", "Other"])
+    d.add_paragraph("Read the declarations on page 4 of the official form before you sign.")
+    fields(d, ["Place and date"])
+    signature(d, "Applicant\u2019s signature (parent or guardian for a child)")
+    BG.mkdir(parents=True, exist_ok=True)
+    d.save(BG / "bulgaria-visa-d-form.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -1188,3 +1260,5 @@ if __name__ == "__main__":
     at_visit_checklist()
     be_checklist()
     be_sheet()
+    bg_checklist()
+    bg_visa_d()

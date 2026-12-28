@@ -3,6 +3,13 @@
 // An item with no entry here is sent in English only, so add one when you add an item.
 
 export const ITEM_NEPALI: Record<string, string> = {
+  "At least one year of permitted residence": "कम्तीमा एक वर्षको बसोबास अनुमति",
+  "Family reunification application": "परिवार पुनर्मिलनको निवेदन",
+  "Stable income without social assistance": "सामाजिक सहायता बिनाको स्थिर आम्दानी",
+  "Copy of the family member's passport": "परिवारका सदस्यको राहदानीको प्रतिलिपि",
+  "Visa D application form": "D भिसाको आवेदन फारम",
+  "Passport valid 18 months": "१८ महिना म्याद भएको राहदानी",
+  "Proof of funds and accommodation": "रकम र बसोबासको प्रमाण",
   "A right to stay for more than three months": "बेल्जियममा तीन महिनाभन्दा बढी बस्ने अधिकार",
   "Enough stable income": "पर्याप्त र स्थिर आम्दानी",
   "Copy of residence permit, front and back": "बसोबास अनुमतिपत्रको अगाडि र पछाडिको प्रतिलिपि",
