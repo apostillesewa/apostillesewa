@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import {
-  Loader2, LogOut, FileText, Inbox, Mail, Plus, Pencil, Trash2, ExternalLink, Eye, ShieldCheck, Truck, ReceiptText, ListChecks,
+  Loader2, LogOut, FileText, Inbox, Mail, Plus, Pencil, Trash2, ExternalLink, Eye, ShieldCheck, Truck, ReceiptText, ListChecks, ClipboardList,
 } from "lucide-react";
 import { getMyRoles } from "@/lib/auth.functions";
 import {
@@ -16,13 +16,14 @@ import { LogoMark } from "@/components/site/Logo";
 import { QuotePanel } from "@/components/admin/QuotePanel";
 import { OrdersPanel, type OrderDraft } from "@/components/admin/OrdersPanel";
 import { TodayPanel } from "@/components/admin/TodayPanel";
+import { ChecklistPanel } from "@/components/admin/ChecklistPanel";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({ meta: [{ title: "Admin — Apostille Sewa" }, { name: "robots", content: "noindex,nofollow" }] }),
   component: AdminDashboard,
 });
 
-type Tab = "today" | "posts" | "orders" | "quote" | "inquiries" | "newsletter";
+type Tab = "today" | "checklist" | "posts" | "orders" | "quote" | "inquiries" | "newsletter";
 
 function AdminDashboard() {
   const [tab, setTab] = useState<Tab>("today");
@@ -90,6 +91,7 @@ function AdminDashboard() {
           <TabButton active={tab === "posts"} onClick={() => setTab("posts")} icon={FileText} label="Blog posts" />
           {isAdmin && <TabButton active={tab === "orders"} onClick={() => { setOrderRef(""); setTab("orders"); }} icon={Truck} label="Orders" />}
           {isAdmin && <TabButton active={tab === "quote"} onClick={() => setTab("quote")} icon={ReceiptText} label="Quote" />}
+          {isAdmin && <TabButton active={tab === "checklist"} onClick={() => setTab("checklist")} icon={ClipboardList} label="Checklist" />}
           {isAdmin && <TabButton active={tab === "inquiries"} onClick={() => setTab("inquiries")} icon={Inbox} label="Inquiries" />}
           {isAdmin && <TabButton active={tab === "newsletter"} onClick={() => setTab("newsletter")} icon={Mail} label="Newsletter" />}
         </nav>
@@ -103,6 +105,7 @@ function AdminDashboard() {
           }}
         />}
         {tab === "posts" && <PostsPanel />}
+        {tab === "checklist" && isAdmin && <ChecklistPanel />}
         {tab === "orders" && isAdmin && <OrdersPanel initialSearch={orderRef} draft={draft} onCreated={() => setDraft(undefined)} />}
         {tab === "quote" && isAdmin && <QuotePanel
           draft={draft}
