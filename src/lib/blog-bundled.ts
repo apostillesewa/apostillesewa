@@ -17,6 +17,13 @@ const BODIES = import.meta.glob("../content/blogs/*.md", {
   import: "default",
 }) as Record<string, () => Promise<string>>;
 
+/** Every post, drafts included, for the admin list. */
+export function listAllPostsBundled() {
+  return Object.values(META)
+    .filter((p) => !BLOG_REDIRECTS[p.slug])
+    .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
+}
+
 export function listPublishedPostsBundled() {
   return Object.values(META)
     .filter((p) => p.status === "published" && !BLOG_REDIRECTS[p.slug])

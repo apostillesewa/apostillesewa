@@ -208,7 +208,13 @@ function PostsPanel() {
   const fetchPosts = useServerFn(listAllPostsAdmin);
   const removePost = useServerFn(deletePost);
   const qc = useQueryClient();
-  const { data, isLoading } = useQuery({ queryKey: ["admin-posts"], queryFn: () => fetchPosts() });
+  const {
+    data: result,
+    isLoading,
+    error,
+  } = useQuery({ queryKey: ["admin-posts"], queryFn: () => fetchPosts() });
+  const data = result?.posts;
+  const canEdit = !!result?.canEdit;
   const [editingId, setEditingId] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
 
@@ -242,12 +248,28 @@ function PostsPanel() {
           <p className="text-xs text-muted-foreground">{data?.length ?? 0} posts in the library</p>
         </div>
         <button
+          disabled={!canEdit}
           onClick={() => setCreating(true)}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground shadow-elegant hover:-translate-y-0.5"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground shadow-elegant hover:-translate-y-0.5 disabled:opacity-40"
         >
           <Plus className="h-3.5 w-3.5" /> New post
         </button>
       </div>
+
+      {result && !canEdit && (
+        <p className="mt-3 rounded-lg border border-border bg-card px-4 py-3 text-xs text-muted-foreground">
+          You can view all posts here. To write, edit or delete posts, the website needs a GitHub key
+          (GITHUB_TOKEN) added in Cloudflare.
+        </p>
+      )}
+      {result && canEdit && (
+        <p className="mt-3 text-xs text-muted-foreground">
+          Changes appear in this list after the website finishes rebuilding (a few minutes).
+        </p>
+      )}
+      {(error || del.error) && (
+        <p className="mt-3 text-xs text-destructive">{(error || del.error)?.message}</p>
+      )}
 
       <div className="mt-5 overflow-hidden rounded-xl border border-border bg-card">
         {isLoading ? (
@@ -286,14 +308,15 @@ function PostsPanel() {
                           <ExternalLink className="h-3.5 w-3.5" />
                         </a>
                       )}
-                      <button onClick={() => setEditingId(p.id)} className="rounded-md p-1.5 text-muted-foreground hover:bg-muted" title="Edit">
+                      <button disabled={!canEdit} onClick={() => setEditingId(p.id)} className="disabled:opacity-30 rounded-md p-1.5 text-muted-foreground hover:bg-muted" title="Edit">
                         <Pencil className="h-3.5 w-3.5" />
                       </button>
                       <button
+                        disabled={!canEdit}
                         onClick={() => {
                           if (confirm(`Delete "${p.title}"?`)) del.mutate(p.id);
                         }}
-                        className="rounded-md p-1.5 text-destructive hover:bg-destructive/10"
+                        className="rounded-md p-1.5 text-destructive hover:bg-destructive/10 disabled:opacity-30"
                         title="Delete"
                       >
                         <Trash2 className="h-3.5 w-3.5" />

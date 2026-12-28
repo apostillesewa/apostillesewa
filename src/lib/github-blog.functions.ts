@@ -26,8 +26,8 @@ function cleanSegment(v: string | undefined): string {
 
 function ghConfig() {
   const token = process.env.GITHUB_TOKEN;
-  const ownerRaw = cleanSegment(process.env.GITHUB_OWNER);
-  const repoRaw = cleanSegment(process.env.GITHUB_REPO);
+  const ownerRaw = cleanSegment(process.env.GITHUB_OWNER || "apostillesewa");
+  const repoRaw = cleanSegment(process.env.GITHUB_REPO || "apostillesewa");
   const branch = (process.env.GITHUB_BRANCH || "main").trim();
   const dir = (process.env.GITHUB_BLOGS_PATH || "src/content/blogs").replace(
     /^\/+|\/+$/g,
@@ -52,7 +52,7 @@ function ghConfig() {
 
   if (!token || !owner || !repo) {
     throw new Error(
-      "GitHub blog storage is not configured. Set GITHUB_TOKEN, GITHUB_OWNER and GITHUB_REPO."
+      "Writing posts is not set up yet. Add GITHUB_TOKEN in Cloudflare."
     );
   }
   return { token, owner, repo, branch, dir };
@@ -161,28 +161,25 @@ export const getPublishedPost = createServerFn({ method: "GET" })
   });
 
 // ---------- Admin reads ----------
+// Reads the posts built into the website, so the list works without GitHub.
+// (Fetching each file from GitHub would also exceed Cloudflare's request limit.)
 export const listAllPostsAdmin = createServerFn({ method: "GET" })
   .middleware([requireStaff])
   .handler(async ({ context }) => {
     assertEditor(context);
-    const files = await ghListFiles();
-    const posts = await Promise.all(
-      files.map(async (f) => {
-        const got = await ghGetFile(f.slug);
-        if (!got) return null;
-        const p = normalizePost(f.slug, got.raw);
-        return {
-          id: f.slug, // slug doubles as id (no DB)
-          slug: p.slug,
-          title: p.title,
-          status: p.status,
-          category: p.category,
-          published_at: p.date,
-          updated_at: p.date,
-        };
-      })
-    );
-    return posts.filter((x): x is NonNullable<typeof x> => !!x);
+    const { listAllPostsBundled } = await import("./blog-bundled");
+    return {
+      canEdit: !!process.env.GITHUB_TOKEN,
+      posts: listAllPostsBundled().map((p) => ({
+        id: p.slug, // slug doubles as id (no DB)
+        slug: p.slug,
+        title: p.title,
+        status: p.status,
+        category: p.category,
+        published_at: p.date,
+        updated_at: p.date,
+      })),
+    };
   });
 
 export const getPostAdmin = createServerFn({ method: "GET" })
