@@ -2,12 +2,18 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Mail, Phone, MapPin, CheckCircle2, Loader2, ArrowRight } from "lucide-react";
 import { LogoMark } from "./Logo";
-import { PHONE_DISPLAY, PHONE_E164, PHONE2_DISPLAY, PHONE2_E164, EMAIL, ADDRESS_LINE } from "@/lib/contact";
+import {
+  PHONE_DISPLAY,
+  PHONE_E164,
+  PHONE2_DISPLAY,
+  PHONE2_E164,
+  EMAIL,
+  ADDRESS_LINE,
+} from "@/lib/contact";
 import { subscribeNewsletter } from "@/lib/newsletter.functions";
 import { listPublishedPostsBundled } from "@/lib/blog-bundled";
 import { publishedTrustPages, REGISTRATION } from "@/lib/company";
 import { FOOTER_DOCUMENTS } from "@/lib/serviceDocuments";
-
 
 export function Footer() {
   const latest = listPublishedPostsBundled().slice(0, 3);
@@ -17,18 +23,23 @@ export function Footer() {
   useEffect(() => {
     const el = trustRef.current;
     if (!el) return;
-    const io = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      io.disconnect();
-      const w = window as Window & { Trustpilot?: { loadFromElement(e: Element, force: boolean): void } };
-      if (w.Trustpilot) return w.Trustpilot.loadFromElement(el, true);
-      if (document.querySelector("script[data-trustpilot]")) return;
-      const script = document.createElement("script");
-      script.src = "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js";
-      script.async = true;
-      script.dataset.trustpilot = "1";
-      document.body.appendChild(script);
-    }, { rootMargin: "200px" });
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        const w = window as Window & {
+          Trustpilot?: { loadFromElement(e: Element, force: boolean): void };
+        };
+        if (w.Trustpilot) return w.Trustpilot.loadFromElement(el, true);
+        if (document.querySelector("script[data-trustpilot]")) return;
+        const script = document.createElement("script");
+        script.src = "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js";
+        script.async = true;
+        script.dataset.trustpilot = "1";
+        document.body.appendChild(script);
+      },
+      { rootMargin: "200px" },
+    );
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -36,7 +47,6 @@ export function Footer() {
     <footer className="border-t border-border bg-background">
       <div className="mx-auto max-w-7xl px-6 py-14">
         <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-[1.4fr_1fr_1fr_1fr_1fr_1fr]">
-
           <div>
             <Link to="/" className="flex items-center gap-2.5" aria-label="Apostille Sewa — Home">
               <LogoMark className="h-9 w-9" />
@@ -84,6 +94,8 @@ export function Footer() {
               { label: "Portugal", to: "/destinations/portugal" },
               { label: "Italy", to: "/destinations/italy" },
               { label: "All destinations →", to: "/destinations" },
+              { label: "US documents", to: "/us-apostille" },
+              { label: "UK documents", to: "/uk-apostille" },
             ]}
           />
           <div>
@@ -114,7 +126,9 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-foreground">Latest Articles</h4>
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-foreground">
+              Latest Articles
+            </h4>
             <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
               {latest.map((p) => (
                 <li key={p.slug}>
@@ -130,34 +144,49 @@ export function Footer() {
             </ul>
           </div>
           <div>
-
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-foreground">Contact</h4>
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-foreground">
+              Contact
+            </h4>
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
               <li className="flex items-center gap-2">
                 <MapPin className="h-3.5 w-3.5" /> {ADDRESS_LINE}
               </li>
               <li>
-                <a href={`tel:${PHONE_E164}`} className="flex items-center gap-2 hover:text-foreground">
+                <a
+                  href={`tel:${PHONE_E164}`}
+                  className="flex items-center gap-2 hover:text-foreground"
+                >
                   <Phone className="h-3.5 w-3.5" /> {PHONE_DISPLAY}
                 </a>
               </li>
               <li>
-                <a href={`tel:${PHONE2_E164}`} className="flex items-center gap-2 hover:text-foreground">
+                <a
+                  href={`tel:${PHONE2_E164}`}
+                  className="flex items-center gap-2 hover:text-foreground"
+                >
                   <Phone className="h-3.5 w-3.5" /> {PHONE2_DISPLAY}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${EMAIL}`} className="flex items-center gap-2 hover:text-foreground">
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="flex items-center gap-2 hover:text-foreground"
+                >
                   <Mail className="h-3.5 w-3.5" /> {EMAIL}
                 </a>
               </li>
               <li>
-                <Link to="/contact-us" className="inline-flex font-semibold text-primary hover:underline">
+                <Link
+                  to="/contact-us"
+                  className="inline-flex font-semibold text-primary hover:underline"
+                >
                   Visit Contact Page →
                 </Link>
               </li>
               <li>
-                <Link to="/blog" className="inline-flex hover:text-foreground">Insights</Link>
+                <Link to="/blog" className="inline-flex hover:text-foreground">
+                  Insights
+                </Link>
               </li>
             </ul>
           </div>
@@ -190,10 +219,16 @@ export function Footer() {
         <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Apostille Sewa. All rights reserved.</p>
           <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <Link to="/privacy" className="hover:text-foreground">Privacy Policy</Link>
-            <Link to="/review" className="hover:text-foreground">Leave a review</Link>
+            <Link to="/privacy" className="hover:text-foreground">
+              Privacy Policy
+            </Link>
+            <Link to="/review" className="hover:text-foreground">
+              Leave a review
+            </Link>
             {publishedTrustPages().map((t) => (
-              <Link key={t.to} to={t.to} className="hover:text-foreground">{t.label}</Link>
+              <Link key={t.to} to={t.to} className="hover:text-foreground">
+                {t.label}
+              </Link>
             ))}
             <span>
               Registered document legalization facilitator · Kathmandu
@@ -247,15 +282,24 @@ function NewsletterForm() {
             disabled={state === "busy"}
             className="inline-flex items-center gap-1 rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground hover:-translate-y-0.5 transition-all disabled:opacity-60"
           >
-            {state === "busy" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ArrowRight className="h-3.5 w-3.5" />}
+            {state === "busy" ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : (
+              <ArrowRight className="h-3.5 w-3.5" />
+            )}
           </button>
         </div>
       )}
       <p className="mt-1.5 text-[11px] text-muted-foreground">
         Occasional embassy updates only. See our{" "}
-        <Link to="/privacy" className="underline hover:text-foreground">Privacy Policy</Link>.
+        <Link to="/privacy" className="underline hover:text-foreground">
+          Privacy Policy
+        </Link>
+        .
       </p>
-      {state === "err" && <p className="mt-1 text-[11px] text-destructive">Couldn't subscribe. Try again.</p>}
+      {state === "err" && (
+        <p className="mt-1 text-[11px] text-destructive">Couldn't subscribe. Try again.</p>
+      )}
     </form>
   );
 }

@@ -27,11 +27,15 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as VideosIndexRouteImport } from './routes/videos.index'
+import { Route as UsApostilleIndexRouteImport } from './routes/us-apostille.index'
+import { Route as UkApostilleIndexRouteImport } from './routes/uk-apostille.index'
 import { Route as NrnDeskIndexRouteImport } from './routes/nrn-desk.index'
 import { Route as FamilyReunificationIndexRouteImport } from './routes/family-reunification.index'
 import { Route as DestinationsIndexRouteImport } from './routes/destinations.index'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as VideosSlugRouteImport } from './routes/videos.$slug'
+import { Route as UsApostilleSlugRouteImport } from './routes/us-apostille.$slug'
+import { Route as UkApostilleSlugRouteImport } from './routes/uk-apostille.$slug'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as NrnDeskServiceRouteImport } from './routes/nrn-desk.$service'
 import { Route as FromCountryRouteImport } from './routes/from.$country'
@@ -41,6 +45,8 @@ import { Route as DestinationsCountryRouteImport } from './routes/destinations.$
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as UsApostilleForCountryRouteImport } from './routes/us-apostille.for.$country'
+import { Route as UkApostilleForCountryRouteImport } from './routes/uk-apostille.for.$country'
 import { Route as DestinationsCountryDocumentRouteImport } from './routes/destinations.$country_.$document'
 
 const VisaSupportRoute = VisaSupportRouteImport.update({
@@ -133,6 +139,16 @@ const VideosIndexRoute = VideosIndexRouteImport.update({
   path: '/videos/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UsApostilleIndexRoute = UsApostilleIndexRouteImport.update({
+  id: '/us-apostille/',
+  path: '/us-apostille/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UkApostilleIndexRoute = UkApostilleIndexRouteImport.update({
+  id: '/uk-apostille/',
+  path: '/uk-apostille/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NrnDeskIndexRoute = NrnDeskIndexRouteImport.update({
   id: '/nrn-desk/',
   path: '/nrn-desk/',
@@ -157,6 +173,16 @@ const BlogIndexRoute = BlogIndexRouteImport.update({
 const VideosSlugRoute = VideosSlugRouteImport.update({
   id: '/videos/$slug',
   path: '/videos/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UsApostilleSlugRoute = UsApostilleSlugRouteImport.update({
+  id: '/us-apostille/$slug',
+  path: '/us-apostille/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UkApostilleSlugRoute = UkApostilleSlugRouteImport.update({
+  id: '/uk-apostille/$slug',
+  path: '/uk-apostille/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesSlugRoute = ServicesSlugRouteImport.update({
@@ -205,6 +231,16 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const UsApostilleForCountryRoute = UsApostilleForCountryRouteImport.update({
+  id: '/us-apostille/for/$country',
+  path: '/us-apostille/for/$country',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UkApostilleForCountryRoute = UkApostilleForCountryRouteImport.update({
+  id: '/uk-apostille/for/$country',
+  path: '/uk-apostille/for/$country',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DestinationsCountryDocumentRoute =
   DestinationsCountryDocumentRouteImport.update({
     id: '/destinations/$country_/$document',
@@ -238,13 +274,19 @@ export interface FileRoutesByFullPath {
   '/from/$country': typeof FromCountryRoute
   '/nrn-desk/$service': typeof NrnDeskServiceRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/uk-apostille/$slug': typeof UkApostilleSlugRoute
+  '/us-apostille/$slug': typeof UsApostilleSlugRoute
   '/videos/$slug': typeof VideosSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/destinations/': typeof DestinationsIndexRoute
   '/family-reunification/': typeof FamilyReunificationIndexRoute
   '/nrn-desk/': typeof NrnDeskIndexRoute
+  '/uk-apostille/': typeof UkApostilleIndexRoute
+  '/us-apostille/': typeof UsApostilleIndexRoute
   '/videos/': typeof VideosIndexRoute
   '/destinations/$country/$document': typeof DestinationsCountryDocumentRoute
+  '/uk-apostille/for/$country': typeof UkApostilleForCountryRoute
+  '/us-apostille/for/$country': typeof UsApostilleForCountryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -272,13 +314,19 @@ export interface FileRoutesByTo {
   '/from/$country': typeof FromCountryRoute
   '/nrn-desk/$service': typeof NrnDeskServiceRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/uk-apostille/$slug': typeof UkApostilleSlugRoute
+  '/us-apostille/$slug': typeof UsApostilleSlugRoute
   '/videos/$slug': typeof VideosSlugRoute
   '/blog': typeof BlogIndexRoute
   '/destinations': typeof DestinationsIndexRoute
   '/family-reunification': typeof FamilyReunificationIndexRoute
   '/nrn-desk': typeof NrnDeskIndexRoute
+  '/uk-apostille': typeof UkApostilleIndexRoute
+  '/us-apostille': typeof UsApostilleIndexRoute
   '/videos': typeof VideosIndexRoute
   '/destinations/$country/$document': typeof DestinationsCountryDocumentRoute
+  '/uk-apostille/for/$country': typeof UkApostilleForCountryRoute
+  '/us-apostille/for/$country': typeof UsApostilleForCountryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -308,13 +356,19 @@ export interface FileRoutesById {
   '/from/$country': typeof FromCountryRoute
   '/nrn-desk/$service': typeof NrnDeskServiceRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/uk-apostille/$slug': typeof UkApostilleSlugRoute
+  '/us-apostille/$slug': typeof UsApostilleSlugRoute
   '/videos/$slug': typeof VideosSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/destinations/': typeof DestinationsIndexRoute
   '/family-reunification/': typeof FamilyReunificationIndexRoute
   '/nrn-desk/': typeof NrnDeskIndexRoute
+  '/uk-apostille/': typeof UkApostilleIndexRoute
+  '/us-apostille/': typeof UsApostilleIndexRoute
   '/videos/': typeof VideosIndexRoute
   '/destinations/$country_/$document': typeof DestinationsCountryDocumentRoute
+  '/uk-apostille/for/$country': typeof UkApostilleForCountryRoute
+  '/us-apostille/for/$country': typeof UsApostilleForCountryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -344,13 +398,19 @@ export interface FileRouteTypes {
     | '/from/$country'
     | '/nrn-desk/$service'
     | '/services/$slug'
+    | '/uk-apostille/$slug'
+    | '/us-apostille/$slug'
     | '/videos/$slug'
     | '/blog/'
     | '/destinations/'
     | '/family-reunification/'
     | '/nrn-desk/'
+    | '/uk-apostille/'
+    | '/us-apostille/'
     | '/videos/'
     | '/destinations/$country/$document'
+    | '/uk-apostille/for/$country'
+    | '/us-apostille/for/$country'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -378,13 +438,19 @@ export interface FileRouteTypes {
     | '/from/$country'
     | '/nrn-desk/$service'
     | '/services/$slug'
+    | '/uk-apostille/$slug'
+    | '/us-apostille/$slug'
     | '/videos/$slug'
     | '/blog'
     | '/destinations'
     | '/family-reunification'
     | '/nrn-desk'
+    | '/uk-apostille'
+    | '/us-apostille'
     | '/videos'
     | '/destinations/$country/$document'
+    | '/uk-apostille/for/$country'
+    | '/us-apostille/for/$country'
   id:
     | '__root__'
     | '/'
@@ -413,13 +479,19 @@ export interface FileRouteTypes {
     | '/from/$country'
     | '/nrn-desk/$service'
     | '/services/$slug'
+    | '/uk-apostille/$slug'
+    | '/us-apostille/$slug'
     | '/videos/$slug'
     | '/blog/'
     | '/destinations/'
     | '/family-reunification/'
     | '/nrn-desk/'
+    | '/uk-apostille/'
+    | '/us-apostille/'
     | '/videos/'
     | '/destinations/$country_/$document'
+    | '/uk-apostille/for/$country'
+    | '/us-apostille/for/$country'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -448,13 +520,19 @@ export interface RootRouteChildren {
   FromCountryRoute: typeof FromCountryRoute
   NrnDeskServiceRoute: typeof NrnDeskServiceRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
+  UkApostilleSlugRoute: typeof UkApostilleSlugRoute
+  UsApostilleSlugRoute: typeof UsApostilleSlugRoute
   VideosSlugRoute: typeof VideosSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   DestinationsIndexRoute: typeof DestinationsIndexRoute
   FamilyReunificationIndexRoute: typeof FamilyReunificationIndexRoute
   NrnDeskIndexRoute: typeof NrnDeskIndexRoute
+  UkApostilleIndexRoute: typeof UkApostilleIndexRoute
+  UsApostilleIndexRoute: typeof UsApostilleIndexRoute
   VideosIndexRoute: typeof VideosIndexRoute
   DestinationsCountryDocumentRoute: typeof DestinationsCountryDocumentRoute
+  UkApostilleForCountryRoute: typeof UkApostilleForCountryRoute
+  UsApostilleForCountryRoute: typeof UsApostilleForCountryRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -585,6 +663,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VideosIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/us-apostille/': {
+      id: '/us-apostille/'
+      path: '/us-apostille'
+      fullPath: '/us-apostille/'
+      preLoaderRoute: typeof UsApostilleIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/uk-apostille/': {
+      id: '/uk-apostille/'
+      path: '/uk-apostille'
+      fullPath: '/uk-apostille/'
+      preLoaderRoute: typeof UkApostilleIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/nrn-desk/': {
       id: '/nrn-desk/'
       path: '/nrn-desk'
@@ -618,6 +710,20 @@ declare module '@tanstack/react-router' {
       path: '/videos/$slug'
       fullPath: '/videos/$slug'
       preLoaderRoute: typeof VideosSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/us-apostille/$slug': {
+      id: '/us-apostille/$slug'
+      path: '/us-apostille/$slug'
+      fullPath: '/us-apostille/$slug'
+      preLoaderRoute: typeof UsApostilleSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/uk-apostille/$slug': {
+      id: '/uk-apostille/$slug'
+      path: '/uk-apostille/$slug'
+      fullPath: '/uk-apostille/$slug'
+      preLoaderRoute: typeof UkApostilleSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/$slug': {
@@ -683,6 +789,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/us-apostille/for/$country': {
+      id: '/us-apostille/for/$country'
+      path: '/us-apostille/for/$country'
+      fullPath: '/us-apostille/for/$country'
+      preLoaderRoute: typeof UsApostilleForCountryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/uk-apostille/for/$country': {
+      id: '/uk-apostille/for/$country'
+      path: '/uk-apostille/for/$country'
+      fullPath: '/uk-apostille/for/$country'
+      preLoaderRoute: typeof UkApostilleForCountryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/destinations/$country_/$document': {
       id: '/destinations/$country_/$document'
       path: '/destinations/$country/$document'
@@ -731,13 +851,19 @@ const rootRouteChildren: RootRouteChildren = {
   FromCountryRoute: FromCountryRoute,
   NrnDeskServiceRoute: NrnDeskServiceRoute,
   ServicesSlugRoute: ServicesSlugRoute,
+  UkApostilleSlugRoute: UkApostilleSlugRoute,
+  UsApostilleSlugRoute: UsApostilleSlugRoute,
   VideosSlugRoute: VideosSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   DestinationsIndexRoute: DestinationsIndexRoute,
   FamilyReunificationIndexRoute: FamilyReunificationIndexRoute,
   NrnDeskIndexRoute: NrnDeskIndexRoute,
+  UkApostilleIndexRoute: UkApostilleIndexRoute,
+  UsApostilleIndexRoute: UsApostilleIndexRoute,
   VideosIndexRoute: VideosIndexRoute,
   DestinationsCountryDocumentRoute: DestinationsCountryDocumentRoute,
+  UkApostilleForCountryRoute: UkApostilleForCountryRoute,
+  UsApostilleForCountryRoute: UsApostilleForCountryRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

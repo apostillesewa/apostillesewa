@@ -6,6 +6,7 @@ import { SERVICES } from "@/lib/services";
 import { DOCUMENT_PAGES } from "@/data/documents";
 import { COUNTRY_DOCUMENT_PAGES } from "@/data/countryDocuments";
 import { ORIGIN_PAGES } from "@/data/origins";
+import { APOSTILLE_PAGES, HUBS, pagePath } from "@/data/apostille";
 import { publishedVideos } from "@/lib/videos";
 import { listPublishedPostsBundled } from "@/lib/blog-bundled";
 import { publishedTrustPages } from "@/lib/company";
@@ -54,6 +55,12 @@ export const Route = createFileRoute("/sitemap.xml")({
           ...DESTINATIONS.filter((d) => d.hasGuide).map((d) => ({
             path: `${HUB_PATH}/${d.slug}`,
             lastmod: "2026-12-27",
+            changefreq: "monthly" as const,
+            priority: "0.8",
+          })),
+          ...[HUBS.us.path, HUBS.uk.path, ...APOSTILLE_PAGES.map(pagePath)].map((path) => ({
+            path,
+            lastmod: "2026-12-28",
             changefreq: "monthly" as const,
             priority: "0.8",
           })),

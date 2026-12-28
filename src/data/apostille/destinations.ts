@@ -1,0 +1,121 @@
+import type { ApostillePage, Region, Source } from "./types";
+import { SOURCE, WORKFLOW } from "./shared";
+
+// To add a country: add one entry to COUNTRIES. It creates the US and UK pages.
+type Country = {
+  slug: string;
+  name: string;
+  apostille: boolean;
+  translation: string;
+  note: string;
+  extraMistake: string;
+  sources?: Partial<Record<Region, Source[]>>;
+};
+
+const COUNTRIES: Country[] = [
+  {
+    slug: "spain",
+    name: "Spain",
+    apostille: true,
+    translation:
+      "Documents in English normally need a Spanish translation, often by a sworn translator recognised by Spain.",
+    note: "Spanish offices often want police and civil certificates issued recently. Ask for the limit before you order.",
+    extraMistake: "Using an ordinary translation where a sworn translation is required.",
+  },
+  {
+    slug: "italy",
+    name: "Italy",
+    apostille: true,
+    translation:
+      "Documents normally need an Italian translation. Ask whether it must be sworn or certified by an Italian consulate.",
+    note: "Italian offices can ask for the translation to be certified in a particular way, so confirm with the office first.",
+    extraMistake:
+      "Translating before the apostille without asking whether the apostille must be translated too.",
+  },
+  {
+    slug: "uae",
+    name: "the UAE",
+    apostille: false,
+    translation: "Some offices accept English. Others ask for an Arabic legal translation.",
+    note: "The UAE is not in the apostille convention, so an apostille alone is not accepted.",
+    extraMistake: "Stopping after the apostille or state certificate.",
+    sources: { us: [SOURCE.uaeUs, SOURCE.dos], uk: [SOURCE.uaeUk, SOURCE.uaeGovuk] },
+  },
+  {
+    slug: "qatar",
+    name: "Qatar",
+    apostille: false,
+    translation: "Some offices accept English. Others ask for an Arabic legal translation.",
+    note: "Qatar is not in the apostille convention, so an apostille alone is not accepted.",
+    extraMistake: "Stopping after the apostille or state certificate.",
+    sources: { us: [SOURCE.dos, SOURCE.hcch], uk: [SOURCE.qatar, SOURCE.abroad] },
+  },
+];
+
+const chain = (region: Region, c: Country) => {
+  if (region === "us")
+    return c.apostille
+      ? "State documents: apostille from the issuing state. FBI and other federal documents: apostille from the US Department of State."
+      : `State certification for state documents, then authentication by the US Department of State, then legalisation by the ${c.slug === "uae" ? "UAE" : "Qatar"} embassy. The receiving office may ask for a final foreign ministry stamp.`;
+  return c.apostille
+    ? "Solicitor or notary certification if the document needs it, then the FCDO apostille."
+    : `Solicitor or notary certification if the document needs it, then the FCDO apostille, then the ${c.slug === "uae" ? "UAE" : "Qatar"} embassy in London. The receiving office may ask for a final foreign ministry stamp.`;
+};
+
+const build = (region: Region, c: Country): ApostillePage => {
+  const from = region === "us" ? "US" : "UK";
+  const what = c.apostille ? "apostille" : "embassy legalisation";
+  return {
+    region,
+    kind: "destination",
+    slug: c.slug,
+    label: `${from} documents for ${c.name}`,
+    h1: `${from} documents for use in ${c.name}: ${what}`,
+    metaTitle: c.apostille
+      ? `${from} Apostille for ${c.name}`
+      : `${from} Document Legalisation for ${c.name.replace("the ", "")}`,
+    description: `How to prepare ${from} documents for ${c.name}: the order of stamps, translation and tracked delivery.`,
+    answer: c.apostille
+      ? `${c.name} belongs to the apostille convention, so a ${from} public document needs an apostille and normally no embassy stamp.`
+      : `${c.note} ${from} documents need embassy legalisation.`,
+    facts: [
+      { label: "Order of steps", text: chain(region, c) },
+      { label: "Translation", text: c.translation },
+      {
+        label: "Time",
+        text: "Depends on the document and each office. We give an estimate after the free check.",
+      },
+      {
+        label: "Fees",
+        text: "Government and embassy fees differ by document. We quote the total before you pay.",
+      },
+    ],
+    steps: WORKFLOW(from),
+    mistakes: [
+      c.extraMistake,
+      "Not asking the receiving office how recent the document must be.",
+      "Posting an original before the document type has been checked.",
+    ],
+    faqs: [
+      {
+        q: `Do I need embassy legalisation for ${c.name}?`,
+        a: c.apostille
+          ? "Normally no. An apostille is the international certificate used instead."
+          : "Yes. An apostille alone is not enough.",
+      },
+      { q: "Do I need a translation?", a: c.translation },
+      {
+        q: "What should I check first?",
+        a: c.apostille
+          ? c.note
+          : "Ask the employer or authority for its exact list of stamps and translations.",
+      },
+    ],
+    sources: c.sources?.[region] ?? [region === "us" ? SOURCE.dos : SOURCE.govuk, SOURCE.hcch],
+  };
+};
+
+export const DESTINATION_PAGES: ApostillePage[] = COUNTRIES.flatMap((c) => [
+  build("us", c),
+  build("uk", c),
+]);
