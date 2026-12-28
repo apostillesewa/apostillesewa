@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import {
-  Loader2, LogOut, FileText, Inbox, Mail, Plus, Pencil, Trash2, ExternalLink, Eye, ShieldCheck, Truck, ReceiptText,
+  Loader2, LogOut, FileText, Inbox, Mail, Plus, Pencil, Trash2, ExternalLink, Eye, ShieldCheck, Truck, ReceiptText, ListChecks,
 } from "lucide-react";
 import { getMyRoles } from "@/lib/auth.functions";
 import {
@@ -15,16 +15,18 @@ import { reviewRequestUrl } from "@/lib/review-request";
 import { LogoMark } from "@/components/site/Logo";
 import { QuotePanel } from "@/components/admin/QuotePanel";
 import { OrdersPanel, type OrderDraft } from "@/components/admin/OrdersPanel";
+import { TodayPanel } from "@/components/admin/TodayPanel";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({ meta: [{ title: "Admin — Apostille Sewa" }, { name: "robots", content: "noindex,nofollow" }] }),
   component: AdminDashboard,
 });
 
-type Tab = "posts" | "orders" | "quote" | "inquiries" | "newsletter";
+type Tab = "today" | "posts" | "orders" | "quote" | "inquiries" | "newsletter";
 
 function AdminDashboard() {
-  const [tab, setTab] = useState<Tab>("posts");
+  const [tab, setTab] = useState<Tab>("today");
+  const [orderRef, setOrderRef] = useState("");
   const [draft, setDraft] = useState<OrderDraft>();
   const fetchRoles = useServerFn(getMyRoles);
   const {
@@ -84,8 +86,9 @@ function AdminDashboard() {
           </button>
         </div>
         <nav className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-2 sm:px-4">
+          {isAdmin && <TabButton active={tab === "today"} onClick={() => setTab("today")} icon={ListChecks} label="Today" />}
           <TabButton active={tab === "posts"} onClick={() => setTab("posts")} icon={FileText} label="Blog posts" />
-          {isAdmin && <TabButton active={tab === "orders"} onClick={() => setTab("orders")} icon={Truck} label="Orders" />}
+          {isAdmin && <TabButton active={tab === "orders"} onClick={() => { setOrderRef(""); setTab("orders"); }} icon={Truck} label="Orders" />}
           {isAdmin && <TabButton active={tab === "quote"} onClick={() => setTab("quote")} icon={ReceiptText} label="Quote" />}
           {isAdmin && <TabButton active={tab === "inquiries"} onClick={() => setTab("inquiries")} icon={Inbox} label="Inquiries" />}
           {isAdmin && <TabButton active={tab === "newsletter"} onClick={() => setTab("newsletter")} icon={Mail} label="Newsletter" />}
@@ -93,8 +96,14 @@ function AdminDashboard() {
       </header>
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+        {tab === "today" && isAdmin && <TodayPanel
+          onOpenOrder={(ref) => {
+            setOrderRef(ref);
+            setTab("orders");
+          }}
+        />}
         {tab === "posts" && <PostsPanel />}
-        {tab === "orders" && isAdmin && <OrdersPanel draft={draft} onCreated={() => setDraft(undefined)} />}
+        {tab === "orders" && isAdmin && <OrdersPanel initialSearch={orderRef} draft={draft} onCreated={() => setDraft(undefined)} />}
         {tab === "quote" && isAdmin && <QuotePanel
           draft={draft}
           onCreateOrder={(d) => {

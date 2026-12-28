@@ -30,7 +30,15 @@ export type OrderDraft = Pick<typeof EMPTY, "customer" | "phone" | "country" | "
 /** An empty box means "not entered", which is different from zero. */
 const amount = (value: string) => (value === "" ? undefined : Number(value));
 
-export function OrdersPanel({ draft, onCreated }: { draft?: OrderDraft; onCreated?: () => void }) {
+export function OrdersPanel({
+  draft,
+  initialSearch = "",
+  onCreated,
+}: {
+  draft?: OrderDraft;
+  initialSearch?: string;
+  onCreated?: () => void;
+}) {
   const fetchAll = useServerFn(listOrders);
   const save = useServerFn(saveOrder);
   const remove = useServerFn(deleteOrder);
@@ -40,7 +48,7 @@ export function OrdersPanel({ draft, onCreated }: { draft?: OrderDraft; onCreate
     queryFn: () => fetchAll(),
   });
   const [form, setForm] = useState({ ...EMPTY, ...draft });
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(initialSearch);
 
   // Update the list from the saved record: storage can take a minute to list it.
   const put = (o: Order): void => {
