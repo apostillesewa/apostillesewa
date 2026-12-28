@@ -105,7 +105,13 @@ export async function saveSubscriber(email: string): Promise<boolean> {
 export async function listSubscribersKV(): Promise<{ email: string; createdAt: string }[]> {
   const kv = await getKV();
   if (!kv) return [];
-  const page = await kv.list({ prefix: "sub:", limit: 1000 });
-  const rows = await Promise.all(page.keys.map((k) => kv.get(k.name)));
+  const names: string[] = [];
+  let cursor: string | undefined;
+  do {
+    const page = await kv.list({ prefix: "sub:", cursor, limit: 1000 });
+    names.push(...page.keys.map((k) => k.name));
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+  const rows = await Promise.all(names.map((n) => kv.get(n)));
   return rows.flatMap((r) => (r ? [JSON.parse(r)] : []));
 }

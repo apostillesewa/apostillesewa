@@ -6,6 +6,7 @@ import { listInquiries, updateInquiryStatus } from "@/lib/inquiries.functions";
 import { listOrders } from "@/lib/orders.functions";
 import { statusLabel, type Order } from "@/lib/orders";
 import { whatsappDigits } from "@/lib/review-request";
+import { BackupSection } from "./BackupSection";
 
 const button = "rounded-lg border border-border px-3 py-2 text-xs font-semibold hover:bg-muted";
 const npr = (n: number) => `NPR ${n.toLocaleString("en-IN")}`;
@@ -186,6 +187,8 @@ export function TodayPanel({ onOpenOrder }: { onOpenOrder: (ref: string) => void
           );
         })}
       </Section>
+
+      <BackupSection />
     </div>
   );
 }
