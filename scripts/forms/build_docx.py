@@ -1291,6 +1291,86 @@ def cz_visa():
     d.save(CZ / "czech-long-stay-visa-form.docx")
 
 
+DK = DIR.parent / "denmark"
+
+
+def _dk_list(title, src, names, groups, tail, filename):
+    d = new_doc(src)
+    d.add_heading(title, 1)
+    fields(d, names)
+    for head, items in groups:
+        d.add_heading(head, 2)
+        for item in items:
+            checkbox(d.add_paragraph(), "  " + item)
+    fields(d, tail)
+    DK.mkdir(parents=True, exist_ok=True)
+    d.save(DK / filename)
+
+
+def dk_checklist():
+    _dk_list(
+        "Denmark spouse family reunification: tick list",
+        "New to Denmark and VFS Global information, December 2026. This is an Apostille Sewa tick list, not an official checklist",
+        ["Applicant name", "Passport number", "Sponsor name", "Sponsor\u2019s citizenship or permit and date"],
+        (
+            ("Check first", [
+                "Sponsor is a Danish or Nordic citizen, or has permanent residence for more than 3 years",
+                "Both spouses are 24 or older",
+                "Both were present at the wedding and were 18 or older",
+                "Applicant has visited Denmark (ask if not)",
+                "Integration points counted: 4 of 6"]),
+            ("Nepal papers", [
+                "Marriage certificate, attested by MOFA and legalised by the Danish Embassy",
+                "Divorce decree or death certificate for any earlier marriage",
+                "Translations to Danish or English",
+                "English B1, education and work papers, if used"]),
+            ("To submit", [
+                "Case order ID and fee receipt",
+                "Application Part 1, signed",
+                "Passport copy, all pages and cover",
+                "Originals and copies for VFS",
+                "Biometrics given"]),
+            ("Sponsor", [
+                "Part 2 sent, normally within 14 days",
+                "Home documents",
+                "Self-support and education or work papers",
+                "Financial guarantee when the Immigration Service asks"]),
+        ),
+        ["VFS appointment date", "Date application submitted"],
+        "denmark-spouse-reunification-checklist.docx")
+
+
+def dk_remarriage():
+    _dk_list(
+        "Divorce and remarriage papers for Denmark: tick list",
+        "Agency of Family Law information, December 2026. This is an Apostille Sewa tick list, not an official checklist",
+        ["Your name", "Passport number", "Partner name"],
+        (
+            ("Earlier marriage", [
+                "Court divorce decision, every page (or death certificate)",
+                "Divorce registration certificate from the ward office",
+                "MOFA attestation",
+                "Danish Embassy legalisation, New Delhi",
+                "Translation to Danish, English or German"]),
+            ("Never married before", [
+                "Unmarried certificate from the ward office",
+                "MOFA attestation and Danish Embassy legalisation"]),
+            ("Marrying in Denmark", [
+                "Passport, all pages including blank ones",
+                "Proof both of you may lawfully enter and stay",
+                "Children\u2019s birth certificates, if you have children together",
+                "11b declaration, if needed",
+                "Fee paid: DKK 2,100",
+                "Wedding within 4 months of the certificate"]),
+            ("Marrying in Nepal", [
+                "Divorce final before the new wedding",
+                "Both present in person",
+                "Marriage registered, then legalised"]),
+        ),
+        ["Embassy appointment date", "Certificate issue date"],
+        "denmark-divorce-remarriage-checklist.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -1330,3 +1410,5 @@ if __name__ == "__main__":
     bg_visa_d()
     cz_checklist()
     cz_visa()
+    dk_checklist()
+    dk_remarriage()

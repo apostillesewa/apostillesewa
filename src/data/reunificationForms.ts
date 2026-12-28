@@ -546,6 +546,70 @@ export const FORMS: ReunificationForm[] = [
     ],
   },
   {
+    id: "dk-spouse-list",
+    country: "denmark",
+    title: "Spouse reunification tick list",
+    description: "Our own tick list for husbands, wives and partners. Not an official checklist.",
+    issuer: "Apostille Sewa",
+    edition: "December 2026",
+    updated: "2026-12-28",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/denmark/denmark-spouse-reunification-checklist.pdf",
+        sizeKB: 52,
+        note: "Print and fill",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/denmark/denmark-spouse-reunification-checklist.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
+    id: "dk-remarriage-list",
+    country: "denmark",
+    title: "Divorce and remarriage tick list",
+    description: "Papers for a divorce certificate, unmarried certificate and a new marriage.",
+    issuer: "Apostille Sewa",
+    edition: "December 2026",
+    updated: "2026-12-28",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/denmark/denmark-divorce-remarriage-checklist.pdf",
+        sizeKB: 50,
+        note: "Print and fill",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/denmark/denmark-divorce-remarriage-checklist.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
+    id: "dk-sg1",
+    country: "denmark",
+    title: "SG1: other adult relatives",
+    description:
+      "Only for adults who are not a spouse, partner or minor child. Husbands and wives use FA1.",
+    issuer: "Danish Immigration Service",
+    edition: "SG1_en_250326",
+    updated: "2026-12-28",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/denmark/denmark-sg1-other-adult-relative.pdf",
+        sizeKB: 1221,
+        note: "Official form",
+      },
+    ],
+  },
+  {
     id: "at-visa-d",
     country: "austria",
     title: "Visa D application form (D1)",
