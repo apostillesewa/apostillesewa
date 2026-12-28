@@ -59,8 +59,8 @@ const SECTIONS: { h: string; body: React.ReactNode }[] = [
     h: "Where it is stored",
     body: (
       <>
-        Form submissions are stored on Cloudflare (Workers KV) and in our Supabase database, and are visible only to
-        authorised Apostille Sewa staff. Physical and scanned documents you send us for a service are used only for
+        Form submissions are stored on Cloudflare (Workers KV) and are visible only to authorised Apostille Sewa
+        staff. Older submissions may also remain in our previous database provider, Supabase. Physical and scanned documents you send us for a service are used only for
         that service and shared only with the offices, embassies and licensed partners needed to complete it.
       </>
     ),

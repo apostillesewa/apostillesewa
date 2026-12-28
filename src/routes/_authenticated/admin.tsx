@@ -1,11 +1,10 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import {
   Loader2, LogOut, FileText, Inbox, Mail, Plus, Pencil, Trash2, ExternalLink, Eye, ShieldCheck, Truck, ReceiptText,
 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 import { getMyRoles } from "@/lib/auth.functions";
 import {
   listAllPostsAdmin, getPostAdmin, upsertPost, deletePost,
@@ -25,7 +24,6 @@ export const Route = createFileRoute("/_authenticated/admin")({
 type Tab = "posts" | "orders" | "quote" | "inquiries" | "newsletter";
 
 function AdminDashboard() {
-  const navigate = useNavigate();
   const [tab, setTab] = useState<Tab>("posts");
   const [draft, setDraft] = useState<OrderDraft>();
   const fetchRoles = useServerFn(getMyRoles);
@@ -44,11 +42,7 @@ function AdminDashboard() {
   const isAdmin = rolesInfo?.roles?.includes("admin") ?? false;
   const isEditor = isAdmin || (rolesInfo?.roles?.includes("editor") ?? false);
 
-  const signOut = async () => {
-    await supabase.auth.signOut().catch(() => {});
-    if (rolesInfo?.via === "cloudflare") window.location.assign("/cdn-cgi/access/logout");
-    else navigate({ to: "/login" });
-  };
+  const signOut = () => window.location.assign("/cdn-cgi/access/logout");
 
   if (rolesLoading) {
     return <CenterLoader />;
@@ -83,9 +77,7 @@ function AdminDashboard() {
             </span>
           </Link>
           <span className="ml-auto mr-3 hidden text-xs text-muted-foreground sm:inline">
-            {rolesInfo?.via === "cloudflare"
-              ? `Signed in with Cloudflare: ${rolesInfo.userId}`
-              : "Signed in with password"}
+            Signed in: {rolesInfo?.userId}
           </span>
           <button onClick={signOut} className="inline-flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-xs font-semibold text-foreground hover:bg-muted">
             <LogOut className="h-3.5 w-3.5" /> Sign out

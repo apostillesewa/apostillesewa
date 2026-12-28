@@ -1,10 +1,9 @@
-import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
   Link,
   createRootRouteWithContext,
   useRouter,
-  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -148,42 +147,17 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const router = useRouter();
 
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthSync router={router} />
+      <ContactTracking />
       <Outlet />
     </QueryClientProvider>
   );
 }
 
-// Supabase is only needed for sign-in and admin, so other visitors never download it.
-function AuthSync({ router }: { router: ReturnType<typeof useRouter> }) {
-  const qc = useQueryClient();
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const needsAuth =
-    /^\/(admin|login|signin)/.test(pathname) ||
-    (typeof window !== "undefined" && /access_token=|[?&]code=/.test(window.location.href));
-
+// Counts taps on WhatsApp and phone links.
+function ContactTracking() {
   useEffect(() => listenForContactClicks(), []);
-
-  useEffect(() => {
-    if (!needsAuth) return;
-    let stop: (() => void) | undefined;
-    let cancelled = false;
-    import("@/integrations/supabase/client").then(({ supabase }) => {
-      if (cancelled) return;
-      const { data } = supabase.auth.onAuthStateChange(() => {
-        qc.invalidateQueries();
-        router.invalidate();
-      });
-      stop = () => data.subscription.unsubscribe();
-    });
-    return () => {
-      cancelled = true;
-      stop?.();
-    };
-  }, [needsAuth, qc, router]);
   return null;
 }

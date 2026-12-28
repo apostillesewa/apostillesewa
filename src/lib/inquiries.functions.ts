@@ -1,8 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { assertAdmin, requireStaff } from "@/lib/staff-auth";
-import type { Database } from "@/integrations/supabase/types";
-import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { sendTeamAlert } from "./notify.server";
 import { saveLead, listLeads, setLeadStatus } from "./lead-store.server";
 
@@ -29,28 +27,8 @@ export const submitInquiry = createServerFn({ method: "POST" })
       source: data.source,
     };
 
-    // 1) Primary store: Cloudflare KV (env.KV). Returns null when KV isn't bound (local dev).
-    let kvLead: Awaited<ReturnType<typeof saveLead>> = null;
-    try {
-      kvLead = await saveLead(record);
-    } catch (e) {
-      console.error("KV lead save failed", e);
-    }
-
-    // 2) Mirror to Supabase (keeps the existing admin dashboard working).
-    //    Reuse the KV id so the two copies merge into one row in the admin list.
-    // The database client throws when its secret key is not set, so catch that too.
-    let failed: string | null = null;
-    try {
-      const { error } = await supabaseAdmin
-        .from("inquiries")
-        .insert({ ...(kvLead ? { id: kvLead.id } : {}), ...record });
-      failed = error?.message ?? null;
-    } catch (e) {
-      failed = e instanceof Error ? e.message : String(e);
-    }
-    if (failed && !kvLead) throw new Error(failed); // both stores failed
-    if (failed) console.error("Supabase mirror failed", failed);
+    // Stored in Cloudflare KV. Fail loudly so the visitor knows to try again.
+    if (!(await saveLead(record))) throw new Error("Could not save your request.");
     // No name, phone or message: those stay in the admin panel.
     const problem = await sendTeamAlert([
       "New website request",
@@ -72,39 +50,10 @@ export const listInquiries = createServerFn({ method: "GET" })
   .middleware([requireStaff])
   .handler(async ({ context }) => {
     assertAdmin(context);
-    // Very old requests exist only in the old database. New ones are in Cloudflare.
-    type Row = Database["public"]["Tables"]["inquiries"]["Row"];
-    let rows: Row[] = [];
-    const old = await context.staff.supabase
-      ?.from("inquiries")
-      .select("*")
-      .order("created_at", { ascending: false })
-      .limit(500);
-    if (old?.error) console.error("Old database read failed", old.error.message);
-    else rows = old?.data ?? [];
-    // Merge leads that only exist in KV (e.g. Supabase was down) — KV wins on status.
-    let kvRows: Awaited<ReturnType<typeof listLeads>> = [];
-    try {
-      kvRows = await listLeads(500);
-    } catch (e) {
-      console.error("KV list failed", e);
-    }
-    const byId = new Map(rows.map((r) => [r.id, r]));
-    for (const l of kvRows) {
-      byId.set(l.id, {
-        ...(byId.get(l.id) ?? {}),
-        id: l.id,
-        name: l.name,
-        email: l.email,
-        phone: l.phone,
-        country: l.country,
-        message: l.message,
-        source: l.source,
-        status: l.status,
-        created_at: l.createdAt,
-      } as (typeof rows)[number]);
-    }
-    return [...byId.values()].sort((a, b) => b.created_at.localeCompare(a.created_at));
+    const leads = await listLeads(500);
+    return leads
+      .map(({ createdAt, ...lead }) => ({ ...lead, created_at: createdAt }))
+      .sort((a, b) => b.created_at.localeCompare(a.created_at));
   });
 
 export const updateInquiryStatus = createServerFn({ method: "POST" })
@@ -119,18 +68,8 @@ export const updateInquiryStatus = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     assertAdmin(context);
-    const old = await context.staff.supabase
-      ?.from("inquiries")
-      .update({ status: data.status })
-      .eq("id", data.id);
-    let kvOk = false;
-    try {
-      kvOk = await setLeadStatus(data.id, data.status);
-    } catch (e) {
-      console.error("KV status update failed", e);
-    }
-    if (!kvOk && (!old || old.error)) {
-      throw new Error(old?.error?.message ?? "Could not update this request.");
+    if (!(await setLeadStatus(data.id, data.status))) {
+      throw new Error("Could not update this request.");
     }
     return { ok: true };
   });
