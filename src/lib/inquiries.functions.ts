@@ -4,6 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
+import { sendTeamAlert } from "./notify.server";
 import { saveLead, listLeads, setLeadStatus } from "./lead-store.server";
 
 const InquiryInput = z.object({
@@ -49,6 +50,13 @@ export const submitInquiry = createServerFn({ method: "POST" })
     }
     if (failed && !kvLead) throw new Error(failed); // both stores failed
     if (failed) console.error("Supabase mirror failed", failed);
+    // No name, phone or message: those stay in the admin panel.
+    const problem = await sendTeamAlert([
+      "New website request",
+      `From: ${record.source} form`,
+      ...(record.country ? [`Country: ${record.country}`] : []),
+    ]);
+    if (problem) console.warn("Team alert not sent.", problem);
     return { ok: true };
   });
 
@@ -64,6 +72,13 @@ async function assertAdmin({ supabase, userId }: AuthContext) {
   if (error) throw new Error(error.message);
   if (!data) throw new Error("Forbidden: admin role required");
 }
+
+export const testTeamAlert = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    await assertAdmin(context);
+    return { problem: await sendTeamAlert(["Test alert: your website alerts are working."]) };
+  });
 
 export const listInquiries = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])

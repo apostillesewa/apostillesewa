@@ -10,7 +10,7 @@ import { getMyRoles } from "@/lib/auth.functions";
 import {
   listAllPostsAdmin, getPostAdmin, upsertPost, deletePost,
 } from "@/lib/github-blog.functions";
-import { listInquiries, updateInquiryStatus } from "@/lib/inquiries.functions";
+import { listInquiries, testTeamAlert, updateInquiryStatus } from "@/lib/inquiries.functions";
 import { listSubscribers } from "@/lib/newsletter.functions";
 import { reviewRequestUrl } from "@/lib/review-request";
 import { LogoMark } from "@/components/site/Logo";
@@ -477,6 +477,8 @@ function InquiriesPanel({
 }) {
   const fetchAll = useServerFn(listInquiries);
   const setStatus = useServerFn(updateInquiryStatus);
+  const sendTest = useServerFn(testTeamAlert);
+  const test = useMutation({ mutationFn: () => sendTest() });
   const qc = useQueryClient();
   const { data, isLoading } = useQuery({ queryKey: ["admin-inquiries"], queryFn: () => fetchAll() });
   const mut = useMutation({
@@ -488,6 +490,23 @@ function InquiriesPanel({
     <div>
       <h2 className="text-lg font-bold text-foreground">Inquiries</h2>
       <p className="text-xs text-muted-foreground">{data?.length ?? 0} submissions</p>
+      <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+        <button
+          type="button"
+          className="rounded-lg border border-border bg-card px-3 py-2 font-semibold hover:bg-muted"
+          disabled={test.isPending}
+          onClick={() => test.mutate()}
+        >
+          Send a test alert
+        </button>
+        <span className="text-muted-foreground" aria-live="polite">
+          {test.isPending
+            ? "Sending…"
+            : test.error
+              ? test.error.message
+              : test.data && (test.data.problem ?? "Sent. Check Telegram.")}
+        </span>
+      </div>
       <div className="mt-5 overflow-hidden rounded-xl border border-border bg-card">
         {isLoading ? <div className="flex justify-center py-10"><Loader2 className="h-5 w-5 animate-spin text-primary" /></div>
           : !data?.length ? <div className="px-6 py-10 text-center text-sm text-muted-foreground">No inquiries yet.</div>
