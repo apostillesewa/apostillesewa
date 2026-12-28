@@ -1225,6 +1225,72 @@ def bg_visa_d():
     d.save(BG / "bulgaria-visa-d-form.docx")
 
 
+CZ = DIR.parent / "czech-republic"
+
+
+def cz_checklist():
+    d = new_doc("Czech Immigration Portal and Czech Embassy New Delhi information, December 2026. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("Czech family reunification: tick list for Nepali families", 1)
+    fields(d, ["Applicant name", "Passport number", "Sponsor name", "Sponsor\u2019s permit type and arrival date"])
+    for head, items in (
+        ("Sponsor (in the Czech Republic)", [
+            "Waiting time met (employee card: over 6 months; most others: over 15 months; Blue Card: none)",
+            "Copy of residence card or visa",
+            "Proof of accommodation (lease or owner\u2019s notarised confirmation)",
+            "Proof of regular income for the whole family"]),
+        ("Before booking", [
+            "Marriage or birth certificate attested by MOFA",
+            "Police certificate (15 and over) attested by MOFA",
+            "Superlegalisation at the Czech Embassy, New Delhi",
+            "Official Czech translations",
+            "E-mail to newdelhi.family@mzv.gov.cz with passport, purpose proof and sponsor permit"]),
+        ("At the appointment (two sets: originals and copies)", [
+            "Correct official application form, signed",
+            "Original passport and copy of data page",
+            "One photograph 3.5 x 4.5 cm",
+            "Certificates and translations",
+            "Police certificate",
+            "Proof of accommodation and funds, not older than 180 days",
+            "Visa or permit fee"]),
+        ("After approval", [
+            "Medical insurance",
+            "Entry visa in passport",
+            "Report and give biometrics within 3 working days of arrival"]),
+    ):
+        d.add_heading(head, 2)
+        for item in items:
+            checkbox(d.add_paragraph(), "  " + item)
+    fields(d, ["Appointment date", "Date application submitted"])
+    CZ.mkdir(parents=True, exist_ok=True)
+    d.save(CZ / "czech-family-reunification-checklist.docx")
+
+
+def cz_visa():
+    d = new_doc("Czech application for long-stay visa")
+    d.add_heading("Application for long-stay visa", 1)
+    d.add_paragraph("Each passport needs its own application. Fill in block letters in the Czech language. Dates are day, month, year. This working copy is for preparing answers; submit the official form.")
+    fields(d, ["1. Surname", "2. Surname at birth", "3. First names", "4. Date of birth", "5. Place and country of birth",
+               "6. Nationality at birth (code)", "7. Current nationality (code)"])
+    options(d, "8. Sex", ["Male", "Female"])
+    options(d, "9. Marital status", ["Single", "Married", "Separated", "Divorced", "Widow(er)", "Registered", "Other"])
+    fields(d, ["10. Father\u2019s surname and name", "11. Mother\u2019s surname and name", "12. Type of travel document",
+               "13. Number", "14. Issued by (code)", "15. Date of issue", "16. Valid until",
+               "17. Permission to return to country of residence (if not your own country)", "18. Current occupation",
+               "19. Employer or school: name, address, phone", "20. Employer or school after entry",
+               "21. Long-term residence abroad: address, phone", "22. Previous stay in the Czech Republic over 3 months",
+               "23. Address of stay in the Czech Republic", "24. Postal address if different", "25. Days of visa requested",
+               "26. Czech visas in the past three years", "27. Previous stays in Schengen states",
+               "28. Purpose of stay (and details)", "29. Date of arrival", "30. Date of departure", "31. Place of entry",
+               "32. Means of transport", "33. Inviting person or company: name, address, phone, e-mail",
+               "34. Who pays for the stay", "35. Means of support and insurance", "36. Spouse: names, date and place of birth, nationality",
+               "37. Children: names, place and date of birth", "38. Home address", "39. Telephone", "40. E-mail"])
+    d.add_paragraph("Read the statements on page 5 of the official form before you sign.")
+    fields(d, ["Place and date"])
+    signature(d, "Applicant\u2019s signature (guardian for a minor)")
+    CZ.mkdir(parents=True, exist_ok=True)
+    d.save(CZ / "czech-long-stay-visa-form.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -1262,3 +1328,5 @@ if __name__ == "__main__":
     be_sheet()
     bg_checklist()
     bg_visa_d()
+    cz_checklist()
+    cz_visa()

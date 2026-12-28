@@ -500,6 +500,52 @@ export const FORMS: ReunificationForm[] = [
     ],
   },
   {
+    id: "cz-long-stay-visa",
+    country: "czech-republic",
+    title: "Long-stay visa application form",
+    description: "For the long-term visa route only. The residence permit uses a different form.",
+    issuer: "Czech Republic",
+    edition: "Application for long-stay visa",
+    updated: "2026-12-28",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/czech-republic/czech-long-stay-visa-form.pdf",
+        sizeKB: 526,
+        note: "Official form",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/czech-republic/czech-long-stay-visa-form.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
+    id: "cz-checklist",
+    country: "czech-republic",
+    title: "Family reunification tick list",
+    description: "Our own tick list for the sponsor and the applicant. Not an official checklist.",
+    issuer: "Apostille Sewa",
+    edition: "December 2026",
+    updated: "2026-12-28",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/czech-republic/czech-family-reunification-checklist.pdf",
+        sizeKB: 55,
+        note: "Print and fill",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/czech-republic/czech-family-reunification-checklist.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
     id: "at-visa-d",
     country: "austria",
     title: "Visa D application form (D1)",

@@ -3,6 +3,15 @@
 // An item with no entry here is sent in English only, so add one when you add an item.
 
 export const ITEM_NEPALI: Record<string, string> = {
+  "A qualifying Czech permit": "योग्य चेक बसोबास अनुमति",
+  "Regular family income": "परिवारको नियमित आम्दानी",
+  "Proof of accommodation": "बसोबासको प्रमाण",
+  "Copy of the sponsor's residence card": "स्पोन्सरको बसोबास कार्डको प्रतिलिपि",
+  "Official application form": "आधिकारिक आवेदन फारम",
+  "Original passport and a copy": "सक्कल राहदानी र प्रतिलिपि",
+  "One recent photograph": "हालसालै खिचेको एक प्रति फोटो",
+  "Proof of accommodation and funds": "बसोबास र रकमको प्रमाण",
+  "Medical insurance": "स्वास्थ्य बीमा",
   "At least one year of permitted residence": "कम्तीमा एक वर्षको बसोबास अनुमति",
   "Family reunification application": "परिवार पुनर्मिलनको निवेदन",
   "Stable income without social assistance": "सामाजिक सहायता बिनाको स्थिर आम्दानी",
