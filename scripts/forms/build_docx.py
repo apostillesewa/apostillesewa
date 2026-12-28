@@ -900,6 +900,82 @@ def si_details():
     d.save(SI / "slovenia-residence-details-sheet.docx")
 
 
+MX = DIR.parent / "mexico"
+
+
+def mx_checklist():
+    d = new_doc("published Mexican Embassy requirements, December 2026. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("Mexico Family Reunification Tick List", 1)
+    d.add_paragraph("Our own list to help you prepare. The Embassy of Mexico and INM may ask for more.")
+    for head, items in (
+        ("Sponsor in Mexico", [
+            "Mexican ID, or resident card and passport (copies)",
+            "Income or savings: 220 UMA for each family member",
+            "Mexican salary slips, last 6 months (New Delhi route)",
+            "Mexican bank statements, last 12 months (New Delhi route)",
+            "Income tax return acknowledgment, one year (New Delhi route)",
+            "INM authorisation (route that starts in Mexico)",
+        ]),
+        ("Each family member in Nepal", [
+            "Passport valid at least six months, and a copy",
+            "Visa application form and photo",
+            "Marriage or birth certificate, original and copy",
+            "Nepal MOFA attestation",
+            "Embassy of Nepal, New Delhi attestation",
+            "Embassy of Mexico, New Delhi legalisation",
+            "Spanish translation",
+            "Appointment confirmation from citas.sre.gob.mx",
+            "Visa fee: US$56 in Indian rupees",
+        ]),
+        ("After arrival", ["Apply to INM for the resident card within 30 days"]),
+    ):
+        d.add_heading(head, 2)
+        for item in items:
+            checkbox(d.add_paragraph(), "  " + item)
+    fields(d, ["Sponsor name", "Applicant name", "Passport number", "Appointment date"])
+    MX.mkdir(parents=True, exist_ok=True)
+    d.save(MX / "mexico-family-reunification-checklist.docx")
+
+
+def mx_visa_form():
+    d = new_doc("Mexico Visa Application Form, Secretar\u00eda de Relaciones Exteriores")
+    d.add_heading("Visa Application Form, Mexico", 1)
+    d.add_paragraph("Each applicant fills in their own form.")
+    fields(d, ["Consular office"])
+    options(d, "Type of visa", ["Visitor/Tourist", "Long-term Visitor/Tourist", "Work Visa",
+            "Visitor conducting adoption proceedings", "Student", "Temporary Residence",
+            "Permanent Residence", "Diplomatic", "Official", "Service"])
+    options(d, "Passport type", ["Ordinary / Regular", "No Ordinary / Special", "Laissez-Passer"])
+    d.add_heading("I. Personal Information", 2)
+    fields(d, ["1. Given name(s)", "2. First surname", "3. Second surname"])
+    options(d, "4. Sex", ["Female", "Male", "Choose no specification"])
+    fields(d, ["5. Date of birth (DD/MM/YYYY)", "6. Age", "7. Country/territory of birth", "8. Nationality",
+               "9. Passport/travel document number", "9a. Issuing country", "9b. Date issued",
+               "9c. Date of expiry (DD/MM/YYYY)"])
+    d.add_heading("II. Additional Information", 2)
+    options(d, "10. Marital status", ["Single", "Married", "Common law"])
+    fields(d, ["11. Current residential address", "12. Phone number", "13. E-mail address", "14. Occupation",
+               "15. Company name or institution", "16. Country of residence"])
+    options(d, "17. Legal migratory status", ["Yes", "No"])
+    options(d, "18. Ever convicted of a criminal offence in Mexico or another country?", ["Yes", "No"])
+    fields(d, ["19. If yes, explanation"])
+    d.add_heading("III. Purpose and Information of your Travel", 2)
+    fields(d, ["20. Date you plan to travel to Mexico (DD/MM/YYYY)", "21. City/state of entry"])
+    options(d, "22. Length of stay", ["Less than 180 days", "Between 180 days and 4 years", "Definitive"])
+    options(d, "23. Visited Mexico before?", ["Yes", "No"])
+    options(d, "24. Ever been ordered to leave Mexico?", ["Yes", "No"])
+    fields(d, ["25. If yes, explanation", "26. Purpose of your visit"])
+    d.add_heading("Supporting documents attached", 2)
+    fields(d, ["1)", "2)", "3)", "4)", "5)"])
+    d.add_paragraph("Read the statements on page 2 of the official form. By signing you confirm that the "
+                    "information is truthful, complete and correct.")
+    fields(d, ["Place and date"])
+    signature(d, "Applicant\u2019s name and signature")
+    signature(d, "Parent/guardian 1 (minors only)")
+    signature(d, "Parent/guardian 2 (minors only)")
+    d.save(MX / "mexico-visa-application-form.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -927,3 +1003,5 @@ if __name__ == "__main__":
     si_checklist()
     si_details()
     print("Built:", *sorted(p.name for p in [*DIR.glob("*.docx"), *RO.glob("*.docx")]), sep="\n  ")
+    mx_checklist()
+    mx_visa_form()

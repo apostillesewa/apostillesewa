@@ -1,3 +1,4 @@
+import MX from "country-flag-icons/react/3x2/MX";
 import OM from "country-flag-icons/react/3x2/OM";
 import BH from "country-flag-icons/react/3x2/BH";
 import TR from "country-flag-icons/react/3x2/TR";
@@ -52,7 +53,7 @@ import SK from "country-flag-icons/react/3x2/SK";
 const MAP = {
   OM, BH, TR, MY, JP, KR, AU, MU, AE, KW, QA, SA, AT, BE, BG, CH, CY, CZ, DE, DK, EE, ES, FI, FR, GB, GR, HR, HU,
   IE, IS, IT, LI, LT, LU, LV, MD, MK, MT, NL, NO, PL, PT, RO, SE, SI, SK,
-  AL, BA, ME, RS,
+  AL, BA, ME, RS, MX,
 } as const;
 
 export type CountryCode = keyof typeof MAP;

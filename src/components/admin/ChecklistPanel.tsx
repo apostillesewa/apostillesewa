@@ -5,6 +5,7 @@ import { ITEM_NEPALI } from "@/data/checklistNepali";
 import { DOCUMENT_PAGES } from "@/data/documents";
 import * as croatia from "@/data/reunificationCroatia";
 import { TRACKS } from "@/data/reunificationMalta";
+import * as mexico from "@/data/reunificationMexico";
 import * as poland from "@/data/reunificationPoland";
 import * as portugal from "@/data/reunificationPortugal";
 import * as romania from "@/data/reunificationRomania";
@@ -35,6 +36,7 @@ const VISAS: Visa[] = [
     sponsor: t.sponsor,
     applicant: t.applicant,
   })),
+  visa("Mexico", "mexico", mexico),
   visa("Poland", "poland", poland),
   visa("Portugal", "portugal", portugal),
   visa("Romania", "romania", romania),

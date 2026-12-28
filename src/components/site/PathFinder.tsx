@@ -31,7 +31,8 @@ const PAGE_KINDS: Record<string, string> = {
 
 const GROUPS = [
   { label: "Gulf", list: COUNTRIES.filter((c) => c.region === "Gulf") },
-  { label: "Europe and UK", list: COUNTRIES.filter((c) => c.region !== "Gulf" && c.region !== "Asia and Pacific") },
+  { label: "Europe and UK", list: COUNTRIES.filter((c) => c.region !== "Gulf" && c.region !== "Asia and Pacific" && c.region !== "Latin America") },
+  { label: "Latin America", list: COUNTRIES.filter((c) => c.region === "Latin America") },
   { label: "Asia and Pacific", list: COUNTRIES.filter((c) => c.region === "Asia and Pacific") },
 ];
 

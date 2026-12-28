@@ -20,6 +20,53 @@ const MT = "/downloads/family-reunification/malta";
 
 export const FORMS: ReunificationForm[] = [
   {
+    id: "mx-visa-form",
+    country: "mexico",
+    title: "Visa application form",
+    description:
+      "Each applicant fills in their own. See our box-by-box guide in the articles below.",
+    issuer: "Secretaría de Relaciones Exteriores, Mexico",
+    edition: "File dated March 2024",
+    updated: "2026-12-28",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/mexico/mexico-visa-application-form.pdf",
+        sizeKB: 351,
+        note: "Official form",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/mexico/mexico-visa-application-form.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
+    id: "mx-checklist",
+    country: "mexico",
+    title: "Family reunification tick list",
+    description: "Our own tick list for the sponsor and the family. Not an official checklist.",
+    issuer: "Apostille Sewa",
+    edition: "December 2026",
+    updated: "2026-12-28",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/mexico/mexico-family-reunification-checklist.pdf",
+        sizeKB: 50,
+        note: "Print and tick",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/mexico/mexico-family-reunification-checklist.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
     id: "mt-form-g01",
     country: "malta",
     title: "Form G.01 (family reunification)",

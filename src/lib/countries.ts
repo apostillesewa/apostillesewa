@@ -1,6 +1,6 @@
 import type { CountryCode } from "@/components/site/Flag";
 
-export type Region = "Gulf" | "Schengen" | "EU (non-Schengen)" | "Non-EU" | "Asia and Pacific";
+export type Region = "Gulf" | "Schengen" | "EU (non-Schengen)" | "Non-EU" | "Asia and Pacific" | "Latin America";
 
 export type RouteStep = { step: string; detail: string };
 
@@ -44,6 +44,30 @@ export const GENERAL_STEPS: RouteStep[] = [
 ];
 
 export const COUNTRIES: Country[] = [
+  {
+    slug: "mexico",
+    code: "MX",
+    name: "Mexico",
+    region: "Latin America",
+    keywords: ["mexico"],
+    note: "Nepali documents for Mexico, legalised through the Embassy of Mexico in New Delhi.",
+    steps: [
+      PREPARE,
+      MOFA,
+      { step: "Embassy of Nepal, New Delhi", detail: "Attestation of the MOFA-attested original." },
+      {
+        step: "Embassy of Mexico, New Delhi",
+        detail:
+          "Legalisation, US$56. Needs the original, an authority letter from the owner and ID copies.",
+      },
+      { step: "Spanish translation", detail: "As the Mexican office that receives it requires." },
+    ],
+    source: {
+      label: "Embassy of Mexico in India",
+      url: "https://embamex.sre.gob.mx/india/en/consulares/servicios-consulares",
+      checked: "December 2026",
+    },
+  },
   {
     slug: "uae",
     code: "AE",

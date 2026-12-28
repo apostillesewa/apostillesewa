@@ -3,6 +3,16 @@
 // An item with no entry here is sent in English only, so add one when you add an item.
 
 export const ITEM_NEPALI: Record<string, string> = {
+  "Mexican nationality or residence": "मेक्सिकोको नागरिकता वा रेसिडेन्स",
+  "Copy of residence card and passport": "रेसिडेन्ट कार्ड र राहदानीको प्रतिलिपि",
+  "Enough income or savings": "पर्याप्त आम्दानी वा बचत",
+  "Mexican salary slips": "मेक्सिकोको तलब पर्ची",
+  "Mexican bank statements": "मेक्सिकोको बैंक स्टेटमेन्ट",
+  "Income tax return acknowledgment": "आयकर विवरण बुझाएको प्रमाण",
+  "INM authorisation": "INM को स्वीकृति",
+  "Passport and copy": "राहदानी र प्रतिलिपि",
+  "Spanish translation": "स्पेनिश अनुवाद",
+  "Appointment confirmation": "अपोइन्टमेन्ट पुष्टि पत्र",
   // Family visa: the sponsor abroad
   "Check you qualify": "आफू योग्य छ कि जाँच्नुहोस्",
   "Form G.01 for each family member": "प्रत्येक परिवार सदस्यका लागि Form G.01",

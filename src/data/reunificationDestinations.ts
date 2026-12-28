@@ -10,12 +10,13 @@ export const REGIONS = [
   { id: "schengen", label: "Schengen" },
   { id: "balkans", label: "Balkans" },
   { id: "gulf", label: "Gulf (GCC)" },
+  { id: "americas", label: "Latin America" },
 ] as const;
 
 export type ReunificationRegion = (typeof REGIONS)[number]["id"];
 
 /** Countries with a verified, published family reunification guide. */
-const GUIDE_SLUGS = ["malta", "romania", "portugal", "croatia", "uae", "poland", "slovenia"];
+const GUIDE_SLUGS = ["malta", "romania", "portugal", "croatia", "uae", "poland", "slovenia", "mexico"];
 
 /** Shown on every destination without a guide. */
 export const INTAKE_STATUS = "Legalization & Intake Available / Rules Updating";
@@ -37,6 +38,7 @@ const SB: ReunificationRegion[] = ["schengen", "balkans"];
 const G: ReunificationRegion[] = ["gulf"];
 
 const RECORDS: Record[] = [
+  { slug: "mexico", regions: ["americas"] },
   { slug: "malta", regions: S },
   ...[
     "austria",

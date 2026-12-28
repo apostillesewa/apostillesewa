@@ -29,7 +29,7 @@ import {
 } from "@/lib/contact";
 import { submitInquiry } from "@/lib/inquiries.functions";
 
-const DESTINATIONS = ["Poland", "Germany", "Croatia", "Malta", "Portugal", "Cyprus", "Czech Republic", "Other / Undecided"];
+const DESTINATIONS = ["Poland", "Germany", "Croatia", "Malta", "Portugal", "Cyprus", "Czech Republic", "Mexico", "Other / Undecided"];
 
 export const Route = createFileRoute("/contact-us")({
   head: () => ({

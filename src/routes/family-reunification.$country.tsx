@@ -7,6 +7,7 @@ import { MobileTabBar } from "@/components/site/MobileTabBar";
 import { WhatsAppButton } from "@/components/site/Shared";
 import { Flag } from "@/components/site/Flag";
 import { MaltaGuide } from "@/components/site/reunification/MaltaGuide";
+import { MexicoGuide } from "@/components/site/reunification/MexicoGuide";
 import { CroatiaGuide } from "@/components/site/reunification/CroatiaGuide";
 import { UaeGuide } from "@/components/site/reunification/UaeGuide";
 import { PolandGuide } from "@/components/site/reunification/PolandGuide";
@@ -92,7 +93,9 @@ function DestinationPage() {
 
         <NepaliSummary slug={d.slug} />
 
-        {d.slug === "malta" ? (
+        {d.slug === "mexico" ? (
+          <MexicoGuide />
+        ) : d.slug === "malta" ? (
           <MaltaGuide />
         ) : d.slug === "slovenia" ? (
           <SloveniaGuide />

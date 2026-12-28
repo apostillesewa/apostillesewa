@@ -26,7 +26,7 @@ export const Route = createFileRoute("/destinations/")({
   component: DestinationsPage,
 });
 
-const REGIONS: Country["region"][] = ["Gulf", "Schengen", "EU (non-Schengen)", "Non-EU", "Asia and Pacific"];
+const REGIONS: Country["region"][] = ["Gulf", "Schengen", "EU (non-Schengen)", "Non-EU", "Asia and Pacific", "Latin America"];
 
 function DestinationsPage() {
   return (
