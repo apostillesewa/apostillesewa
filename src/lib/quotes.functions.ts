@@ -1,9 +1,7 @@
 // Saved quotes, kept in Cloudflare KV under quote:{number}. Admins only.
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import type { SupabaseClient } from "@supabase/supabase-js";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import type { Database } from "@/integrations/supabase/types";
+import { assertAdmin, requireStaff } from "@/lib/staff-auth";
 import { getKV } from "./lead-store.server";
 
 const text = z.string().max(300);
@@ -26,22 +24,15 @@ const QuoteInput = z.object({
 
 export type SavedQuote = z.infer<typeof QuoteInput> & { number: string; createdAt: string };
 
-async function store({ supabase, userId }: { supabase: SupabaseClient<Database>; userId: string }) {
-  const { data, error } = await supabase
-    .from("user_roles")
-    .select("role")
-    .eq("user_id", userId)
-    .eq("role", "admin")
-    .maybeSingle();
-  if (error) throw new Error(error.message);
-  if (!data) throw new Error("Forbidden: admin role required");
+async function store(context: Parameters<typeof assertAdmin>[0]) {
+  assertAdmin(context);
   const kv = await getKV();
   if (!kv) throw new Error("Quote storage is not available.");
   return kv;
 }
 
 export const listQuotes = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireStaff])
   .handler(async ({ context }): Promise<SavedQuote[]> => {
     const kv = await store(context);
     const names: string[] = [];
@@ -58,7 +49,7 @@ export const listQuotes = createServerFn({ method: "GET" })
   });
 
 export const saveQuote = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireStaff])
   .inputValidator((d: z.input<typeof QuoteInput>) => QuoteInput.parse(d))
   .handler(async ({ data, context }): Promise<SavedQuote> => {
     const kv = await store(context);
@@ -75,7 +66,7 @@ export const saveQuote = createServerFn({ method: "POST" })
   });
 
 export const deleteQuote = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireStaff])
   .inputValidator((d: { number: string }) =>
     z.object({ number: z.string().regex(/^Q-[A-Z0-9]{6}$/) }).parse(d),
   )

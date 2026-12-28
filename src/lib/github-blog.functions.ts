@@ -1,8 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Database } from "@/integrations/supabase/types";
+import { assertEditor, requireStaff } from "@/lib/staff-auth";
 import {
   normalizePost,
   stringifyFrontmatter,
@@ -82,22 +80,6 @@ function ghError(op: string, e: unknown): Error {
   return new Error(`GitHub ${op} failed (${status || "no status"}): ${apiMsg}${hint}${cfg}`);
 }
 
-
-async function assertEditor({
-  supabase,
-  userId,
-}: {
-  supabase: SupabaseClient<Database>;
-  userId: string;
-}) {
-  const { data, error } = await supabase
-    .from("user_roles")
-    .select("role")
-    .eq("user_id", userId)
-    .in("role", ["admin", "editor"]);
-  if (error) throw new Error(error.message);
-  if (!data || data.length === 0) throw new Error("Forbidden: editor role required");
-}
 
 // ---------- GitHub Contents API helpers ----------
 async function ghGetFile(slug: string): Promise<{ raw: string; sha: string } | null> {
@@ -180,9 +162,9 @@ export const getPublishedPost = createServerFn({ method: "GET" })
 
 // ---------- Admin reads ----------
 export const listAllPostsAdmin = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireStaff])
   .handler(async ({ context }) => {
-    await assertEditor(context);
+    assertEditor(context);
     const files = await ghListFiles();
     const posts = await Promise.all(
       files.map(async (f) => {
@@ -204,12 +186,12 @@ export const listAllPostsAdmin = createServerFn({ method: "GET" })
   });
 
 export const getPostAdmin = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireStaff])
   .inputValidator((d: { id: string }) =>
     z.object({ id: z.string().min(1).max(160).regex(slugRe) }).parse(d)
   )
   .handler(async ({ data, context }) => {
-    await assertEditor(context);
+    assertEditor(context);
     const got = await ghGetFile(data.id);
     if (!got) return null;
     const p = normalizePost(data.id, got.raw);
@@ -231,10 +213,10 @@ const PostInput = z.object({
 });
 
 export const upsertPost = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireStaff])
   .inputValidator((d: unknown) => PostInput.parse(d))
   .handler(async ({ data, context }) => {
-    await assertEditor(context);
+    assertEditor(context);
     const { owner, repo, branch, dir } = ghConfig();
     const octokit = await getOctokit();
 
@@ -302,12 +284,12 @@ export const upsertPost = createServerFn({ method: "POST" })
   });
 
 export const deletePost = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireStaff])
   .inputValidator((d: { id: string }) =>
     z.object({ id: z.string().min(1).max(160).regex(slugRe) }).parse(d)
   )
   .handler(async ({ data, context }) => {
-    await assertEditor(context);
+    assertEditor(context);
     const { owner, repo, branch, dir } = ghConfig();
     const octokit = await getOctokit();
     const existing = await ghGetFile(data.id);

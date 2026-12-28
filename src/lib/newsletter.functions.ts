@@ -1,8 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { assertAdmin, requireStaff } from "@/lib/staff-auth";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { saveSubscriber } from "./lead-store.server";
+import { listSubscribersKV, saveSubscriber } from "./lead-store.server";
 
 export const subscribeNewsletter = createServerFn({ method: "POST" })
   .inputValidator((d: { email: string }) =>
@@ -30,19 +30,19 @@ export const subscribeNewsletter = createServerFn({ method: "POST" })
   });
 
 export const listSubscribers = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireStaff])
   .handler(async ({ context }) => {
-    const { data: roles } = await context.supabase
-      .from("user_roles")
-      .select("role")
-      .eq("user_id", context.userId)
-      .eq("role", "admin");
-    if (!roles || roles.length === 0) throw new Error("Forbidden");
-    const { data, error } = await context.supabase
-      .from("newsletter_subscribers")
+    assertAdmin(context);
+    const byEmail = new Map<string, { id: string; email: string; created_at: string }>();
+    // Older sign-ups are in the old database, newer ones in Cloudflare.
+    const old = await context.staff.supabase
+      ?.from("newsletter_subscribers")
       .select("*")
-      .order("created_at", { ascending: false })
       .limit(1000);
-    if (error) throw new Error(error.message);
-    return data ?? [];
+    if (old?.error) console.error("Old database read failed", old.error.message);
+    for (const row of old?.data ?? []) byEmail.set(row.email, row);
+    for (const s of await listSubscribersKV()) {
+      byEmail.set(s.email, { id: s.email, email: s.email, created_at: s.createdAt });
+    }
+    return [...byEmail.values()].sort((a, b) => b.created_at.localeCompare(a.created_at));
   });

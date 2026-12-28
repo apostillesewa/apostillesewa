@@ -45,8 +45,9 @@ function AdminDashboard() {
   const isEditor = isAdmin || (rolesInfo?.roles?.includes("editor") ?? false);
 
   const signOut = async () => {
-    await supabase.auth.signOut();
-    navigate({ to: "/login" });
+    await supabase.auth.signOut().catch(() => {});
+    if (rolesInfo?.via === "cloudflare") window.location.assign("/cdn-cgi/access/logout");
+    else navigate({ to: "/login" });
   };
 
   if (rolesLoading) {
@@ -81,6 +82,11 @@ function AdminDashboard() {
               </span>
             </span>
           </Link>
+          <span className="ml-auto mr-3 hidden text-xs text-muted-foreground sm:inline">
+            {rolesInfo?.via === "cloudflare"
+              ? `Signed in with Cloudflare: ${rolesInfo.userId}`
+              : "Signed in with password"}
+          </span>
           <button onClick={signOut} className="inline-flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-xs font-semibold text-foreground hover:bg-muted">
             <LogOut className="h-3.5 w-3.5" /> Sign out
           </button>

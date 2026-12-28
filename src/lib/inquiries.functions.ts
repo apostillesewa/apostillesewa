@@ -1,7 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import type { SupabaseClient } from "@supabase/supabase-js";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { assertAdmin, requireStaff } from "@/lib/staff-auth";
 import type { Database } from "@/integrations/supabase/types";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { sendTeamAlert } from "./notify.server";
@@ -13,7 +12,9 @@ const InquiryInput = z.object({
   phone: z.string().trim().max(30).optional().or(z.literal("")),
   country: z.string().trim().max(60).optional().or(z.literal("")),
   message: z.string().trim().max(2000).optional().or(z.literal("")),
-  source: z.enum(["contact", "screening", "country", "path-finder", "newsletter", "nrn-desk"]).default("contact"),
+  source: z
+    .enum(["contact", "screening", "country", "path-finder", "newsletter", "nrn-desk"])
+    .default("contact"),
 });
 
 export const submitInquiry = createServerFn({ method: "POST" })
@@ -60,37 +61,27 @@ export const submitInquiry = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-type AuthContext = { supabase: SupabaseClient<Database>; userId: string };
-
-async function assertAdmin({ supabase, userId }: AuthContext) {
-  const { data, error } = await supabase
-    .from("user_roles")
-    .select("role")
-    .eq("user_id", userId)
-    .eq("role", "admin")
-    .maybeSingle();
-  if (error) throw new Error(error.message);
-  if (!data) throw new Error("Forbidden: admin role required");
-}
-
 export const testTeamAlert = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireStaff])
   .handler(async ({ context }) => {
-    await assertAdmin(context);
+    assertAdmin(context);
     return { problem: await sendTeamAlert(["Test alert: your website alerts are working."]) };
   });
 
 export const listInquiries = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireStaff])
   .handler(async ({ context }) => {
-    await assertAdmin(context);
-    const { data, error } = await context.supabase
-      .from("inquiries")
+    assertAdmin(context);
+    // Very old requests exist only in the old database. New ones are in Cloudflare.
+    type Row = Database["public"]["Tables"]["inquiries"]["Row"];
+    let rows: Row[] = [];
+    const old = await context.staff.supabase
+      ?.from("inquiries")
       .select("*")
       .order("created_at", { ascending: false })
       .limit(500);
-    if (error) throw new Error(error.message);
-    const rows = data ?? [];
+    if (old?.error) console.error("Old database read failed", old.error.message);
+    else rows = old?.data ?? [];
     // Merge leads that only exist in KV (e.g. Supabase was down) — KV wins on status.
     let kvRows: Awaited<ReturnType<typeof listLeads>> = [];
     try {
@@ -117,17 +108,19 @@ export const listInquiries = createServerFn({ method: "GET" })
   });
 
 export const updateInquiryStatus = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireStaff])
   .inputValidator((d: { id: string; status: "new" | "in_progress" | "closed" }) =>
-    z.object({
-      id: z.string().uuid(),
-      status: z.enum(["new", "in_progress", "closed"]),
-    }).parse(d),
+    z
+      .object({
+        id: z.string().uuid(),
+        status: z.enum(["new", "in_progress", "closed"]),
+      })
+      .parse(d),
   )
   .handler(async ({ data, context }) => {
-    await assertAdmin(context);
-    const { error } = await context.supabase
-      .from("inquiries")
+    assertAdmin(context);
+    const old = await context.staff.supabase
+      ?.from("inquiries")
       .update({ status: data.status })
       .eq("id", data.id);
     let kvOk = false;
@@ -136,6 +129,8 @@ export const updateInquiryStatus = createServerFn({ method: "POST" })
     } catch (e) {
       console.error("KV status update failed", e);
     }
-    if (error && !kvOk) throw new Error(error.message);
+    if (!kvOk && (!old || old.error)) {
+      throw new Error(old?.error?.message ?? "Could not update this request.");
+    }
     return { ok: true };
   });

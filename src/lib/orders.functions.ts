@@ -1,9 +1,7 @@
 // Order tracking records live in Cloudflare KV under order:{ref}.
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import type { SupabaseClient } from "@supabase/supabase-js";
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import type { Database } from "@/integrations/supabase/types";
+import { assertAdmin, requireStaff } from "@/lib/staff-auth";
 import { getKV } from "./lead-store.server";
 import { ORDER_STATUSES, normalizeRef, type Order, type PublicOrder } from "./orders";
 
@@ -13,19 +11,6 @@ async function store() {
   const kv = await getKV();
   if (!kv) throw new Error("Order storage is not available.");
   return kv;
-}
-
-type AuthContext = { supabase: SupabaseClient<Database>; userId: string };
-
-async function assertAdmin({ supabase, userId }: AuthContext) {
-  const { data, error } = await supabase
-    .from("user_roles")
-    .select("role")
-    .eq("user_id", userId)
-    .eq("role", "admin")
-    .maybeSingle();
-  if (error) throw new Error(error.message);
-  if (!data) throw new Error("Forbidden: admin role required");
 }
 
 function newRef() {
@@ -46,9 +31,9 @@ export const trackOrder = createServerFn({ method: "POST" })
   });
 
 export const listOrders = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireStaff])
   .handler(async ({ context }): Promise<Order[]> => {
-    await assertAdmin(context);
+    assertAdmin(context);
     const kv = await store();
     const names: string[] = [];
     let cursor: string | undefined;
@@ -77,10 +62,10 @@ const OrderInput = z.object({
 });
 
 export const saveOrder = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireStaff])
   .inputValidator((d: z.input<typeof OrderInput>) => OrderInput.parse(d))
   .handler(async ({ data, context }): Promise<Order> => {
-    await assertAdmin(context);
+    assertAdmin(context);
     const kv = await store();
     const ref = data.ref ? normalizeRef(data.ref) : newRef();
     const raw = data.ref ? await kv.get(`order:${ref}`) : null;
@@ -95,10 +80,10 @@ export const saveOrder = createServerFn({ method: "POST" })
   });
 
 export const deleteOrder = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
+  .middleware([requireStaff])
   .inputValidator((d: { ref: string }) => z.object({ ref: z.string().max(40) }).parse(d))
   .handler(async ({ data, context }) => {
-    await assertAdmin(context);
+    assertAdmin(context);
     const kv = await store();
     await kv.delete(`order:${normalizeRef(data.ref)}`);
     return { ok: true };
