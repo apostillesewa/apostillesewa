@@ -97,7 +97,13 @@ function AdminDashboard() {
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         {tab === "posts" && <PostsPanel />}
         {tab === "orders" && isAdmin && <OrdersPanel draft={draft} onCreated={() => setDraft(undefined)} />}
-        {tab === "quote" && isAdmin && <QuotePanel draft={draft} />}
+        {tab === "quote" && isAdmin && <QuotePanel
+          draft={draft}
+          onCreateOrder={(d) => {
+            setDraft(d);
+            setTab("orders");
+          }}
+        />}
         {tab === "inquiries" && isAdmin && <InquiriesPanel
           onMakeQuote={(d) => {
             setDraft(d);

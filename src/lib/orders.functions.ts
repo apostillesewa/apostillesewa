@@ -67,6 +67,9 @@ export const listOrders = createServerFn({ method: "GET" })
 const OrderInput = z.object({
   ref: z.string().max(40).optional(),
   customer: z.string().trim().max(200),
+  phone: z.string().trim().max(30).optional(),
+  total: z.number().min(0).max(100_000_000).optional(),
+  paid: z.number().min(0).max(100_000_000).optional(),
   country: z.string().trim().min(1).max(60),
   document: z.string().trim().min(1).max(120),
   status: StatusId,

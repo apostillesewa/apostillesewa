@@ -28,7 +28,13 @@ export type PublicOrder = {
 };
 
 /** The stored record. `customer` is for the team only. */
-export type Order = PublicOrder & { customer: string };
+export type Order = PublicOrder & {
+  customer: string;
+  phone?: string;
+  /** Amounts in NPR, for the team only. */
+  total?: number;
+  paid?: number;
+};
 
 /** Accepts "as 7k3p 9qx2", "7K3P9QX2" or "AS-7K3P9QX2". */
 export function normalizeRef(input: string) {

@@ -4,15 +4,33 @@ import { useServerFn } from "@tanstack/react-start";
 import { deleteOrder, listOrders, saveOrder } from "@/lib/orders.functions";
 import { ORDER_STATUSES, formatOrderDate, type Order, type OrderStatus } from "@/lib/orders";
 import { SITE_URL } from "@/lib/contact";
+import { whatsappDigits } from "@/lib/review-request";
+import { printReceipt } from "./receipt";
 
 const input = "w-full rounded-lg border border-input bg-background px-3 py-2 text-sm";
 const button = "rounded-lg border border-border px-3 py-2 text-xs font-semibold hover:bg-muted";
 const primary =
   "rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground disabled:opacity-60";
 
-const EMPTY = { customer: "", country: "", document: "", status: "received", note: "" };
+const EMPTY = {
+  customer: "",
+  phone: "",
+  country: "",
+  document: "",
+  total: "",
+  status: "received",
+  note: "",
+};
 
-export function OrdersPanel() {
+/** Details carried over from a website request. */
+export type OrderDraft = Pick<typeof EMPTY, "customer" | "phone" | "country" | "document"> & {
+  total?: string;
+};
+
+/** An empty box means "not entered", which is different from zero. */
+const amount = (value: string) => (value === "" ? undefined : Number(value));
+
+export function OrdersPanel({ draft, onCreated }: { draft?: OrderDraft; onCreated?: () => void }) {
   const fetchAll = useServerFn(listOrders);
   const save = useServerFn(saveOrder);
   const remove = useServerFn(deleteOrder);
@@ -21,7 +39,7 @@ export function OrdersPanel() {
     queryKey: ["admin-orders"],
     queryFn: () => fetchAll(),
   });
-  const [form, setForm] = useState(EMPTY);
+  const [form, setForm] = useState({ ...EMPTY, ...draft });
   const [search, setSearch] = useState("");
 
   // Update the list from the saved record: storage can take a minute to list it.
@@ -33,22 +51,27 @@ export function OrdersPanel() {
   };
 
   const create = useMutation({
-    mutationFn: () => save({ data: { ...form, status: form.status as OrderStatus } }),
+    mutationFn: () =>
+      save({ data: { ...form, total: amount(form.total), status: form.status as OrderStatus } }),
     onSuccess: (o) => {
       put(o);
       setForm(EMPTY);
+      setSearch(o.ref);
+      onCreated?.();
     },
   });
 
   const shown = (data ?? []).filter((o) =>
     `${o.ref} ${o.customer} ${o.country}`.toLowerCase().includes(search.toLowerCase()),
   );
-  const field = (key: keyof typeof EMPTY, label: string, required = false) => (
+  const field = (key: keyof typeof EMPTY, label: string, required = false, type = "text") => (
     <label className="block text-xs font-semibold">
       {label}
       <input
         className={`${input} mt-1 font-normal`}
         value={form[key]}
+        type={type}
+        min={type === "number" ? 0 : undefined}
         required={required}
         maxLength={key === "note" ? 300 : 60}
         onChange={(e) => setForm({ ...form, [key]: e.target.value })}
@@ -68,8 +91,10 @@ export function OrdersPanel() {
         <h2 className="text-lg font-bold text-foreground">New order</h2>
         <div className="mt-3 grid gap-3 sm:grid-cols-3">
           {field("customer", "Customer (only your team sees this)")}
+          {field("phone", "Customer WhatsApp (only your team sees this)")}
           {field("country", "Destination country", true)}
           {field("document", "Document", true)}
+          {field("total", "Agreed total in NPR (only your team sees this)", false, "number")}
         </div>
         <button className={`${primary} mt-3`} disabled={create.isPending}>
           {create.isPending ? "Saving…" : "Create reference number"}
@@ -117,8 +142,15 @@ function OrderRow({
 }) {
   const [status, setStatus] = useState<OrderStatus>(order.status);
   const [note, setNote] = useState(order.note);
+  const [total, setTotal] = useState(order.total?.toString() ?? "");
+  const [paid, setPaid] = useState(order.paid?.toString() ?? "");
   const [message, setMessage] = useState("");
-  const changed = status !== order.status || note !== order.note;
+  const changed =
+    status !== order.status ||
+    note !== order.note ||
+    amount(total) !== order.total ||
+    amount(paid) !== order.paid;
+  const due = (amount(total) ?? 0) - (amount(paid) ?? 0);
   const link = `${SITE_URL}/track?ref=${order.ref}`;
   const share = `Apostille Sewa: your reference number is ${order.ref}. Check the status here: ${link}`;
 
@@ -163,19 +195,66 @@ function OrderRow({
           onChange={(e) => setNote(e.target.value)}
         />
       </div>
+      <div className="mt-2 grid items-end gap-2 sm:grid-cols-3">
+        <label className="text-xs font-semibold">
+          Agreed total (NPR)
+          <input
+            className={`${input} mt-1 font-normal`}
+            type="number"
+            min={0}
+            value={total}
+            onChange={(e) => setTotal(e.target.value)}
+          />
+        </label>
+        <label className="text-xs font-semibold">
+          Paid so far (NPR)
+          <input
+            className={`${input} mt-1 font-normal`}
+            type="number"
+            min={0}
+            value={paid}
+            onChange={(e) => setPaid(e.target.value)}
+          />
+        </label>
+        {total !== "" && (
+          <p className={`text-sm font-bold ${due > 0 ? "text-destructive" : "text-foreground"}`}>
+            {due > 0
+              ? `Balance due: NPR ${due.toLocaleString("en-IN")}`
+              : due < 0
+                ? `Paid NPR ${(-due).toLocaleString("en-IN")} more than the total`
+                : "Paid in full"}
+          </p>
+        )}
+      </div>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <button
           className={primary}
           disabled={!changed}
-          onClick={() => run(() => onSave({ ...order, status, note }), "Saved")}
+          onClick={() =>
+            run(
+              () => onSave({ ...order, status, note, total: amount(total), paid: amount(paid) }),
+              "Saved",
+            )
+          }
         >
           Save update
         </button>
+        {Boolean(order.paid) && (
+          <button
+            className={button}
+            disabled={changed}
+            onClick={() => {
+              if (!printReceipt(order)) setMessage("Allow pop-ups for this site, then try again.");
+            }}
+          >
+            Print receipt
+          </button>
+        )}
         <a
           className={button}
           target="_blank"
           rel="noreferrer"
-          href={`https://wa.me/?text=${encodeURIComponent(share)}`}
+          href={`https://wa.me/${whatsappDigits(order.phone ?? "") ?? ""}?text=${encodeURIComponent(share)}`}
         >
           Send on WhatsApp
         </a>

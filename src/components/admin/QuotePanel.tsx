@@ -43,7 +43,13 @@ const BLANK_ROWS = [
 
 const rupees = (n: number) => `NPR ${n.toLocaleString("en-IN")}`;
 
-export function QuotePanel({ draft }: { draft?: OrderDraft }) {
+export function QuotePanel({
+  draft,
+  onCreateOrder,
+}: {
+  draft?: OrderDraft;
+  onCreateOrder?: (draft: OrderDraft) => void;
+}) {
   const [form, setForm] = useState({
     ...BLANK_FORM,
     customer: draft?.customer ?? "",
@@ -331,6 +337,20 @@ export function QuotePanel({ draft }: { draft?: OrderDraft }) {
               </a>
               <button className={button} onClick={save} disabled={!unsaved}>
                 {current ? (unsaved ? "Save changes" : "Saved") : "Save quote"}
+              </button>
+              <button
+                className={button}
+                onClick={() =>
+                  onCreateOrder?.({
+                    customer: form.customer,
+                    phone: form.phone,
+                    country: form.country.slice(0, 60),
+                    document: form.document.slice(0, 120),
+                    total: String(total),
+                  })
+                }
+              >
+                Create order
               </button>
               <button className={button} onClick={copy}>
                 Copy
