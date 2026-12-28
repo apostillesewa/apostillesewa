@@ -160,7 +160,7 @@ function OrderRow({
     amount(paid) !== order.paid;
   const due = (amount(total) ?? 0) - (amount(paid) ?? 0);
   const link = `${SITE_URL}/track?ref=${order.ref}`;
-  const share = `Apostille Sewa: your reference number is ${order.ref}. Check the status here: ${link}`;
+  const share = `Apostille Sewa: your reference number is ${order.ref}. Check the status here: ${link}\n\nतपाईंको रेफरेन्स नम्बर ${order.ref} हो। कागजातको अवस्था माथिको लिङ्कमा हेर्नुहोस्।`;
 
   const run = async (work: () => Promise<void>, done: string) => {
     setMessage("Saving…");

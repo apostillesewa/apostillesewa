@@ -6,7 +6,7 @@ import { Footer } from "@/components/site/Footer";
 import { MobileTabBar } from "@/components/site/MobileTabBar";
 import { WhatsAppButton } from "@/components/site/Shared";
 import { trackOrder } from "@/lib/orders.functions";
-import { formatOrderDate, statusLabel, type PublicOrder } from "@/lib/orders";
+import { formatOrderDate, statusLabel, statusNepali, type PublicOrder } from "@/lib/orders";
 import { pageMeta, pageTitle } from "@/lib/seo";
 
 export const Route = createFileRoute("/track")({
@@ -78,7 +78,7 @@ function TrackPage() {
             disabled={state === "loading"}
             className="h-12 rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground disabled:opacity-60"
           >
-            {state === "loading" ? "Checking…" : "Check"}
+            {state === "loading" ? "Checking…" : "Check · हेर्नुहोस्"}
           </button>
         </form>
 
@@ -87,11 +87,18 @@ function TrackPage() {
             <p className="mt-5 text-sm text-foreground">
               We could not find that number. Check it and try again, or ask us on WhatsApp. A new
               number can take a minute to appear.
+              <span lang="ne" className="mt-1 block">
+                यो नम्बर भेटिएन। नम्बर जाँचेर फेरि प्रयास गर्नुहोस् वा हामीलाई WhatsApp गर्नुहोस्।
+                नयाँ नम्बर देखिन एक मिनेट लाग्न सक्छ।
+              </span>
             </p>
           )}
           {state === "error" && (
             <p className="mt-5 text-sm text-foreground">
               We could not check just now. Please try again, or ask us on WhatsApp.
+              <span lang="ne" className="mt-1 block">
+                अहिले हेर्न सकिएन। फेरि प्रयास गर्नुहोस् वा हामीलाई WhatsApp गर्नुहोस्।
+              </span>
             </p>
           )}
           {order && (
@@ -102,12 +109,20 @@ function TrackPage() {
               <h2 className="mt-2 text-xl font-bold text-foreground">
                 {statusLabel(order.status)}
               </h2>
+              <p lang="ne" className="text-base font-semibold text-foreground">
+                {statusNepali(order.status)}
+              </p>
               {order.note && <p className="mt-2 text-sm text-foreground">{order.note}</p>}
-              <h3 className="mt-5 text-sm font-bold text-foreground">History</h3>
+              <h3 className="mt-5 text-sm font-bold text-foreground">History · विवरण</h3>
               <ol className="mt-2 space-y-2">
                 {[...order.history].reverse().map((h) => (
                   <li key={h.at} className="flex justify-between gap-3 text-sm">
-                    <span className="text-foreground">{statusLabel(h.status)}</span>
+                    <span className="text-foreground">
+                      {statusLabel(h.status)}
+                      <span lang="ne" className="block text-muted-foreground">
+                        {statusNepali(h.status)}
+                      </span>
+                    </span>
                     <span className="shrink-0 text-muted-foreground">{formatOrderDate(h.at)}</span>
                   </li>
                 ))}
@@ -121,7 +136,7 @@ function TrackPage() {
             message={help}
             page="track"
             service="tracking"
-            label="Ask about my documents"
+            label="Ask about my documents · सोध्नुहोस्"
           />
         </div>
       </main>
