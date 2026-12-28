@@ -71,6 +71,6 @@ Civil document errors are among the most preventable causes of visa delays. Veri
 
 **Need your birth, marriage, or relationship certificates translated and attested? Send a clear photo of your documents on WhatsApp for a free review and quote.**
 
-- **WhatsApp:** +977 9743208282
+- **WhatsApp:** +977 9827689960 | +977 9763785913
 - **Email:** info@apostillesewa.com
 - **Office:** Kathmandu, Nepal

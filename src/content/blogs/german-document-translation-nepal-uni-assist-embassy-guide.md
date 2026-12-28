@@ -78,7 +78,7 @@ Germany accepts English or German, but it is strict about **who** translates. Or
 
 **Not sure which translation your documents need? Send a clear photo of your documents on WhatsApp for free screening.**
 
-* **WhatsApp:** +977 9743208282
+* **WhatsApp:** +977 9827689960 | +977 9763785913
 * **Email:** info@apostillesewa.com
 * **Office:** Kathmandu, Nepal
 

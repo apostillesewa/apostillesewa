@@ -17,6 +17,9 @@ import {
 import {
   PHONE_DISPLAY,
   PHONE_E164,
+  PHONE2_DISPLAY,
+  PHONE2_E164,
+  WHATSAPP2_BASE,
   EMAIL,
   WHATSAPP_BASE,
   OFFICE_HOURS,
@@ -86,15 +89,26 @@ function ContactPage() {
                     <a href={`tel:${PHONE_E164}`} className="font-medium text-foreground hover:text-primary">
                       {PHONE_DISPLAY}
                     </a>
+                    <a href={`tel:${PHONE2_E164}`} className="block font-medium text-foreground hover:text-primary">
+                      {PHONE2_DISPLAY}
+                    </a>
                   </ContactRow>
                   <ContactRow icon={<MessageCircle className="h-4 w-4 text-success" />} label="WhatsApp">
                     <a
                       href={WHATSAPP_BASE}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-medium text-foreground hover:text-primary"
+                      className="block font-medium text-foreground hover:text-primary"
                     >
-                      Open chat ↗
+                      {PHONE_DISPLAY} ↗
+                    </a>
+                    <a
+                      href={WHATSAPP2_BASE}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="block font-medium text-foreground hover:text-primary"
+                    >
+                      {PHONE2_DISPLAY} ↗
                     </a>
                   </ContactRow>
                   <ContactRow icon={<MapPin className="h-4 w-4 text-foreground/70" />} label="Office">

@@ -85,7 +85,7 @@ Japan is more flexible than many agents suggest, but it is strict about accuracy
 
 **Not sure which documents need translation for your COE? Send a clear photo of your documents on WhatsApp for free screening.**
 
-* **WhatsApp:** +977 9743208282
+* **WhatsApp:** +977 9827689960 | +977 9763785913
 * **Email:** info@apostillesewa.com
 * **Office:** Kathmandu, Nepal
 

@@ -1,6 +1,10 @@
 // Central contact constants — single source of truth for phone, email, WhatsApp.
 export const PHONE_E164 = "+9779827689960";
 export const PHONE_DISPLAY = "+977 982-768-9960";
+// Second office number, also on WhatsApp.
+export const PHONE2_E164 = "+9779763785913";
+export const PHONE2_DISPLAY = "+977 976-378-5913";
+export const WHATSAPP2_BASE = "https://wa.me/9779763785913";
 export const EMAIL = "apostillesewa@gmail.com";
 
 // WhatsApp wants the number without "+" in wa.me links.

@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Mail, Phone, MapPin, CheckCircle2, Loader2, ArrowRight } from "lucide-react";
 import { LogoMark } from "./Logo";
-import { PHONE_DISPLAY, PHONE_E164, EMAIL, ADDRESS_LINE } from "@/lib/contact";
+import { PHONE_DISPLAY, PHONE_E164, PHONE2_DISPLAY, PHONE2_E164, EMAIL, ADDRESS_LINE } from "@/lib/contact";
 import { subscribeNewsletter } from "@/lib/newsletter.functions";
 import { listPublishedPostsBundled } from "@/lib/blog-bundled";
 import { publishedTrustPages, REGISTRATION } from "@/lib/company";
@@ -139,6 +139,11 @@ export function Footer() {
               <li>
                 <a href={`tel:${PHONE_E164}`} className="flex items-center gap-2 hover:text-foreground">
                   <Phone className="h-3.5 w-3.5" /> {PHONE_DISPLAY}
+                </a>
+              </li>
+              <li>
+                <a href={`tel:${PHONE2_E164}`} className="flex items-center gap-2 hover:text-foreground">
+                  <Phone className="h-3.5 w-3.5" /> {PHONE2_DISPLAY}
                 </a>
               </li>
               <li>
