@@ -52,6 +52,7 @@ const GUIDE_SLUGS = [
   "serbia",
   "bosnia-and-herzegovina",
   "malaysia",
+  "japan",
 ];
 
 /** Shown on every destination without a guide. */
@@ -76,6 +77,7 @@ const G: ReunificationRegion[] = ["gulf"];
 const RECORDS: Record[] = [
   { slug: "mexico", regions: ["americas"] },
   { slug: "malaysia", regions: ["asia"] },
+  { slug: "japan", regions: ["asia"] },
   { slug: "malta", regions: S },
   ...[
     "austria",

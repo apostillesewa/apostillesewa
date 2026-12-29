@@ -29,6 +29,7 @@ import * as switzerland from "@/data/reunificationSwitzerland";
 import * as serbia from "@/data/reunificationSerbia";
 import * as bosnia from "@/data/reunificationBosnia";
 import * as malaysia from "@/data/reunificationMalaysia";
+import * as japan from "@/data/reunificationJapan";
 import * as croatia from "@/data/reunificationCroatia";
 import { TRACKS } from "@/data/reunificationMalta";
 import * as mexico from "@/data/reunificationMexico";
@@ -81,6 +82,7 @@ const VISAS: Visa[] = [
   visa("Serbia", "serbia", serbia),
   visa("Bosnia and Herzegovina", "bosnia-and-herzegovina", bosnia),
   visa("Malaysia", "malaysia", malaysia),
+  visa("Japan", "japan", japan),
   visa("Croatia", "croatia", croatia),
   ...TRACKS.map((t) => ({
     label: `Malta (sponsor is ${t.id === "eu" ? "an EU citizen" : "not an EU citizen"})`,

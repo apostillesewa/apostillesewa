@@ -11,6 +11,7 @@ import { Disclaimer, breadcrumbJsonLd, serviceJsonLd } from "@/components/site/n
 import { PoaEligibilityChecker } from "@/components/site/nrn/PoaEligibilityChecker";
 import { NrnIntakeForm } from "@/components/site/nrn/NrnIntakeForm";
 import { SERVICE_ICONS } from "@/components/site/nrn/icons";
+import { clipDescription } from "@/lib/seo";
 
 export const Route = createFileRoute("/nrn-desk/$service")({
   loader: ({ params }) => {
@@ -24,9 +25,9 @@ export const Route = createFileRoute("/nrn-desk/$service")({
     return {
       meta: [
         { title: s?.seoTitle ?? "NRN Desk — Apostille Sewa" },
-        { name: "description", content: s?.description ?? "" },
+        { name: "description", content: clipDescription(s?.description ?? "") },
         { property: "og:title", content: s?.seoTitle ?? "" },
-        { property: "og:description", content: s?.description ?? "" },
+        { property: "og:description", content: clipDescription(s?.description ?? "") },
         { property: "og:url", content: url },
         { property: "og:type", content: "website" },
         { property: "og:image", content: OG_IMAGE },

@@ -26,6 +26,7 @@ import {
   type Faq,
 } from "@/components/site/nrn/Shared";
 import { NrnIntakeForm } from "@/components/site/nrn/NrnIntakeForm";
+import { clipDescription } from "@/lib/seo";
 
 const TITLE = "NRN Desk — Handle Nepal Paperwork from Abroad | Apostille Sewa";
 const DESCRIPTION =
@@ -63,9 +64,9 @@ export const Route = createFileRoute("/nrn-desk/")({
   head: () => ({
     meta: [
       { title: TITLE },
-      { name: "description", content: DESCRIPTION },
+      { name: "description", content: clipDescription(DESCRIPTION) },
       { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
+      { property: "og:description", content: clipDescription(DESCRIPTION) },
       { property: "og:url", content: URL },
       { property: "og:type", content: "website" },
       { property: "og:image", content: OG_IMAGE },

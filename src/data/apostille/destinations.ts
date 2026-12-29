@@ -199,6 +199,14 @@ const COUNTRIES: Country[] = [
     extraMistake: "Sending a certificate that is too old by the time it is filed.",
   },
   {
+    slug: "japan",
+    name: "Japan",
+    apostille: true,
+    translation: "A Japanese translation is usually needed for foreign-language documents.",
+    note: "Check how recent the certificate must be before you order it.",
+    extraMistake: "Filing without the Japanese translation.",
+  },
+  {
     slug: "uae",
     name: "the UAE",
     apostille: false,

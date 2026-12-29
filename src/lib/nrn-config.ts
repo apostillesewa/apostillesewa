@@ -51,7 +51,7 @@ export const NRN_SERVICES: NrnService[] = [
     summary: "Drafting, embassy checklist and guidance for a POA used in Nepal.",
     description:
       "We prepare your Power of Attorney (Akhtiyari / Manjurinama) draft through a licensed partner advocate in Nepal, give you the exact document checklist for your embassy appointment, and guide your representative in Nepal once it arrives.",
-    seoTitle: "Power of Attorney for Nepal from Abroad (Akhtiyari / Manjurinama) — NRN Desk",
+    seoTitle: "Power of Attorney for Nepal from Abroad | NRN Desk",
     included: [
       "Eligibility check before you pay — citizen vs. foreign national of Nepali origin",
       "POA draft in Nepali prepared by a licensed partner advocate",
@@ -105,7 +105,7 @@ export const NRN_SERVICES: NrnService[] = [
     summary: "Citizenship copies, PCC, transcripts, retrieval and courier abroad.",
     description:
       "Need a document from Nepal? We help retrieve citizenship certificate copies, Police Clearance Certificates, academic transcripts and other records, then translate, attest and courier them to you abroad — or bundle them with our MOFA Attestation service.",
-    seoTitle: "Get Nepal Documents Sent Abroad — Citizenship, PCC, Transcripts | NRN Desk",
+    seoTitle: "Get Nepal Documents Sent Abroad | NRN Desk",
     included: [
       "Citizenship certificate copy / recommendation coordination",
       "Police Clearance Certificate (PCC) application support",

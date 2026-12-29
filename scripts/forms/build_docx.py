@@ -2097,6 +2097,27 @@ def my_checklist():
     d.save(MY / "malaysia-family-reunification-checklist.docx")
 
 
+JP = DIR.parent / "japan"
+
+
+def jp_checklist():
+    d = new_doc("Official Japanese pages, December 2026. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("Japan family visa: tick list for Nepali families", 1)
+    fields(d, ["Sponsor name", "Sponsor's status of residence", "Applicant name"])
+    for head, items in (
+        ("Check first", ["Sponsor's status allows family", "TB screening booked"]),
+        ("For the COE, sent to Japan", ["TB clearance certificate", "Marriage or birth certificate", "Japanese translation", "Photo"]),
+        ("From the sponsor", ["COE application", "Residence card or passport copy", "Employment or enrolment proof", "Tax certificates or bank balance"]),
+        ("Visa in Kathmandu", ["Visa form, printed both sides", "Passport and three photo page copies", "Photo 45 x 35 mm", "COE original and copy", "Fee and service charge"]),
+    ):
+        d.add_heading(head, 2)
+        for item in items:
+            checkbox(d.add_paragraph(), "  " + item)
+    fields(d, ["COE issue date", "Visa submission date", "Visa expiry date"])
+    JP.mkdir(parents=True, exist_ok=True)
+    d.save(JP / "japan-family-reunification-checklist.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -2159,3 +2180,4 @@ if __name__ == "__main__":
     rs_checklist()
     ba_checklist()
     my_checklist()
+    jp_checklist()

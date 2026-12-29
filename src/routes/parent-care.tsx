@@ -20,6 +20,7 @@ import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
 import { MobileTabBar } from "@/components/site/MobileTabBar";
 import { SITE_URL, OG_IMAGE } from "@/lib/contact";
 import { CARE_PLANS, PARENT_CARE_AREAS } from "@/lib/nrn-config";
+import { clipDescription } from "@/lib/seo";
 import {
   Disclaimer,
   FaqSection,
@@ -32,7 +33,7 @@ import {
   type Faq,
 } from "@/components/site/nrn/Shared";
 
-const TITLE = "Parent Care in Nepal — Care Manager for Elderly Parents | Apostille Sewa";
+const TITLE = "Parent Care in Nepal for Elderly Parents | Apostille Sewa";
 const DESCRIPTION =
   "Living abroad with parents in Kathmandu? A dedicated care manager visits, escorts doctor appointments, handles medicines and bills, coordinates licensed caregivers and reports back to you on WhatsApp.";
 const URL = `${SITE_URL}/parent-care`;
@@ -77,9 +78,9 @@ export const Route = createFileRoute("/parent-care")({
   head: () => ({
     meta: [
       { title: TITLE },
-      { name: "description", content: DESCRIPTION },
+      { name: "description", content: clipDescription(DESCRIPTION) },
       { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
+      { property: "og:description", content: clipDescription(DESCRIPTION) },
       { property: "og:url", content: URL },
       { property: "og:type", content: "website" },
       { property: "og:image", content: OG_IMAGE },
