@@ -173,6 +173,15 @@ const COUNTRIES: Country[] = [
     extraMistake: "Sending a translation without a copy of the original-language document.",
   },
   {
+    slug: "switzerland",
+    name: "Switzerland",
+    apostille: true,
+    translation:
+      "German, French, Italian or English may be accepted, depending on the office. Check before translating.",
+    note: "Rules can differ by canton, and documents may need to be recent.",
+    extraMistake: "Preparing for the wrong canton or in the wrong language.",
+  },
+  {
     slug: "uae",
     name: "the UAE",
     apostille: false,

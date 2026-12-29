@@ -2010,6 +2010,27 @@ def se_checklist():
     d.save(SE / "sweden-family-reunification-checklist.docx")
 
 
+CH = DIR.parent / "switzerland"
+
+
+def ch_checklist():
+    d = new_doc("Official Swiss pages, December 2026. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("Switzerland family reunification: tick list for Nepali families", 1)
+    fields(d, ["Sponsor name", "Sponsor permit type and canton", "Applicant name"])
+    for head, items in (
+        ("Check first", ["Deadline checked (5 years; 12 months for children over 12)", "Suitable home", "No social assistance", "Language A1 or course, if needed"]),
+        ("From the sponsor", ["2 passport copies", "2 residence permit copies, if not Swiss", "Signed invitation letter, if needed"]),
+        ("Applicant", ["3 signed D visa forms", "4 identical photos", "Passport and 2 copies", "Citizenship certificate, 2 copies and translation", "Marriage, birth and residence certificates", "Proof of status before marriage", "Police clearance and 1 copy"]),
+        ("Verification", ["Verified by municipality or local registrar", "MOFA attestation", "Translation if needed", "Originals under six months old"]),
+    ):
+        d.add_heading(head, 2)
+        for item in items:
+            checkbox(d.add_paragraph(), "  " + item)
+    fields(d, ["Appointment date", "Passport handed in for visa"])
+    CH.mkdir(parents=True, exist_ok=True)
+    d.save(CH / "switzerland-family-reunification-checklist.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -2068,3 +2089,4 @@ if __name__ == "__main__":
     sk_checklist()
     es_checklist()
     se_checklist()
+    ch_checklist()

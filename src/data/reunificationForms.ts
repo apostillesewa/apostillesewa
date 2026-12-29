@@ -1176,6 +1176,46 @@ export const FORMS: ReunificationForm[] = [
     ],
   },
   {
+    id: "ch-reunification-list",
+    country: "switzerland",
+    title: "Family reunification tick list",
+    description: "Our own tick list for sponsor and applicant. Not an official checklist.",
+    issuer: "Apostille Sewa",
+    edition: "December 2026",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/switzerland/switzerland-family-reunification-checklist.pdf",
+        sizeKB: 51,
+        note: "Print and fill",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/switzerland/switzerland-family-reunification-checklist.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
+    id: "ch-visa-d",
+    country: "switzerland",
+    title: "National D visa application form (French and English)",
+    description: "Print and sign three copies for each applicant.",
+    issuer: "State Secretariat for Migration, Switzerland",
+    edition: "SEM visa D form",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/switzerland/switzerland-national-d-visa-form.pdf",
+        sizeKB: 438,
+        note: "Official form",
+      },
+    ],
+  },
+  {
     id: "at-visa-d",
     country: "austria",
     title: "Visa D application form (D1)",

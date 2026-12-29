@@ -47,6 +47,7 @@ const GUIDE_SLUGS = [
   "slovakia",
   "spain",
   "sweden",
+  "switzerland",
 ];
 
 /** Shown on every destination without a guide. */

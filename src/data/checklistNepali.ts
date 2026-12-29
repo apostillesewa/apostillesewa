@@ -283,4 +283,10 @@ export const ITEM_NEPALI: Record<string, string> = {
   "Children's papers": "बालबालिकाका कागजात",
   "Family details": "पारिवारिक विवरण",
   "Income and housing questionnaire": "आम्दानी र आवास प्रश्नावली",
+  "No social assistance": "सामाजिक सहायता लिन नपर्ने",
+  "Residence permit copies": "बसोबास अनुमतिको प्रतिलिपि",
+  "Application forms": "आवेदन फारम",
+  "Citizenship certificate": "नागरिकता प्रमाणपत्र",
+  "Marriage and civil papers": "विवाह तथा पारिवारिक कागजात",
+  Language: "भाषा",
 };
