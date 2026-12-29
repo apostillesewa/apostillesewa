@@ -104,6 +104,14 @@ const COUNTRIES: Country[] = [
       "Using a translator not certified in Iceland without authenticating the translation.",
   },
   {
+    slug: "latvia",
+    name: "Latvia",
+    apostille: true,
+    translation: "Ask whether English is accepted or a Latvian translation is needed.",
+    note: "What is accepted depends on the office and the purpose, so ask before you translate.",
+    extraMistake: "Translating before the original is certified.",
+  },
+  {
     slug: "uae",
     name: "the UAE",
     apostille: false,

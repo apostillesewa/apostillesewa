@@ -1707,6 +1707,47 @@ def it_checklist():
     d.save(IT / "italy-family-reunification-checklist.docx")
 
 
+LV = DIR.parent / "latvia"
+
+
+def lv_checklist():
+    d = new_doc("Latvian law and official pages, December 2026. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("Latvia family reunion: tick list for Nepali families", 1)
+    fields(d, ["Sponsor name", "Sponsor permit type", "OCMA call number", "Applicant name"])
+    for head, items in (
+        ("From the sponsor", [
+            "Permit that allows family",
+            "Call approved by OCMA",
+            "Proof of income",
+            "Documents in Latvian"]),
+        ("Applicant: originals and copies", [
+            "Residence permit application form",
+            "Passport and copies of every used page",
+            "Photo 35 x 45 mm",
+            "Marriage or birth certificate, legalised",
+            "Police certificate",
+            "Proof of money",
+            "State duty receipt",
+            "Health insurance, 42,600 euros or more",
+            "Other parent's consent for a child"]),
+        ("Legalisation", [
+            "Nepal Ministry of Foreign Affairs",
+            "Latvian Embassy, New Delhi"]),
+        ("After a positive decision", [
+            "Visa application form",
+            "Flight itinerary",
+            "Travel insurance for 90 days",
+            "Visa fee and service charge"]),
+        ("After arrival", ["Declare your address", "Chest X-ray in Latvia", "Collect the permit card"]),
+    ):
+        d.add_heading(head, 2)
+        for item in items:
+            checkbox(d.add_paragraph(), "  " + item)
+    fields(d, ["Appointment date", "Reference number"])
+    LV.mkdir(parents=True, exist_ok=True)
+    d.save(LV / "latvia-family-reunification-checklist.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -1756,3 +1797,4 @@ if __name__ == "__main__":
     hu_checklist()
     is_checklist()
     it_checklist()
+    lv_checklist()

@@ -21,6 +21,7 @@ import { GreeceGuide } from "@/components/site/reunification/GreeceGuide";
 import { HungaryGuide } from "@/components/site/reunification/HungaryGuide";
 import { IcelandGuide } from "@/components/site/reunification/IcelandGuide";
 import { ItalyGuide } from "@/components/site/reunification/ItalyGuide";
+import { LatviaGuide } from "@/components/site/reunification/LatviaGuide";
 import { CroatiaGuide } from "@/components/site/reunification/CroatiaGuide";
 import { UaeGuide } from "@/components/site/reunification/UaeGuide";
 import { PolandGuide } from "@/components/site/reunification/PolandGuide";
@@ -122,6 +123,8 @@ function DestinationPage() {
           <BelgiumGuide />
         ) : d.slug === "bulgaria" ? (
           <BulgariaGuide />
+        ) : d.slug === "latvia" ? (
+          <LatviaGuide />
         ) : d.slug === "italy" ? (
           <ItalyGuide />
         ) : d.slug === "iceland" ? (

@@ -214,4 +214,11 @@ export const ITEM_NEPALI: Record<string, string> = {
   "National visa (D) form": "राष्ट्रिय भिसा (D) फाराम",
   "Spouse name in passports": "राहदानीमा पति/पत्नीको नाम",
   "Photos of you together": "सँगै खिचिएका फोटो",
+  "A permit that allows family": "परिवार बोलाउन मिल्ने permit",
+  "Approved call": "स्वीकृत निमन्त्रणा",
+  "Papers in Latvian": "लात्भियन भाषाका कागजात",
+  "Child consent": "अर्को अभिभावकको सहमति",
+  Photo: "फोटो",
+  "Proof of money": "रकमको प्रमाण",
+  "Fee receipt": "शुल्क तिरेको रसिद",
 };
