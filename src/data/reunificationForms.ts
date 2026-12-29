@@ -949,6 +949,46 @@ export const FORMS: ReunificationForm[] = [
     ],
   },
   {
+    id: "lu-visa-d",
+    country: "luxembourg",
+    title: "National (long-stay) visa application form",
+    description: "The Embassy's form for the D visa. Sign it and paste one photo on it.",
+    issuer: "Grand Duchy of Luxembourg",
+    edition: "English",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/luxembourg/luxembourg-national-visa-form.pdf",
+        sizeKB: 130,
+        note: "Official form",
+      },
+    ],
+  },
+  {
+    id: "lu-reunification-list",
+    country: "luxembourg",
+    title: "Family reunion tick list",
+    description: "Our own tick list for sponsor and applicant. Not an official checklist.",
+    issuer: "Apostille Sewa",
+    edition: "December 2026",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/luxembourg/luxembourg-family-reunification-checklist.pdf",
+        sizeKB: 51,
+        note: "Print and fill",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/luxembourg/luxembourg-family-reunification-checklist.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
     id: "at-visa-d",
     country: "austria",
     title: "Visa D application form (D1)",

@@ -235,4 +235,10 @@ export const ITEM_NEPALI: Record<string, string> = {
   "Status papers": "बसोबासका कागजात",
   "MIGRIS application": "MIGRIS निवेदन",
   "List of trips": "विदेश भ्रमणको सूची",
+  "Legal residence": "कानुनी बसोबास",
+  "Signed consent form": "हस्ताक्षर गरिएको सहमति फारम",
+  "Passport and residence copies": "राहदानी र बसोबासका प्रतिलिपि",
+  "National visa form": "राष्ट्रिय भिसा फारम",
+  "Travel health insurance": "यात्रा स्वास्थ्य बीमा",
+  "Sponsor's documents": "Sponsor का कागजात",
 };

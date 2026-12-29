@@ -1822,6 +1822,42 @@ def lt_checklist():
     d.save(LT / "lithuania-family-reunification-checklist.docx")
 
 
+LU = DIR.parent / "luxembourg"
+
+
+def lu_checklist():
+    d = new_doc("Luxembourg official pages, December 2026. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("Luxembourg family reunion: tick list for Nepali families", 1)
+    fields(d, ["Sponsor name", "Sponsor residence permit", "Applicant name"])
+    for head, items in (
+        ("From the sponsor", [
+            "Passport and residence documents",
+            "Payslips or other income proof",
+            "Lease or deed with floor area",
+            "Signed consent form",
+            "Health insurance for the family"]),
+        ("Applicant: originals and copies", [
+            "National visa form, signed",
+            "1 recent photo pasted on the form",
+            "Passport, copy of all pages",
+            "Marriage or birth certificate",
+            "Police certificate under 3 months old, or sworn affidavit",
+            "Travel health insurance",
+            "Sworn translation if not English, French or German",
+            "Visa fee receipt, 50 euros"]),
+        ("Before you pay", [
+            "Ask the Embassy how to legalise Nepali documents",
+            "Appointment for VFS Kathmandu"]),
+        ("After arrival", ["Declare arrival within 3 days", "Medical check", "Apply for the residence permit"]),
+    ):
+        d.add_heading(head, 2)
+        for item in items:
+            checkbox(d.add_paragraph(), "  " + item)
+    fields(d, ["Appointment date", "Reference number"])
+    LU.mkdir(parents=True, exist_ok=True)
+    d.save(LU / "luxembourg-family-reunification-checklist.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -1874,3 +1910,4 @@ if __name__ == "__main__":
     lv_checklist()
     li_checklist()
     lt_checklist()
+    lu_checklist()
