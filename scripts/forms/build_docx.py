@@ -1989,6 +1989,27 @@ def es_checklist():
     d.save(ES / "spain-family-reunification-checklist.docx")
 
 
+SE = DIR.parent / "sweden"
+
+
+def se_checklist():
+    d = new_doc("Official Swedish pages, December 2026. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("Sweden family reunification: tick list for Nepali families", 1)
+    fields(d, ["Sponsor name", "Sponsor permit type and since when", "Applicant name"])
+    for head, items in (
+        ("Check first", ["Both over 21", "Two-year rule checked", "Income left after tax and housing", "Home large enough"]),
+        ("Sponsor in Sweden", ["Passport or ID copy", "Rental contract or ownership papers", "Employment contract and payslips", "Form T104 income and housing questionnaire signed", "Questionnaire answered in time"]),
+        ("Applicant", ["Passport copies and original", "Marriage or unmarried certificate", "Certified translation into English or Swedish", "Children's papers and consent", "Form 239011 family details"]),
+        ("After applying", ["Fee paid", "Embassy interview booked in New Delhi"]),
+    ):
+        d.add_heading(head, 2)
+        for item in items:
+            checkbox(d.add_paragraph(), "  " + item)
+    fields(d, ["Application date", "Interview date"])
+    SE.mkdir(parents=True, exist_ok=True)
+    d.save(SE / "sweden-family-reunification-checklist.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -2046,3 +2067,4 @@ if __name__ == "__main__":
     no_checklist()
     sk_checklist()
     es_checklist()
+    se_checklist()

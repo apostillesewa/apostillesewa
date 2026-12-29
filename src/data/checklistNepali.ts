@@ -274,4 +274,13 @@ export const ITEM_NEPALI: Record<string, string> = {
   Fee: "शुल्क",
   "Permit and sponsor's card": "अनुमति पत्र र Sponsor को कार्ड",
   "Proof of address in Nepal": "नेपालको ठेगानाको प्रमाण",
+  "Two years": "२ वर्ष",
+  "Rental contract or ownership papers": "घर भाडा सम्झौता वा स्वामित्व कागजात",
+  "Employment contract and payslips": "रोजगार सम्झौता र तलब विवरण",
+  "Passport or ID copy": "राहदानी वा परिचयपत्रको प्रतिलिपि",
+  "Unmarried certificate": "अविवाहित प्रमाणपत्र",
+  "Shared address proof": "सँगै बसेको प्रमाण",
+  "Children's papers": "बालबालिकाका कागजात",
+  "Family details": "पारिवारिक विवरण",
+  "Income and housing questionnaire": "आम्दानी र आवास प्रश्नावली",
 };

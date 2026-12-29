@@ -164,6 +164,15 @@ const COUNTRIES: Country[] = [
     extraMistake: "Using a translator who is not accepted in Slovakia.",
   },
   {
+    slug: "sweden",
+    name: "Sweden",
+    apostille: true,
+    translation:
+      "Documents in English or Swedish are usually accepted. Other languages need a certified translation.",
+    note: "Ask the receiving office how recent the document must be.",
+    extraMistake: "Sending a translation without a copy of the original-language document.",
+  },
+  {
     slug: "uae",
     name: "the UAE",
     apostille: false,
