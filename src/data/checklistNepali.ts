@@ -177,4 +177,10 @@ export const ITEM_NEPALI: Record<string, string> = {
   "Children under 18": "१८ वर्ष मुनिका बच्चा",
   "Full marriage and birth certificates": "पूरा विवाह र जन्म दर्ता प्रमाणपत्र",
   "Long-stay visa application": "लामो अवधिको भिसा निवेदन",
+  "Residence permit or citizenship": "residence permit वा नागरिकता",
+  "Suitable home": "उपयुक्त आवास",
+  "Residence registration": "ठेगाना दर्ता (Meldebescheinigung)",
+  "Citizenship, birth and school certificates": "नागरिकता, जन्म दर्ता र विद्यालय प्रमाणपत्र",
+  "Marriage certificate": "विवाह दर्ता प्रमाणपत्र",
+  "VIDEX application form": "VIDEX निवेदन फाराम",
 };

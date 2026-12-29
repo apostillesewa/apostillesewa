@@ -67,6 +67,15 @@ const COUNTRIES: Country[] = [
     extraMistake: "Using an ordinary translation where a sworn translation is required.",
   },
   {
+    slug: "germany",
+    name: "Germany",
+    apostille: true,
+    translation:
+      "Documents normally need a German translation, often by a sworn translator. Some offices accept English, so ask first.",
+    note: "German offices often want recently issued certificates. Ask for the limit before you order.",
+    extraMistake: "Ordering a translation before asking whether the office accepts English.",
+  },
+  {
     slug: "uae",
     name: "the UAE",
     apostille: false,

@@ -1497,6 +1497,50 @@ def fr_checklist():
     d.save(FR / "france-family-reunification-checklist.docx")
 
 
+DE = DIR.parent / "germany"
+
+
+def de_checklist():
+    d = new_doc("German Embassy Kathmandu information, December 2026. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("Germany family reunion: tick list for Nepali families", 1)
+    fields(d, ["Sponsor name", "Sponsor\u2019s permit type and city in Germany", "Family members applying"])
+    for head, items in (
+        ("From the sponsor in Germany", [
+            "Passport copy (A4)",
+            "Residence permit copy, if not German",
+            "Meldebescheinigung, under 6 months old",
+            "Rental contract",
+            "Employment contract (mandatory for EU citizens)"]),
+        ("Applicant: originals and one copy", [
+            "Passport, valid 1 more year, 2 blank pages",
+            "Recent biometric photo (carry 3)",
+            "VIDEX form, printed and signed",
+            "Citizenship certificate",
+            "Birth certificate",
+            "School leaving certificate",
+            "Degree certificate, if any",
+            "Marriage certificate",
+            "Divorce or death papers for former marriages",
+            "Certified translations of Nepali parts",
+            "German A1 certificate or proof of exemption",
+            "Health insurance for the first 3 months"]),
+        ("Extra for children", [
+            "Signed by both parents, or consent of the other parent",
+            "Custody or divorce papers, where needed",
+            "German C1 if aged 16 or 17, unless an exemption applies"]),
+        ("On the appointment day", [
+            "Visa fee in Nepali rupees, cash",
+            "Nothing stapled or clipped",
+            "All originals"]),
+    ):
+        d.add_heading(head, 2)
+        for item in items:
+            checkbox(d.add_paragraph(), "  " + item)
+    fields(d, ["Waiting list registration date", "Appointment date", "Case number"])
+    DE.mkdir(parents=True, exist_ok=True)
+    d.save(DE / "germany-family-reunification-checklist.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -1541,3 +1585,4 @@ if __name__ == "__main__":
     ee_checklist()
     fi_checklist()
     fr_checklist()
+    de_checklist()

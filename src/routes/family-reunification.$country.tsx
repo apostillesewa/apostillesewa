@@ -16,6 +16,7 @@ import { DenmarkGuide } from "@/components/site/reunification/DenmarkGuide";
 import { EstoniaGuide } from "@/components/site/reunification/EstoniaGuide";
 import { FinlandGuide } from "@/components/site/reunification/FinlandGuide";
 import { FranceGuide } from "@/components/site/reunification/FranceGuide";
+import { GermanyGuide } from "@/components/site/reunification/GermanyGuide";
 import { CroatiaGuide } from "@/components/site/reunification/CroatiaGuide";
 import { UaeGuide } from "@/components/site/reunification/UaeGuide";
 import { PolandGuide } from "@/components/site/reunification/PolandGuide";
@@ -39,7 +40,7 @@ export const Route = createFileRoute("/family-reunification/$country")({
     const meta = pageMeta(
       pageTitle(`${d.name} Family Reunification from Nepal`),
       d.hasGuide
-        ? `${d.name} family reunification from Nepal: sponsor and applicant checklists, legalization steps and downloadable forms.`
+        ? `${d.name} family reunification from Nepal: sponsor and applicant checklists, ${d.slug === "germany" ? "translation" : "legalization"} steps and downloadable forms.`
         : `Document preparation and intake for ${d.name} family cases from Nepal. Country rules are being updated.`,
       path,
     );
@@ -86,7 +87,7 @@ function DestinationPage() {
             </h1>
             <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
               {d.hasGuide
-                ? "What the sponsor and the applicant each prepare, how to legalise the documents, and the forms to download."
+                ? `What the sponsor and the applicant each prepare, how to ${d.slug === "germany" ? "translate the documents and what verification means" : "legalise the documents"}, and the forms to download.`
                 : `We can check and prepare your documents and take in your ${d.name} family case now. We have not yet published ${d.name}'s visa or reunification rules, so check them with the official authority.`}
             </p>
             <div className="mt-5">
@@ -117,6 +118,8 @@ function DestinationPage() {
           <BelgiumGuide />
         ) : d.slug === "bulgaria" ? (
           <BulgariaGuide />
+        ) : d.slug === "germany" ? (
+          <GermanyGuide />
         ) : d.slug === "france" ? (
           <FranceGuide />
         ) : d.slug === "finland" ? (
