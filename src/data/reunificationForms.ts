@@ -783,6 +783,46 @@ export const FORMS: ReunificationForm[] = [
     ],
   },
   {
+    id: "is-d101",
+    country: "iceland",
+    title: "Residence permit for spouse (D-101)",
+    description: "Application for a first permit. Both husband and wife sign it.",
+    issuer: "Directorate of Immigration",
+    edition: "D-101",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/iceland/iceland-spouse-form-d-101.pdf",
+        sizeKB: 305,
+        note: "Official form",
+      },
+    ],
+  },
+  {
+    id: "is-reunification-list",
+    country: "iceland",
+    title: "Family reunion tick list",
+    description: "Our own tick list for a spouse permit. Not an official checklist.",
+    issuer: "Apostille Sewa",
+    edition: "December 2026",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/iceland/iceland-family-reunification-checklist.pdf",
+        sizeKB: 52,
+        note: "Print and fill",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/iceland/iceland-family-reunification-checklist.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
     id: "at-visa-d",
     country: "austria",
     title: "Visa D application form (D1)",

@@ -94,6 +94,16 @@ const COUNTRIES: Country[] = [
     extraMistake: "Ordering a translation before asking which language the office needs.",
   },
   {
+    slug: "iceland",
+    name: "Iceland",
+    apostille: true,
+    translation:
+      "Documents not in English, Icelandic or a Nordic language need a translation by an authorised translator.",
+    note: "Some Icelandic applications limit how old a certificate may be. Check the limit before you order.",
+    extraMistake:
+      "Using a translator not certified in Iceland without authenticating the translation.",
+  },
+  {
     slug: "uae",
     name: "the UAE",
     apostille: false,

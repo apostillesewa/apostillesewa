@@ -1627,6 +1627,48 @@ def hu_checklist():
     d.save(HU / "hungary-family-reunification-checklist.docx")
 
 
+IS = DIR.parent / "iceland"
+
+
+def is_checklist():
+    d = new_doc("Icelandic Directorate of Immigration information, December 2026. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("Iceland spouse permit: tick list for Nepali families", 1)
+    fields(d, ["Sponsor name", "Sponsor\u2019s permit or citizenship", "Applicant name"])
+    for head, items in (
+        ("First check", [
+            "Sponsor can bring a spouse",
+            "Age and living-together rules in force today",
+            "Money requirement met"]),
+        ("From the sponsor", [
+            "Signed consent on form D-101",
+            "Proof of income or bank balance, originals",
+            "Address in Iceland"]),
+        ("Applicant", [
+            "Form D-101, signed",
+            "Passport copy: photo and signature pages",
+            "Photo 35 x 45 mm",
+            "Marriage certificate, legalised",
+            "Translation, if needed",
+            "Police clearance, not older than 12 months",
+            "Health insurance, 6 months, 2,000,000 ISK",
+            "Proof of fee payment"]),
+        ("Legalisation", [
+            "Nepal Ministry of Foreign Affairs",
+            "Icelandic Embassy New Delhi"]),
+        ("After approval", [
+            "Entry visa through VFS Kathmandu",
+            "Photo appointment in Iceland",
+            "Notice of residence",
+            "Medical exam, if it applies"]),
+    ):
+        d.add_heading(head, 2)
+        for item in items:
+            checkbox(d.add_paragraph(), "  " + item)
+    fields(d, ["Date sent", "Date fee paid", "Case number"])
+    IS.mkdir(parents=True, exist_ok=True)
+    d.save(IS / "iceland-family-reunification-checklist.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -1674,3 +1716,4 @@ if __name__ == "__main__":
     de_checklist()
     gr_checklist()
     hu_checklist()
+    is_checklist()

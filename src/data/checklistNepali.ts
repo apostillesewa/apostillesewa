@@ -199,4 +199,12 @@ export const ITEM_NEPALI: Record<string, string> = {
   "Appendix 9.23": "अनुसूची ९.२३",
   "Passport and old passports": "हालको र पुराना राहदानी",
   "2 recent photos": "२ वटा हालसालैका फोटो",
+  "Permit or citizenship": "नागरिकता वा permit",
+  "Signed consent": "सहमति (हस्ताक्षर सहित)",
+  Money: "आम्दानीको प्रमाण",
+  "Home address": "बस्ने ठेगाना",
+  "Clean record": "आपराधिक अभिलेख नभएको",
+  "Form D-101": "D-101 फाराम",
+  "Passport photo": "पासपोर्ट साइज फोटो",
+  "Payment receipt": "शुल्क तिरेको रसिद",
 };
