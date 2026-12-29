@@ -58,6 +58,15 @@ const COUNTRIES: Country[] = [
     },
   },
   {
+    slug: "france",
+    name: "France",
+    apostille: true,
+    translation:
+      "Documents normally need a French translation. French offices often ask for a sworn translator.",
+    note: "French offices often want civil and police certificates issued recently. Ask for the limit before you order.",
+    extraMistake: "Using an ordinary translation where a sworn translation is required.",
+  },
+  {
     slug: "uae",
     name: "the UAE",
     apostille: false,

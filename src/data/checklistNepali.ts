@@ -168,4 +168,13 @@ export const ITEM_NEPALI: Record<string, string> = {
   "Divorce or death certificate": "सम्बन्ध विच्छेद वा मृत्यु दर्ता प्रमाणपत्र",
   "Processing fee": "निवेदन शुल्क",
   "Identity visit": "पहिचानका लागि आफैं जानुपर्ने",
+  "18 months of legal stay": "१८ महिना कानूनी बसोबास",
+  "Residence permit of at least 1 year": "कम्तीमा १ वर्षको residence permit",
+  "Stable income": "स्थिर आम्दानी",
+  "Suitable housing": "उपयुक्त आवास",
+  "Application to OFII": "OFII मा निवेदन",
+  "Married spouse, 18 or over": "विवाहित श्रीमान्/श्रीमती, १८ वर्ष वा माथि",
+  "Children under 18": "१८ वर्ष मुनिका बच्चा",
+  "Full marriage and birth certificates": "पूरा विवाह र जन्म दर्ता प्रमाणपत्र",
+  "Long-stay visa application": "लामो अवधिको भिसा निवेदन",
 };

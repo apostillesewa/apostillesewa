@@ -656,6 +656,29 @@ export const FORMS: ReunificationForm[] = [
     ],
   },
   {
+    id: "fr-reunification-list",
+    country: "france",
+    title: "Family reunification tick list",
+    description: "Our own tick list for the sponsor and the family. Not an official checklist.",
+    issuer: "Apostille Sewa",
+    edition: "December 2026",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/france/france-family-reunification-checklist.pdf",
+        sizeKB: 53,
+        note: "Print and fill",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/france/france-family-reunification-checklist.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
     id: "at-visa-d",
     country: "austria",
     title: "Visa D application form (D1)",

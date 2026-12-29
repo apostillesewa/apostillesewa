@@ -1453,6 +1453,50 @@ def fi_checklist():
     d.save(FI / "finland-spouse-residence-permit-checklist.docx")
 
 
+FR = DIR.parent / "france"
+
+
+def fr_checklist():
+    d = new_doc("Service-Public, France-Visas and French Embassy information, December 2026. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("France family reunification: tick list for Nepali families", 1)
+    fields(d, ["Sponsor name", "Sponsor\u2019s permit type and date of arrival in France", "Family members applying"])
+    for head, items in (
+        ("Sponsor: check first", [
+            "18 months of legal stay in France",
+            "Residence permit of at least 1 year",
+            "Average gross income for the last 12 months meets the level",
+            "Housing is large enough"]),
+        ("Sponsor: papers for OFII", [
+            "Cerfa 11436 form or online application",
+            "Copy of residence permit",
+            "Last tax notice and proof of income",
+            "Lease or ownership deed and proof of address",
+            "Civil documents with French translation"]),
+        ("Nepal papers", [
+            "Full marriage certificate, attested by MOFA",
+            "Birth certificate of each person, attested by MOFA",
+            "French translation by Alliance Fran\u00e7aise Kathmandu",
+            "Legalisation by the French Embassy",
+            "Other parent\u2019s permission or custody order, where needed"]),
+        ("Visa at VFS Kathmandu", [
+            "OFII certificate of deposit and approval",
+            "France-Visas form and receipt",
+            "Passport and photos",
+            "Fees paid"]),
+        ("After arrival", [
+            "Arrive within 3 months of the visa",
+            "Validate the visa online within 3 months",
+            "OFII medical visit",
+            "Republican integration contract signed"]),
+    ):
+        d.add_heading(head, 2)
+        for item in items:
+            checkbox(d.add_paragraph(), "  " + item)
+    fields(d, ["Date filed with OFII", "Visa appointment date", "File number"])
+    FR.mkdir(parents=True, exist_ok=True)
+    d.save(FR / "france-family-reunification-checklist.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -1496,3 +1540,4 @@ if __name__ == "__main__":
     dk_remarriage()
     ee_checklist()
     fi_checklist()
+    fr_checklist()
