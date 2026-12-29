@@ -76,6 +76,15 @@ const COUNTRIES: Country[] = [
     extraMistake: "Ordering a translation before asking whether the office accepts English.",
   },
   {
+    slug: "greece",
+    name: "Greece",
+    apostille: true,
+    translation:
+      "Documents normally need an official Greek translation. Some visa steps accept English, so ask the office first.",
+    note: "Greek offices often want recently issued certificates. Ask for the limit before you order.",
+    extraMistake: "Ordering a translation before asking which language the office needs.",
+  },
+  {
     slug: "uae",
     name: "the UAE",
     apostille: false,

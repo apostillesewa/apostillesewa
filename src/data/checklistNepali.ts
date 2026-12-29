@@ -183,4 +183,13 @@ export const ITEM_NEPALI: Record<string, string> = {
   "Citizenship, birth and school certificates": "नागरिकता, जन्म दर्ता र विद्यालय प्रमाणपत्र",
   "Marriage certificate": "विवाह दर्ता प्रमाणपत्र",
   "VIDEX application form": "VIDEX निवेदन फाराम",
+  "Residence permit": "residence permit",
+  "Medical cover": "स्वास्थ्य बीमा",
+  "Passport copies": "राहदानीको प्रतिलिपि",
+  "Employment proof": "रोजगारीको प्रमाण",
+  "Verification application": "सम्बन्ध प्रमाणीकरण निवेदन",
+  "Visa application form": "भिसा निवेदन फाराम",
+  "Passports and photos": "राहदानी र फोटो",
+  "Marriage certificate and proof": "विवाह दर्ता र प्रमाण",
+  "Birth certificate": "जन्म दर्ता",
 };

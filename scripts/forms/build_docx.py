@@ -1541,6 +1541,50 @@ def de_checklist():
     d.save(DE / "germany-family-reunification-checklist.docx")
 
 
+GR = DIR.parent / "greece"
+
+
+def gr_checklist():
+    d = new_doc("Greek visa centre checklists, December 2026. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("Greece family reunion: tick list for Nepali families", 1)
+    fields(d, ["Sponsor name", "Sponsor\u2019s permit type and city in Greece", "Family members applying"])
+    for head, items in (
+        ("From the sponsor in Greece", [
+            "Copy of residence permit",
+            "Photocopies of all passports, all pages",
+            "Rent agreement or proof of residence",
+            "Employment contract or proof of employment",
+            "Proof of money transfers, if any"]),
+        ("Stage 1: verification", [
+            "Verification application, signed",
+            "1 recent colour photo, white background",
+            "All passports, current and old",
+            "Marriage certificate, attested",
+            "Proof of marriage: photos, marriage card or other",
+            "Children: birth certificate, attested",
+            "Custody proof, attested, where needed",
+            "English translations"]),
+        ("Attestation in order", [
+            "Nepal Ministry of Foreign Affairs",
+            "Greek Honorary Consulate Kathmandu or Nepal Embassy New Delhi"]),
+        ("Stage 2: visa", [
+            "Visa application form, typed and signed",
+            "Photos, 3.5 x 4 cm",
+            "Passport copy, all pages",
+            "Police clearance, under 3 months old, attested (age 12 and over)",
+            "Travel insurance",
+            "Medical certificate, if asked",
+            "Visa fee and service fee",
+            "Original passport for the interview"]),
+    ):
+        d.add_heading(head, 2)
+        for item in items:
+            checkbox(d.add_paragraph(), "  " + item)
+    fields(d, ["Date Embassy contacted you", "Interview date", "Case number"])
+    GR.mkdir(parents=True, exist_ok=True)
+    d.save(GR / "greece-family-reunification-checklist.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -1586,3 +1630,4 @@ if __name__ == "__main__":
     fi_checklist()
     fr_checklist()
     de_checklist()
+    gr_checklist()

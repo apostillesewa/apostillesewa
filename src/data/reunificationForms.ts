@@ -703,6 +703,29 @@ export const FORMS: ReunificationForm[] = [
     ],
   },
   {
+    id: "gr-reunification-list",
+    country: "greece",
+    title: "Family reunion tick list",
+    description: "Our own tick list for both stages. Not an official checklist.",
+    issuer: "Apostille Sewa",
+    edition: "December 2026",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/greece/greece-family-reunification-checklist.pdf",
+        sizeKB: 54,
+        note: "Print and fill",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/greece/greece-family-reunification-checklist.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
     id: "at-visa-d",
     country: "austria",
     title: "Visa D application form (D1)",
