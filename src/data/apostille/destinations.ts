@@ -137,6 +137,15 @@ const COUNTRIES: Country[] = [
     extraMistake: "Translating before the original is certified.",
   },
   {
+    slug: "netherlands",
+    name: "Netherlands",
+    apostille: true,
+    translation:
+      "Dutch, English, French and German are generally used. Other languages need a sworn translation.",
+    note: "What is accepted depends on the office and the purpose, so ask before you translate.",
+    extraMistake: "Translating before the original is certified.",
+  },
+  {
     slug: "uae",
     name: "the UAE",
     apostille: false,

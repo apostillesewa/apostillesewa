@@ -989,6 +989,47 @@ export const FORMS: ReunificationForm[] = [
     ],
   },
   {
+    id: "nl-reunification-list",
+    country: "netherlands",
+    title: "Partner application tick list",
+    description: "Our own tick list for sponsor and applicant. Not an official checklist.",
+    issuer: "Apostille Sewa",
+    edition: "December 2026",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/netherlands/netherlands-family-reunification-checklist.pdf",
+        sizeKB: 50,
+        note: "Print and fill",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/netherlands/netherlands-family-reunification-checklist.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
+    id: "nl-b07009e",
+    country: "netherlands",
+    title: "Refugee family reunification form (B07009E)",
+    description:
+      "Only for sponsors granted refugee asylum less than 3 months ago. Not the normal partner form.",
+    issuer: "IND, Netherlands",
+    edition: "B07009E/4",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/netherlands/netherlands-asylum-family-form-b07009e.pdf",
+        sizeKB: 328,
+        note: "Official form",
+      },
+    ],
+  },
+  {
     id: "at-visa-d",
     country: "austria",
     title: "Visa D application form (D1)",

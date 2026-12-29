@@ -241,4 +241,13 @@ export const ITEM_NEPALI: Record<string, string> = {
   "National visa form": "राष्ट्रिय भिसा फारम",
   "Travel health insurance": "यात्रा स्वास्थ्य बीमा",
   "Sponsor's documents": "Sponsor का कागजात",
+  Status: "बसोबास हैसियत",
+  Application: "निवेदन",
+  "ID copies": "परिचयपत्रका प्रतिलिपि",
+  "Same address": "एउटै ठेगाना",
+  "Dutch exam result": "डच परीक्षाको नतिजा",
+  "Antecedents certificate": "अपराध सम्बन्धी घोषणा",
+  "TB test declaration": "क्षयरोग जाँच घोषणा",
+  "For the MVV": "MVV का लागि",
+  "IND approval letter": "IND को स्वीकृति पत्र",
 };
