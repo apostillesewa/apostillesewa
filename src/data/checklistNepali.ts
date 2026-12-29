@@ -192,4 +192,11 @@ export const ITEM_NEPALI: Record<string, string> = {
   "Passports and photos": "राहदानी र फोटो",
   "Marriage certificate and proof": "विवाह दर्ता र प्रमाण",
   "Birth certificate": "जन्म दर्ता",
+  "Permit that allows family": "परिवार बोलाउन मिल्ने permit",
+  "Income and savings": "आम्दानी र बचत",
+  "Notarised statement of support": "नोटरी गरिएको सहयोग घोषणा",
+  "Residence permit application form": "residence permit निवेदन फाराम",
+  "Appendix 9.23": "अनुसूची ९.२३",
+  "Passport and old passports": "हालको र पुराना राहदानी",
+  "2 recent photos": "२ वटा हालसालैका फोटो",
 };

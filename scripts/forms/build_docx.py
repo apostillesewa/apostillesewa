@@ -1585,6 +1585,48 @@ def gr_checklist():
     d.save(GR / "greece-family-reunification-checklist.docx")
 
 
+HU = DIR.parent / "hungary"
+
+
+def hu_checklist():
+    d = new_doc("Hungarian Embassy and immigration information, December 2026. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("Hungary family reunion: tick list for Nepali families", 1)
+    fields(d, ["Sponsor name", "Sponsor\u2019s permit type and city in Hungary", "Family members applying"])
+    for head, items in (
+        ("First check", ["The sponsor\u2019s permit allows family reunification"]),
+        ("From the sponsor", [
+            "Residence permit copy",
+            "Passport copy",
+            "Lease, property sheet or landlord consent",
+            "Proof of job or business and income",
+            "Bank statements, last 6 months",
+            "Notarised statement of support"]),
+        ("Applicant: originals and one full photocopy set", [
+            "Application form, signed",
+            "Appendix 9.23",
+            "Passport and old passports",
+            "2 recent photos",
+            "Marriage or birth certificate, legalised",
+            "Police clearance certificate",
+            "Translations",
+            "Health insurance"]),
+        ("Legalisation", [
+            "Nepal Ministry of Foreign Affairs",
+            "Hungarian Embassy New Delhi"]),
+        ("New Delhi day", [
+            "Appointment confirmed by the Embassy",
+            "Submit at VFS in the morning",
+            "Card for payment",
+            "Embassy interview, next working day"]),
+    ):
+        d.add_heading(head, 2)
+        for item in items:
+            checkbox(d.add_paragraph(), "  " + item)
+    fields(d, ["Appointment date", "Interview date", "Case number"])
+    HU.mkdir(parents=True, exist_ok=True)
+    d.save(HU / "hungary-family-reunification-checklist.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -1631,3 +1673,4 @@ if __name__ == "__main__":
     fr_checklist()
     de_checklist()
     gr_checklist()
+    hu_checklist()

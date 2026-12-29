@@ -85,6 +85,15 @@ const COUNTRIES: Country[] = [
     extraMistake: "Ordering a translation before asking which language the office needs.",
   },
   {
+    slug: "hungary",
+    name: "Hungary",
+    apostille: true,
+    translation:
+      "Documents not in Hungarian may need a Hungarian translation. Some offices accept English, so ask first.",
+    note: "Hungarian offices often want recently issued certificates. Ask for the limit before you order.",
+    extraMistake: "Ordering a translation before asking which language the office needs.",
+  },
+  {
     slug: "uae",
     name: "the UAE",
     apostille: false,

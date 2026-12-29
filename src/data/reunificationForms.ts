@@ -726,6 +726,63 @@ export const FORMS: ReunificationForm[] = [
     ],
   },
   {
+    id: "hu-permit-form",
+    country: "hungary",
+    title: "Residence permit application form",
+    description: "The main form, used by every applicant. Annex 9 to Decree 9/2024.",
+    issuer: "Hungarian immigration authority",
+    edition: "Annex no. 9",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/hungary/hungary-residence-permit-form.pdf",
+        sizeKB: 249,
+        note: "Official form",
+      },
+    ],
+  },
+  {
+    id: "hu-appendix-923",
+    country: "hungary",
+    title: "Appendix 9.23: family reunification",
+    description: "Attach this to the main form.",
+    issuer: "Hungarian immigration authority",
+    edition: "Appendix 9.23",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/hungary/hungary-appendix-9-23.pdf",
+        sizeKB: 80,
+        note: "Official form",
+      },
+    ],
+  },
+  {
+    id: "hu-reunification-list",
+    country: "hungary",
+    title: "Family reunion tick list",
+    description: "Our own tick list for sponsor and applicant. Not an official checklist.",
+    issuer: "Apostille Sewa",
+    edition: "December 2026",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/hungary/hungary-family-reunification-checklist.pdf",
+        sizeKB: 53,
+        note: "Print and fill",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/hungary/hungary-family-reunification-checklist.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
     id: "at-visa-d",
     country: "austria",
     title: "Visa D application form (D1)",
