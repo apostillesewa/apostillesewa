@@ -1892,6 +1892,38 @@ def nl_checklist():
     d.save(NL / "netherlands-family-reunification-checklist.docx")
 
 
+NO = DIR.parent / "norway"
+
+
+def no_checklist():
+    d = new_doc("Official Norwegian pages, December 2026. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("Norway family immigration: tick list for Nepali families", 1)
+    fields(d, ["Sponsor name", "Sponsor residence permit", "Applicant name"])
+    for head, items in (
+        ("Before paying", [
+            "Check the 24-year rule",
+            "Check the income amount for the sponsor's permit",
+            "Marriage certificate attested by Nepal MOFA and translated"]),
+        ("From the sponsor", [
+            "Passport copy, all used pages",
+            "Income documents from the UDI checklist"]),
+        ("Applicant: originals and copies", [
+            "Signed cover letter from the online application",
+            "Passport and copies of used pages",
+            "Photos as the checklist asks",
+            "Marriage or birth certificates",
+            "Copies stamped by the authorities or a notary public",
+            "Parental consent for children, if needed"]),
+        ("After approval", ["Do not travel before the permit", "Book the police appointment within 7 days of arrival"]),
+    ):
+        d.add_heading(head, 2)
+        for item in items:
+            checkbox(d.add_paragraph(), "  " + item)
+    fields(d, ["VFS appointment date", "UDI reference number"])
+    NO.mkdir(parents=True, exist_ok=True)
+    d.save(NO / "norway-family-reunification-checklist.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -1946,3 +1978,4 @@ if __name__ == "__main__":
     lt_checklist()
     lu_checklist()
     nl_checklist()
+    no_checklist()

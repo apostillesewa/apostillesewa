@@ -146,6 +146,15 @@ const COUNTRIES: Country[] = [
     extraMistake: "Translating before the original is certified.",
   },
   {
+    slug: "norway",
+    name: "Norway",
+    apostille: true,
+    translation:
+      "Norwegian and English are generally used. Other languages need a certified translation.",
+    note: "What is accepted depends on the office and the purpose, so ask before you translate.",
+    extraMistake: "Translating before the original is certified.",
+  },
+  {
     slug: "uae",
     name: "the UAE",
     apostille: false,

@@ -250,4 +250,12 @@ export const ITEM_NEPALI: Record<string, string> = {
   "TB test declaration": "क्षयरोग जाँच घोषणा",
   "For the MVV": "MVV का लागि",
   "IND approval letter": "IND को स्वीकृति पत्र",
+  "Age 24": "उमेर २४ वर्ष",
+  "Study time left": "बाँकी अध्ययन अवधि",
+  "Income documents": "आम्दानीका कागजात",
+  "Signed cover letter": "हस्ताक्षर गरिएको कभर लेटर",
+  Photos: "फोटो",
+  Translation: "अनुवाद",
+  "Stamped copies": "प्रमाणित प्रतिलिपि",
+  Fees: "शुल्क",
 };
