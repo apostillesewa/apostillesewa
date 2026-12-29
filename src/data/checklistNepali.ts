@@ -289,4 +289,8 @@ export const ITEM_NEPALI: Record<string, string> = {
   "Citizenship certificate": "नागरिकता प्रमाणपत्र",
   "Marriage and civil papers": "विवाह तथा पारिवारिक कागजात",
   Language: "भाषा",
+  "Residence proof": "बसोबासको प्रमाण",
+  "Online application": "अनलाइन आवेदन",
+  "Unmarried partners": "अविवाहित जोडी",
+  "Fee proof": "शुल्क तिरेको प्रमाण",
 };

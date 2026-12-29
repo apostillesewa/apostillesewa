@@ -1216,6 +1216,46 @@ export const FORMS: ReunificationForm[] = [
     ],
   },
   {
+    id: "rs-reunification-list",
+    country: "serbia",
+    title: "Family reunification tick list",
+    description: "Our own tick list for sponsor and applicant. Not an official checklist.",
+    issuer: "Apostille Sewa",
+    edition: "December 2026",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/serbia/serbia-family-reunification-checklist.pdf",
+        sizeKB: 52,
+        note: "Print and fill",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/serbia/serbia-family-reunification-checklist.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
+    id: "rs-visa-d-guide",
+    country: "serbia",
+    title: "Instructions for the online D visa application",
+    description: "Official screen-by-screen guide to the eVisa portal.",
+    issuer: "Welcome to Serbia",
+    edition: "Visa D instructions",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/serbia/serbia-d-visa-online-application-instructions.pdf",
+        sizeKB: 812,
+        note: "Official instructions",
+      },
+    ],
+  },
+  {
     id: "at-visa-d",
     country: "austria",
     title: "Visa D application form (D1)",

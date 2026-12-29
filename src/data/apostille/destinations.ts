@@ -182,6 +182,14 @@ const COUNTRIES: Country[] = [
     extraMistake: "Preparing for the wrong canton or in the wrong language.",
   },
   {
+    slug: "serbia",
+    name: "Serbia",
+    apostille: true,
+    translation: "A translation into Serbian by a certified court interpreter is often required.",
+    note: "Check with the office receiving the document which translation it accepts.",
+    extraMistake: "Using a translation that is not by a certified court interpreter.",
+  },
+  {
     slug: "uae",
     name: "the UAE",
     apostille: false,
