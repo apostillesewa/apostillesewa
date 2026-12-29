@@ -10,6 +10,8 @@ date: "2026-06-04T10:13:10.752+00:00"
 ---
 ## Avoiding the Mismatch Trap: Validating Corporate POAs and Board Resolutions for International Markets
 
+**Check this first:** Nepal restricts sending money abroad to invest. Nepal Rastra Bank has relaxed the rules, but who may invest, and how much, depends on the company. Confirm with your bank or Nepal Rastra Bank that your plan is allowed **before** you prepare or pay for any papers. A foreign company coming **into** Nepal follows a different route: see [setting up a foreign company in Nepal](/services/foreign-company-setup).
+
 When a Nepalese enterprise prepares to set up a subsidiary abroad, enter a joint venture, or open an offshore corporate bank account in financial hubs like Dubai, Singapore, or London, speed and legality are everything. To authorize these international moves, the company must issue two critical legal instruments: a **Board Resolution** and a **Corporate Power of Attorney (POA)**.
 
 While standard agencies treat these like simple paperwork, international corporate registries and foreign embassies do not. In the corporate arena, the most common reason for a sudden embassy rejection is not the lack of a stamp—it is **Individual-to-Corporate Data Mismatch**. 
@@ -43,7 +45,7 @@ You cannot legalize a POA in isolation. You must attach a freshly pulled, certif
 The document moves to a registered notary public who specializes in commercial law, ensuring the physical identity of the signing directors matches their attached passport copies. From there, it is presented to the Consular Services Department at **MoFA in Tripureshwor, Kathmandu**, for central government certification.
 
 ### Step 4: Final Consular Legalization
-Because many nations handle sovereign processing for Nepal out of India, the complete, audited file—including the POA, Board Resolution, OCR Profile, and Director Passport Copies—is routed directly to the target country's **Embassy or High Commission in New Delhi** for the final diplomatic seal.
+Some countries, such as the United Kingdom and the United Arab Emirates, have an embassy in Kathmandu. Others handle Nepal from New Delhi. Check which one serves your destination and what it asks for. The complete file—including the POA, Board Resolution, OCR Profile, and Director Passport Copies—then goes to that **embassy or high commission** where its stamp is required.
 
 ---
 

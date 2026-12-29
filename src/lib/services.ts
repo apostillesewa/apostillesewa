@@ -13,6 +13,8 @@ export type ServiceContent = {
   steps: string[];
   pitfalls: string[];
   note?: string;
+  /** Official pages the content was checked against */
+  sources?: { label: string; url: string }[];
   /** Shows the separate rate for files sent in bulk */
   bulkRate?: boolean;
   related: { label: string; to: string }[];
@@ -315,6 +317,7 @@ export const SERVICES: ServiceContent[] = [
     },
     related: [
       { label: "Company registration and accounting", to: "/company-registration-accounting" },
+      { label: "Foreign companies in Nepal", to: "/services/foreign-company-setup" },
       { label: "Company papers for Europe", to: "/documents/commercial-documents" },
       {
         label: "Corporate legalization guide",
@@ -323,6 +326,83 @@ export const SERVICES: ServiceContent[] = [
       EMB,
       UAE,
     ],
+  },
+  {
+    slug: "foreign-company-setup",
+    title: "Foreign Companies in Nepal",
+    h1: "Set up a foreign company in Nepal: documents and filing",
+    metaTitle: "Foreign Company Registration in Nepal",
+    description:
+      "Parent company papers, board decision, power of attorney, investment approval, registration and accounting for foreign companies entering Nepal.",
+    intro:
+      "For a company abroad that wants to invest in Nepal, or open a branch or liaison office here. We check your papers, translate where needed and handle the filing, then the accounting with our partner, Arthik Advisor.",
+    documents: [
+      "Which you want: a Nepal company, a branch office or a liaison office",
+      "Your home country and business activity",
+      "Planned investment amount, if you are investing",
+      "Scans of your company papers, if you have them",
+    ],
+    papers: [
+      {
+        name: "To invest: certificate of incorporation, memorandum and articles (notarised copy)",
+        from: "Your company registry and a notary",
+      },
+      {
+        name: "To invest: board decision to invest in Nepal, shareholders up to the final owners, and company profile",
+        from: "Your company",
+      },
+      {
+        name: "To invest: project proposal, authorisation letter for your representative, and joint venture agreement if there is more than one investor",
+        from: "Your company and partners",
+      },
+      {
+        name: "Branch or liaison office: incorporation papers with a Nepali translation, certified under your home country's law",
+        from: "Your company registry",
+      },
+      {
+        name: "Branch or liaison office: details of directors and officers, a signed declaration and a power of attorney naming your representative, with a person resident in Nepal to receive legal notices",
+        from: "Your company",
+      },
+      {
+        name: "Branch or liaison office: permission to do business in Nepal",
+        from: "The Nepali authority for your sector",
+      },
+    ],
+    steps: [
+      "Send us your plan. We tell you which route fits and whether your sector is open.",
+      "We list the papers, check your drafts and translate what needs Nepali.",
+      "For an investment: approval from the Department of Industry, or the Investment Board for very large projects, then registration at the Company Registrar.",
+      "For a branch or liaison office: registration at the Company Registrar.",
+      "After that: PAN or VAT, bank account, Nepal Rastra Bank recording of the money, and any industry licence.",
+      "Bookkeeping, audit and tax filing with our accounting partner.",
+    ],
+    pitfalls: [
+      "The general minimum investment is NPR 2 crore (20 million) for each foreign investor. IT businesses on the automatic route have no minimum.",
+      "Some sectors are closed to foreign investors.",
+      "A liaison office cannot earn income in Nepal.",
+      "Nepal is not an apostille country. Ask which certification your papers need before paying for stamps: the official investment checklist asks for notarised copies.",
+    ],
+    note: "Checked on 29 December 2026. Rules change, and the office handling your file may ask for more. This is general information, not legal advice.",
+    sources: [
+      {
+        label: "Department of Industry: foreign investment guide",
+        url: "https://doind.gov.np/uploads/notices/Notices-20240828191948234.pdf",
+      },
+      {
+        label: "Companies Act 2063, sections 154 to 157 (unofficial English translation)",
+        url: "https://tamanggovinda.com.np/files/cap3/english/Companies_Act_2063_English.pdf",
+      },
+    ],
+    related: [
+      { label: "Company registration and accounting", to: "/company-registration-accounting" },
+      { label: "Commercial documents", to: "/services/commercial-document-legalization" },
+      { label: "Translation", to: "/services/translation" },
+    ],
+    cta: {
+      label: "Ask about setting up in Nepal",
+      message:
+        "Hi Apostille Sewa, our company wants to set up in Nepal. Home country: ___ Business: ___ Company, branch or liaison office: ___",
+    },
   },
   {
     slug: "wes-canada-eca",

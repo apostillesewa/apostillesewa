@@ -130,6 +130,23 @@ function ServicePage() {
             you pay.
           </p>
 
+          {s.sources && (
+            <ul className="mt-3 space-y-1 text-xs">
+              {s.sources.map((x) => (
+                <li key={x.url}>
+                  <a
+                    href={x.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary underline"
+                  >
+                    {x.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+
           <h2 className="mt-10 text-xl font-bold text-foreground">Related</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
             {s.related.map((r) => (

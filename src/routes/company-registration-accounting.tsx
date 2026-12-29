@@ -175,6 +175,17 @@ function Page() {
               ))}
             </div>
             <p className="mt-6 text-sm text-muted-foreground">
+              A company abroad setting up here? See{" "}
+              <Link
+                to="/services/$slug"
+                params={{ slug: "foreign-company-setup" }}
+                className="font-semibold text-primary underline"
+              >
+                documents for foreign companies
+              </Link>
+              .
+            </p>
+            <p className="mt-3 text-sm text-muted-foreground">
               Sending company papers abroad? See{" "}
               <Link
                 to="/services/$slug"
