@@ -11,7 +11,7 @@ date: "2026-12-28T14:17:00.000+00:00"
 
 *Part 3 of 8: Austria family reunification from Nepal.*
 
-> Rules, fees and income amounts change. Check with the office concerned before you pay or apply. Last checked 28 December 2026.
+> Rules, fees and income amounts change. Check with the office concerned before you pay or apply. Last checked 28 December 2026. Income amounts updated 29 December 2026.
 
 ## The permit
 
@@ -19,22 +19,22 @@ The sponsor's permit must be one that allows family members. See [Part 1](/blog/
 
 ## Income
 
-For 2026 the standard monthly net amounts are:
+The standard monthly net amounts are:
 
-| Household | Minimum |
-| --- | --- |
-| Sponsor and spouse | 2,064.12 euros |
-| Each child, add | 201.88 euros |
-| Sponsor, spouse and one child | 2,266.00 euros |
-| Sponsor, spouse and two children | 2,467.88 euros |
+| Household | 2026 | From 1 January 2027 |
+| --- | --- | --- |
+| Sponsor and spouse | 2,064.12 euros | 2,132.24 euros |
+| Each child, add | 201.88 euros | 208.54 euros |
+| Sponsor, spouse and one child | 2,266.00 euros | 2,340.78 euros |
+| Sponsor, spouse and two children | 2,467.88 euros | 2,549.32 euros |
 
-Source: [migration.gv.at](https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/family-reunification/). These amounts change for 2027.
+Source: [migration.gv.at](https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/family-reunification/) for 2026 and the [Pension Insurance Institution](https://www.pv.at/cdscontent/load?contentid=10008.799943&version=1764661872) for 2027.
 
 ## Rent and loans raise the figure
 
 Regular costs such as rent and loan payments count against your income. Only the first **386.43 euros** a month (2026) is ignored.
 
-**Example:** Sita's husband pays 800 euros rent. 800 minus 386.43 is 413.57. A couple then needs 2,064.12 plus 413.57, which is **2,477.69 euros** net a month.
+**Example:** Sita's husband pays 800 euros rent. 800 minus 386.43 is 413.57. A couple applying in 2027 then needs 2,132.24 plus 413.57, which is **2,545.81 euros** net a month. This uses the 2026 ignored amount; the 2027 one was not confirmed on 29 December, so ask before you apply.
 
 Source: [City of Vienna](https://www.wien.gv.at/zusammenleben/einwanderung-aufenthalt-gesicherter-lebensunterhalt). Social welfare payments do not count as income.
 

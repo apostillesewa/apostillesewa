@@ -157,7 +157,8 @@ export const CIVIL_STEPS = [
 export const CIVIL_SOURCE = [S.partner];
 
 export const INCOME: [string, string][] = [
-  ["Left after tax and housing: couple", "SEK 13,408 a month"],
+  ["2027 amounts", "Not yet shown on 29 December 2026. Check before you apply"],
+  ["Left after tax and housing: couple", "SEK 13,408 a month (2026)"],
   ["Child 0 to 6", "SEK 4,337 more"],
   ["Child 7 to 10", "SEK 5,205 more"],
   ["Child 11 to 14", "SEK 6,074 more"],

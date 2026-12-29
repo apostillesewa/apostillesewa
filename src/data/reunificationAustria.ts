@@ -3,6 +3,10 @@
 export const CHECKED = "28 December 2026";
 
 const S = {
+  rates2027: {
+    label: "Pension Insurance Institution: reference rates from 1 January 2027 (German)",
+    url: "https://www.pv.at/cdscontent/load?contentid=10008.799943&version=1764661872",
+  },
   family: {
     label: "migration.gv.at: family reunification",
     url: "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/family-reunification/",
@@ -99,12 +103,12 @@ export const CIVIL_STEPS = [
 export const CIVIL_SOURCE = [S.missions, S.wu];
 
 export const INCOME: [string, string][] = [
-  ["Sponsor and spouse", "2,064.12 euros a month"],
-  ["Sponsor, spouse and one child", "2,266.00 euros a month"],
-  ["Sponsor, spouse and two children", "2,467.88 euros a month"],
+  ["Sponsor and spouse, from 1 January 2027", "2,132.24 euros a month (2,064.12 in 2026)"],
+  ["Sponsor, spouse and one child, from 1 January 2027", "2,340.78 euros a month (2,266.00 in 2026)"],
+  ["Sponsor, spouse and two children, from 1 January 2027", "2,549.32 euros a month (2,467.88 in 2026)"],
 ];
 
-export const INCOME_SOURCE = [S.family, S.rent];
+export const INCOME_SOURCE = [S.rates2027, S.family, S.rent];
 
 export const VISIT = [
   "A short visit visa allows up to 90 days. It does not give residence or a right to work.",

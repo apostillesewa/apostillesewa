@@ -181,7 +181,10 @@ export const INCOME: [string, string][] = [
     "Sponsor income, January to June 2027",
     "2,385.00 euros gross a month without holiday allowance",
   ],
-  ["IND application fee", "254 euros in 2026. Check the 2027 fee"],
+  [
+    "IND application fee",
+    "254 euros in 2026. It rises 3.6% on 1 January 2027, to about 263 euros. Check IND before you pay",
+  ],
   ["Dutch exam fee", "150 euros, paid to DUO"],
   ["MVV processing", "Up to 10 working days"],
   ["Nepal and India costs", "Translation, travel, stay and courier are extra"],

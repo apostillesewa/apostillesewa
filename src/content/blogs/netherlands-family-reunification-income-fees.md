@@ -22,7 +22,7 @@ date: "2026-12-29T20:59:57.000+00:00"
 
 ## Fees
 
-- IND: [254 euros](https://ind.nl/en/fees-costs-of-an-application) in 2026. Fees change on 1 January, so check before paying
+- IND: [254 euros](https://ind.nl/en/fees-costs-of-an-application) in 2026. [Fees rise 3.6% on 1 January 2027](https://ind.nl/en/news/fees-and-required-amounts-for-2027-known), to about 263 euros, so check before paying
 - Dutch exam: 150 euros
 - Translation, travel to India, courier: extra
 

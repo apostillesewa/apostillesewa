@@ -21,7 +21,7 @@ date: "2026-12-29T20:59:59.700+00:00"
 | Each child 11 to 14 | SEK 6,074 |
 | Each child 15 or older | SEK 6,941 |
 
-These are the [amounts](https://www.migrationsverket.se/en/word-explanations/maintenance-requirement-for-reference-persons.html) that must remain after tax **and** housing cost. Child allowance can reduce the child figures. Some sponsors are exempt.
+These are the 2026 figures. On 29 December 2026 the 2027 ones were not yet shown, so check before you apply. These are the [amounts](https://www.migrationsverket.se/en/word-explanations/maintenance-requirement-for-reference-persons.html) that must remain after tax **and** housing cost. Child allowance can reduce the child figures. Some sponsors are exempt.
 
 A couple with children aged 6 and 10 needs SEK 22,950.
 
