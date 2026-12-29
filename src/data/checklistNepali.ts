@@ -228,4 +228,11 @@ export const ITEM_NEPALI: Record<string, string> = {
   "Permit card form and photo": "अनुमति कार्डको फारम र फोटो",
   "Parents' marriage certificates": "आमाबुबाको विवाह दर्ता",
   "Visa form": "भिसा फारम",
+  "A status that allows family": "परिवार बोलाउन मिल्ने status",
+  "Waiting conditions": "पर्खनुपर्ने शर्त",
+  "Age 21": "उमेर २१",
+  Home: "बस्ने घर",
+  "Status papers": "बसोबासका कागजात",
+  "MIGRIS application": "MIGRIS निवेदन",
+  "List of trips": "विदेश भ्रमणको सूची",
 };

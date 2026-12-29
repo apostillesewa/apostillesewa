@@ -1783,6 +1783,45 @@ def li_checklist():
     d.save(LI / "liechtenstein-family-reunification-checklist.docx")
 
 
+LT = DIR.parent / "lithuania"
+
+
+def lt_checklist():
+    d = new_doc("Lithuanian official pages, December 2026. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("Lithuania family reunion: tick list for Nepali families", 1)
+    fields(d, ["Sponsor name", "Sponsor permit type", "MIGRIS application number", "Applicant name"])
+    for head, items in (
+        ("From the sponsor", [
+            "Passport and residence permit copy",
+            "Proof of 2 years' residence, or the exception that applies",
+            "Proof of income or savings",
+            "Home with 7 square metres per adult"]),
+        ("Applicant: originals and copies", [
+            "MIGRIS application for each person",
+            "Passport",
+            "Photo 35 x 45 mm",
+            "Marriage or birth certificate, legalised",
+            "Police certificate, over 14, recent",
+            "Health insurance, 6,000 euros or more",
+            "List of trips abroad"]),
+        ("Legalisation", [
+            "Nepal Ministry of Foreign Affairs",
+            "Nepal Embassy in Germany, if asked",
+            "Lithuanian Embassy, New Delhi"]),
+        ("Appointment in New Delhi", [
+            "VFS Global booking within 4 months",
+            "Legal entry to India",
+            "State fee, card fee and service charge"]),
+        ("After arrival", ["Collect the permit card", "Declare your address"]),
+    ):
+        d.add_heading(head, 2)
+        for item in items:
+            checkbox(d.add_paragraph(), "  " + item)
+    fields(d, ["Appointment date", "Reference number"])
+    LT.mkdir(parents=True, exist_ok=True)
+    d.save(LT / "lithuania-family-reunification-checklist.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -1834,3 +1873,4 @@ if __name__ == "__main__":
     it_checklist()
     lv_checklist()
     li_checklist()
+    lt_checklist()
