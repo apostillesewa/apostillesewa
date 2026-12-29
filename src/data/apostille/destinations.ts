@@ -33,6 +33,31 @@ const COUNTRIES: Country[] = [
       "Translating before the apostille without asking whether the apostille must be translated too.",
   },
   {
+    slug: "finland",
+    name: "Finland",
+    apostille: true,
+    translation:
+      "Finnish Immigration Service accepts documents in Finnish, Swedish or English, so an English document often needs no translation. Other offices may differ.",
+    note: "Confirm how recent the document must be with the office that asked for it.",
+    extraMistake: "Ordering a translation that an English document did not need.",
+    sources: {
+      us: [
+        {
+          label: "Finnish Immigration Service: translation and legalisation",
+          url: "https://migri.fi/en/interpretation-translation-and-legalisation",
+        },
+        SOURCE.hcch,
+      ],
+      uk: [
+        {
+          label: "Finnish Immigration Service: translation and legalisation",
+          url: "https://migri.fi/en/interpretation-translation-and-legalisation",
+        },
+        SOURCE.hcch,
+      ],
+    },
+  },
+  {
     slug: "uae",
     name: "the UAE",
     apostille: false,

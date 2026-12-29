@@ -1413,6 +1413,46 @@ def ee_checklist():
     d.save(EE / "estonia-spouse-residence-permit-checklist.docx")
 
 
+FI = DIR.parent / "finland"
+
+
+def fi_checklist():
+    d = new_doc("Finnish Immigration Service and Embassy of Finland information, December 2026. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("Finland spouse residence permit: tick list for Nepali families", 1)
+    fields(d, ["Applicant name", "Passport number", "Sponsor name", "Sponsor\u2019s citizenship or permit type"])
+    for head, items in (
+        ("Check first", [
+            "Sponsor is a Finnish citizen or holds a residence permit",
+            "Applicant is 21 or over (and the sponsor, if not a Finnish citizen)",
+            "Income requirement checked for your family",
+            "If the sponsor is a student: apply date and the one-year rule checked"]),
+        ("Nepal papers", [
+            "Marriage certificate, attested by MOFA",
+            "Marriage certificate legalised by the Embassy of Finland",
+            "English translation, if the paper is in Nepali",
+            "Divorce or death certificate from any earlier marriage"]),
+        ("Forms and attachments", [
+            "Application in Enter Finland (or form OLE_PUOLISO on paper)",
+            "Supplement form LIITE_PUOLISO signed by the sponsor",
+            "Colour copy of your passport data page and pages with notes",
+            "Colour copy of the sponsor\u2019s passport pages",
+            "Photo under 6 months old, or photo retrieval code",
+            "Sponsor\u2019s income evidence"]),
+        ("At VFS Kathmandu", [
+            "Appointment booked",
+            "Printed pending-case certificate and application",
+            "Passport and original documents",
+            "Fees paid",
+            "Fingerprints and photo given"]),
+    ):
+        d.add_heading(head, 2)
+        for item in items:
+            checkbox(d.add_paragraph(), "  " + item)
+    fields(d, ["Date application submitted online", "Identity visit date", "Case number"])
+    FI.mkdir(parents=True, exist_ok=True)
+    d.save(FI / "finland-spouse-residence-permit-checklist.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -1455,3 +1495,4 @@ if __name__ == "__main__":
     dk_checklist()
     dk_remarriage()
     ee_checklist()
+    fi_checklist()

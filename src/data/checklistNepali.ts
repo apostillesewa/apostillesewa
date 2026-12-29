@@ -159,4 +159,13 @@ export const ITEM_NEPALI: Record<string, string> = {
   "Residence permit application": "Residence permit निवेदन",
   "Passport and photo": "राहदानी र फोटो",
   "State fee": "सरकारी शुल्क",
+  "Finnish citizen or residence permit holder": "फिनिस नागरिक वा residence permit भएको",
+  "At least 21, unless a Finnish citizen": "कम्तीमा २१ वर्ष (फिनिस नागरिक बाहेक)",
+  "Enough net income": "पर्याप्त खुद आम्दानी",
+  "Supplement form for spouse": "श्रीमान्/श्रीमतीको थप फारम",
+  "Online or paper application": "अनलाइन वा कागजी निवेदन",
+  "Income evidence": "आम्दानीको प्रमाण",
+  "Divorce or death certificate": "सम्बन्ध विच्छेद वा मृत्यु दर्ता प्रमाणपत्र",
+  "Processing fee": "निवेदन शुल्क",
+  "Identity visit": "पहिचानका लागि आफैं जानुपर्ने",
 };
