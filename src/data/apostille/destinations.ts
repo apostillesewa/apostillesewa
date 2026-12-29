@@ -155,6 +155,15 @@ const COUNTRIES: Country[] = [
     extraMistake: "Translating before the original is certified.",
   },
   {
+    slug: "slovakia",
+    name: "Slovakia",
+    apostille: true,
+    translation:
+      "Slovak translation by an official translator is usually required. Czech is accepted for some purposes.",
+    note: "Check with the receiving office who may translate before you pay.",
+    extraMistake: "Using a translator who is not accepted in Slovakia.",
+  },
+  {
     slug: "uae",
     name: "the UAE",
     apostille: false,

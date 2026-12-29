@@ -1924,6 +1924,37 @@ def no_checklist():
     d.save(NO / "norway-family-reunification-checklist.docx")
 
 
+SK = DIR.parent / "slovakia"
+
+
+def sk_checklist():
+    d = new_doc("Official Slovak pages, December 2026. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("Slovakia family reunification: tick list for Nepali families", 1)
+    fields(d, ["Sponsor name", "Sponsor residence permit", "Applicant name"])
+    for head, items in (
+        ("Legalise first", [
+            "Marriage or birth certificate: Nepal MOFA",
+            "Slovak Embassy New Delhi superlegalisation",
+            "Police report: same two steps",
+            "Official Slovak translation after superlegalisation"]),
+        ("From the sponsor", [
+            "Copy of residence document",
+            "Certified support declaration and money evidence",
+            "Certified accommodation papers, under 90 days old"]),
+        ("Applicant", [
+            "Passport and 2 photos, 3 x 3.5 cm",
+            "Residence application form in Slovak",
+            "For a D visa: national visa form, insurance, money, flight booking"]),
+        ("After arrival", ["Residence card", "Health insurance", "Medical report on time"]),
+    ):
+        d.add_heading(head, 2)
+        for item in items:
+            checkbox(d.add_paragraph(), "  " + item)
+    fields(d, ["Embassy appointment date", "Police report issue date"])
+    SK.mkdir(parents=True, exist_ok=True)
+    d.save(SK / "slovakia-family-reunification-checklist.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -1979,3 +2010,4 @@ if __name__ == "__main__":
     lu_checklist()
     nl_checklist()
     no_checklist()
+    sk_checklist()

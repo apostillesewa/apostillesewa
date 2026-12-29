@@ -1053,6 +1053,65 @@ export const FORMS: ReunificationForm[] = [
     ],
   },
   {
+    id: "sk-reunification-list",
+    country: "slovakia",
+    title: "Family reunification tick list",
+    description: "Our own tick list for sponsor and applicant. Not an official checklist.",
+    issuer: "Apostille Sewa",
+    edition: "December 2026",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/slovakia/slovakia-family-reunification-checklist.pdf",
+        sizeKB: 49,
+        note: "Print and fill",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/slovakia/slovakia-family-reunification-checklist.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
+    id: "sk-residence-form",
+    country: "slovakia",
+    title: "Residence application form (Slovak and English)",
+    description:
+      "Used for temporary residence. Answers must be in Slovak, typed or in block letters.",
+    issuer: "Ministry of Interior, Slovakia",
+    edition: "T MV SR 11-057 IV/2025",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/slovakia/slovakia-temporary-residence-application.pdf",
+        sizeKB: 1156,
+        note: "Official form",
+      },
+    ],
+  },
+  {
+    id: "sk-documents-annex",
+    country: "slovakia",
+    title: "Official document list for family reunification",
+    description:
+      "An older Foreign Ministry annex in Slovak and English. Compare it with the current web list.",
+    issuer: "Foreign Ministry, Slovakia",
+    edition: "Annex 15 to Directive 46/2019",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/slovakia/slovakia-family-reunification-documents-annex.pdf",
+        sizeKB: 312,
+        note: "Official annex",
+      },
+    ],
+  },
+  {
     id: "at-visa-d",
     country: "austria",
     title: "Visa D application form (D1)",
