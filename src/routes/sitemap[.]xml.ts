@@ -51,7 +51,13 @@ export const Route = createFileRoute("/sitemap.xml")({
             priority: "0.7",
           },
           { path: "/visa-support", lastmod: "2026-12-26", changefreq: "monthly", priority: "0.6" },
-          { path: HUB_PATH, lastmod: "2026-12-27", changefreq: "monthly", priority: "0.8" },
+          { path: HUB_PATH, lastmod: "2026-12-29", changefreq: "monthly", priority: "0.8" },
+          {
+            path: `${HUB_PATH}/check`,
+            lastmod: "2026-12-29",
+            changefreq: "monthly",
+            priority: "0.8",
+          },
           ...DESTINATIONS.filter((d) => d.hasGuide).map((d) => ({
             path: `${HUB_PATH}/${d.slug}`,
             lastmod: "2026-12-27",

@@ -108,7 +108,16 @@ function DestinationPage() {
                 ? `What the sponsor and the applicant each prepare, how to ${d.slug === "germany" ? "translate the documents and what verification means" : "legalise the documents"}, and the forms to download.`
                 : `We can check and prepare your documents and take in your ${d.name} family case now. We have not yet published ${d.name}'s visa or reunification rules, so check them with the official authority.`}
             </p>
-            <div className="mt-5">
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              {d.hasGuide && (
+                <Link
+                  to="/family-reunification/check"
+                  search={{ country: d.slug }}
+                  className="inline-flex min-h-11 items-center rounded-xl border border-primary bg-card px-5 text-sm font-semibold text-primary"
+                >
+                  Can my family join me?
+                </Link>
+              )}
               <WhatsAppButton
                 message={message}
                 page={`reunification:${d.slug}`}

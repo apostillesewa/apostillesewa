@@ -68,7 +68,13 @@ function HubPage() {
                 </li>
               ))}
             </ol>
-            <div className="mt-5">
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <Link
+                to="/family-reunification/check"
+                className="inline-flex min-h-11 items-center rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground"
+              >
+                Can my family join me? Check in 3 questions
+              </Link>
               <WhatsAppButton
                 message={MESSAGE}
                 page="family-reunification"
