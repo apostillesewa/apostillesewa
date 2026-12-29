@@ -2075,6 +2075,28 @@ def ba_checklist():
     d.save(BA / "bosnia-and-herzegovina-family-reunification-checklist.docx")
 
 
+MY = DIR.parent / "malaysia"
+
+
+def my_checklist():
+    d = new_doc("Official Malaysian pages, December 2026. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("Malaysia family pass: tick list for Nepali families", 1)
+    fields(d, ["Sponsor name", "Sponsor's pass or status", "Applicant name"])
+    for head, items in (
+        ("Check first", ["Sponsor is not on the foreign worker pass (PLKS)", "Correct pass chosen: Dependant or Long-Term Social Visit"]),
+        ("From the sponsor", ["Passport and pass or MyKad copy", "Employer support letter or proof of support", "Signed forms and declarations", "Bond, if asked"]),
+        ("From the applicant", ["Passport valid more than 12 months", "Photos", "Marriage certificate", "Birth certificate for each child"]),
+        ("Attestation", ["English version or translation", "MOFA or Notary attestation", "Malaysian Embassy attestation, in person"]),
+        ("After approval", ["Entry visa", "Pass endorsed in passport", "Renewal date noted"]),
+    ):
+        d.add_heading(head, 2)
+        for item in items:
+            checkbox(d.add_paragraph(), "  " + item)
+    fields(d, ["Embassy submission date", "Approval date", "Pass expiry date"])
+    MY.mkdir(parents=True, exist_ok=True)
+    d.save(MY / "malaysia-family-reunification-checklist.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -2136,3 +2158,4 @@ if __name__ == "__main__":
     ch_checklist()
     rs_checklist()
     ba_checklist()
+    my_checklist()

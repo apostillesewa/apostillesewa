@@ -11,6 +11,7 @@ export const REGIONS = [
   { id: "balkans", label: "Balkans" },
   { id: "gulf", label: "Gulf (GCC)" },
   { id: "americas", label: "Latin America" },
+  { id: "asia", label: "Asia" },
 ] as const;
 
 export type ReunificationRegion = (typeof REGIONS)[number]["id"];
@@ -50,6 +51,7 @@ const GUIDE_SLUGS = [
   "switzerland",
   "serbia",
   "bosnia-and-herzegovina",
+  "malaysia",
 ];
 
 /** Shown on every destination without a guide. */
@@ -73,6 +75,7 @@ const G: ReunificationRegion[] = ["gulf"];
 
 const RECORDS: Record[] = [
   { slug: "mexico", regions: ["americas"] },
+  { slug: "malaysia", regions: ["asia"] },
   { slug: "malta", regions: S },
   ...[
     "austria",

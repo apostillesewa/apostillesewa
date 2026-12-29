@@ -30,7 +30,7 @@ export const Route = createFileRoute("/family-reunification/")({
   head: () => ({
     ...pageMeta(
       pageTitle("Family Reunification from Nepal"),
-      "Document legalization, embassy attestation and family reunification support from Nepal for Schengen, Balkan and Gulf countries, and Mexico.",
+      "Document legalization, embassy attestation and family reunification support from Nepal for Schengen, Balkan and Gulf countries, Mexico and Malaysia.",
       HUB_PATH,
     ),
     scripts: [

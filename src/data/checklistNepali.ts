@@ -296,4 +296,11 @@ export const ITEM_NEPALI: Record<string, string> = {
   "Who can sponsor": "कसले बोलाउन सक्छ",
   "Household statement": "सँगै बस्ने घोषणा",
   "Passport and permit": "राहदानी र अनुमति",
+  "Salary for an Employment Pass": "Employment Pass को तलब",
+  "Employer's part": "कम्पनीको जिम्मेवारी",
+  "Malaysian citizen sponsor": "मलेसियन नागरिक प्रायोजक",
+  "Pass and passport": "पास र राहदानी",
+  Bond: "धरौटी (बन्ड)",
+  "Appear for attestation": "प्रमाणीकरणका लागि उपस्थित हुने",
+  "Parents and older children": "आमाबुबा र ठूला सन्तान",
 };
