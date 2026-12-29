@@ -293,4 +293,7 @@ export const ITEM_NEPALI: Record<string, string> = {
   "Online application": "अनलाइन आवेदन",
   "Unmarried partners": "अविवाहित जोडी",
   "Fee proof": "शुल्क तिरेको प्रमाण",
+  "Who can sponsor": "कसले बोलाउन सक्छ",
+  "Household statement": "सँगै बस्ने घोषणा",
+  "Passport and permit": "राहदानी र अनुमति",
 };

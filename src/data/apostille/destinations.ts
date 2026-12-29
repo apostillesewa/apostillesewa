@@ -190,6 +190,15 @@ const COUNTRIES: Country[] = [
     extraMistake: "Using a translation that is not by a certified court interpreter.",
   },
   {
+    slug: "bosnia-and-herzegovina",
+    name: "Bosnia and Herzegovina",
+    apostille: true,
+    translation:
+      "A certified court translation into Bosnian, Croatian or Serbian is often required.",
+    note: "Check how recent the certificate must be before you order it.",
+    extraMistake: "Sending a certificate that is too old by the time it is filed.",
+  },
+  {
     slug: "uae",
     name: "the UAE",
     apostille: false,

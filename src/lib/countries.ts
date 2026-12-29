@@ -51,6 +51,14 @@ export const GENERAL_STEPS: RouteStep[] = [
 
 export const COUNTRIES: Country[] = [
   {
+    slug: "bosnia-and-herzegovina",
+    code: "BA",
+    name: "Bosnia and Herzegovina",
+    region: "Non-EU",
+    keywords: ["bosnia"],
+    note: "Documents for Bosnia and Herzegovina visa and residence permit applications, through its Embassy in New Delhi. We confirm the route for your file.",
+  },
+  {
     slug: "serbia",
     code: "RS",
     name: "Serbia",

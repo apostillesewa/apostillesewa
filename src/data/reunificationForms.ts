@@ -1256,6 +1256,46 @@ export const FORMS: ReunificationForm[] = [
     ],
   },
   {
+    id: "ba-reunification-list",
+    country: "bosnia-and-herzegovina",
+    title: "Family reunification tick list",
+    description: "Our own tick list for sponsor and applicant. Not an official checklist.",
+    issuer: "Apostille Sewa",
+    edition: "December 2026",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/bosnia-and-herzegovina/bosnia-and-herzegovina-family-reunification-checklist.pdf",
+        sizeKB: 52,
+        note: "Print and fill",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/bosnia-and-herzegovina/bosnia-and-herzegovina-family-reunification-checklist.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
+    id: "ba-visa-form",
+    country: "bosnia-and-herzegovina",
+    title: "Visa application form (with English)",
+    description: "Use capital letters. Each passport holder files a separate form.",
+    issuer: "Bosnia and Herzegovina",
+    edition: "Form 1",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/bosnia-and-herzegovina/bosnia-visa-application-form.pdf",
+        sizeKB: 2140,
+        note: "Official form",
+      },
+    ],
+  },
+  {
     id: "at-visa-d",
     country: "austria",
     title: "Visa D application form (D1)",
