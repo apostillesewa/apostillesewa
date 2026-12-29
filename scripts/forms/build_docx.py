@@ -1669,6 +1669,44 @@ def is_checklist():
     d.save(IS / "iceland-family-reunification-checklist.docx")
 
 
+IT = DIR.parent / "italy"
+
+
+def it_checklist():
+    d = new_doc("Italian Consulate, Prefecture and VFS information, December 2026. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("Italy family reunion: tick list for Nepali families", 1)
+    fields(d, ["Sponsor name", "Nulla Osta number", "Nulla Osta issue date", "Applicant name"])
+    for head, items in (
+        ("From the sponsor", [
+            "Nulla Osta, or its number",
+            "Attested copy of passport, all pages",
+            "Attested copy of Permesso di soggiorno",
+            "Sworn declaration about the marriage"]),
+        ("Applicant: originals and copies", [
+            "National visa (D) form",
+            "2 recent photos, white background",
+            "Passport and old passports",
+            "Marriage or birth certificate, legalised",
+            "Italian translation",
+            "Spouse name in both passports",
+            "Photos together (optional)"]),
+        ("Legalisation", [
+            "Nepal Ministry of Foreign Affairs",
+            "Honorary Consulate of Italy, Kathmandu"]),
+        ("VFS Kathmandu day", [
+            "Appointment confirmation",
+            "Demand draft for the visa fee",
+            "Cash for service and courier charges"]),
+        ("After arrival", ["Residence permit application within 8 days"]),
+    ):
+        d.add_heading(head, 2)
+        for item in items:
+            checkbox(d.add_paragraph(), "  " + item)
+    fields(d, ["Appointment date", "Reference number"])
+    IT.mkdir(parents=True, exist_ok=True)
+    d.save(IT / "italy-family-reunification-checklist.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -1717,3 +1755,4 @@ if __name__ == "__main__":
     gr_checklist()
     hu_checklist()
     is_checklist()
+    it_checklist()

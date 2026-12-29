@@ -823,6 +823,63 @@ export const FORMS: ReunificationForm[] = [
     ],
   },
   {
+    id: "it-visa-d",
+    country: "italy",
+    title: "National visa (D) application form",
+    description: "The visa form for family reunion.",
+    issuer: "Consulate General of Italy, Kolkata",
+    edition: "National Visa (D)",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/italy/italy-national-visa-form-d.pdf",
+        sizeKB: 615,
+        note: "Official form",
+      },
+    ],
+  },
+  {
+    id: "it-spouse-checklist",
+    country: "italy",
+    title: "Consulate checklist: joining a spouse",
+    description: "The consulate's own document list, with a line for Nepal.",
+    issuer: "Consulate General of Italy, Kolkata",
+    edition: "11 March 2022",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/italy/italy-spouse-visa-consulate-checklist.pdf",
+        sizeKB: 527,
+        note: "Official form",
+      },
+    ],
+  },
+  {
+    id: "it-reunification-list",
+    country: "italy",
+    title: "Family reunion tick list",
+    description: "Our own tick list for sponsor and applicant. Not an official checklist.",
+    issuer: "Apostille Sewa",
+    edition: "December 2026",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/italy/italy-family-reunification-checklist.pdf",
+        sizeKB: 51,
+        note: "Print and fill",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/italy/italy-family-reunification-checklist.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
     id: "at-visa-d",
     country: "austria",
     title: "Visa D application form (D1)",

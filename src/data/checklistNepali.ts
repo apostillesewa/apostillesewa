@@ -207,4 +207,11 @@ export const ITEM_NEPALI: Record<string, string> = {
   "Form D-101": "D-101 फाराम",
   "Passport photo": "पासपोर्ट साइज फोटो",
   "Payment receipt": "शुल्क तिरेको रसिद",
+  "Nulla Osta": "Nulla Osta",
+  "Attested passport copy": "प्रमाणित राहदानी प्रतिलिपि",
+  "Attested residence permit copy": "प्रमाणित permit प्रतिलिपि",
+  "Sworn declaration": "शपथ घोषणा",
+  "National visa (D) form": "राष्ट्रिय भिसा (D) फाराम",
+  "Spouse name in passports": "राहदानीमा पति/पत्नीको नाम",
+  "Photos of you together": "सँगै खिचिएका फोटो",
 };
