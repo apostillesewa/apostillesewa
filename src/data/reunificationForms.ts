@@ -903,6 +903,29 @@ export const FORMS: ReunificationForm[] = [
     ],
   },
   {
+    id: "li-reunification-list",
+    country: "liechtenstein",
+    title: "Family reunion tick list",
+    description: "Our own tick list for sponsor and applicant. Not an official checklist.",
+    issuer: "Apostille Sewa",
+    edition: "December 2026",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/liechtenstein/liechtenstein-family-reunification-checklist.pdf",
+        sizeKB: 51,
+        note: "Print and fill",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/liechtenstein/liechtenstein-family-reunification-checklist.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
     id: "at-visa-d",
     country: "austria",
     title: "Visa D application form (D1)",

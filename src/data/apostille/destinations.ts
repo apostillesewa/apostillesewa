@@ -112,6 +112,14 @@ const COUNTRIES: Country[] = [
     extraMistake: "Translating before the original is certified.",
   },
   {
+    slug: "liechtenstein",
+    name: "Liechtenstein",
+    apostille: true,
+    translation: "German translation is often needed. Ask which translator is accepted.",
+    note: "What is accepted depends on the office and the purpose, so ask before you translate.",
+    extraMistake: "Translating before the original is certified.",
+  },
+  {
     slug: "uae",
     name: "the UAE",
     apostille: false,

@@ -221,4 +221,11 @@ export const ITEM_NEPALI: Record<string, string> = {
   Photo: "फोटो",
   "Proof of money": "रकमको प्रमाण",
   "Fee receipt": "शुल्क तिरेको रसिद",
+  "Residence or settlement permit": "बसोबास वा स्थायी अनुमति",
+  "Application form": "निवेदन फारम",
+  "Pay slips": "तलब पर्ची",
+  "Apply in time": "समयमै निवेदन",
+  "Permit card form and photo": "अनुमति कार्डको फारम र फोटो",
+  "Parents' marriage certificates": "आमाबुबाको विवाह दर्ता",
+  "Visa form": "भिसा फारम",
 };
