@@ -268,4 +268,10 @@ export const ITEM_NEPALI: Record<string, string> = {
   "Accommodation proof": "आवासको प्रमाण",
   "For a D visa": "D भिसाका लागि",
   Interview: "अन्तर्वार्ता",
+  "Form EX-02": "EX-02 फारम",
+  Payslips: "तलब विवरण",
+  "Housing report": "आवास प्रतिवेदन",
+  Fee: "शुल्क",
+  "Permit and sponsor's card": "अनुमति पत्र र Sponsor को कार्ड",
+  "Proof of address in Nepal": "नेपालको ठेगानाको प्रमाण",
 };

@@ -1955,6 +1955,40 @@ def sk_checklist():
     d.save(SK / "slovakia-family-reunification-checklist.docx")
 
 
+ES = DIR.parent / "spain"
+
+
+def es_checklist():
+    d = new_doc("Official Spanish pages, December 2026. This is an Apostille Sewa tick list, not an official checklist")
+    d.add_heading("Spain family reunification: tick list for Nepali families", 1)
+    fields(d, ["Sponsor name", "Sponsor TIE number", "Applicant name"])
+    for head, items in (
+        ("Sponsor in Spain", [
+            "Form EX-02 and passport",
+            "Contract and last six months of payslips",
+            "Housing report",
+            "Health insurance",
+            "Fee form 790, code 052",
+            "Permit approval received"]),
+        ("Legalise", [
+            "Certificates: Nepal MOFA",
+            "Embassy of Spain, New Delhi",
+            "Spanish translation"]),
+        ("Visa file", [
+            "Visa form in blue ink, one photo",
+            "Passport valid 12 months and data page copy",
+            "Permit and certified TIE copy",
+            "Police report, medical certificate, proof of address"]),
+        ("After arrival", ["TIE card application within one month"]),
+    ):
+        d.add_heading(head, 2)
+        for item in items:
+            checkbox(d.add_paragraph(), "  " + item)
+    fields(d, ["Permit notice date", "Visa appointment date"])
+    ES.mkdir(parents=True, exist_ok=True)
+    d.save(ES / "spain-family-reunification-checklist.docx")
+
+
 if __name__ == "__main__":
     checklist()
     form_g()
@@ -2011,3 +2045,4 @@ if __name__ == "__main__":
     nl_checklist()
     no_checklist()
     sk_checklist()
+    es_checklist()

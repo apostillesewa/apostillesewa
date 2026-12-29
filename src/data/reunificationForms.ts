@@ -1112,6 +1112,47 @@ export const FORMS: ReunificationForm[] = [
     ],
   },
   {
+    id: "es-reunification-list",
+    country: "spain",
+    title: "Family reunification tick list",
+    description: "Our own tick list for sponsor and applicant. Not an official checklist.",
+    issuer: "Apostille Sewa",
+    edition: "December 2026",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/spain/spain-family-reunification-checklist.pdf",
+        sizeKB: 50,
+        note: "Print and fill",
+      },
+      {
+        format: "DOCX",
+        path: "/downloads/family-reunification/spain/spain-family-reunification-checklist.docx",
+        sizeKB: 37,
+        note: "Editable working copy",
+      },
+    ],
+  },
+  {
+    id: "es-national-visa",
+    country: "spain",
+    title: "National visa application form (English)",
+    description:
+      "For the applicant, after the sponsor's permit is approved. The New Delhi page also has a Spanish-English version.",
+    issuer: "Ministry of Foreign Affairs, Spain",
+    edition: "National visa form",
+    updated: "2026-12-29",
+    files: [
+      {
+        format: "PDF",
+        path: "/downloads/family-reunification/spain/spain-national-visa-application.pdf",
+        sizeKB: 32,
+        note: "Official form",
+      },
+    ],
+  },
+  {
     id: "at-visa-d",
     country: "austria",
     title: "Visa D application form (D1)",

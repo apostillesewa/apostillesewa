@@ -29,7 +29,7 @@ Your academic diplomas and transcripts must be verified by the National Examinat
 Once local departments sign off, your documents must be submitted to the Consular Services Department under the Ministry of Foreign Affairs (MoFA) in Tripureshwor, Kathmandu. MoFA reviews the localized signatures and applies the official Nepalese government attestation sticker.
 
 ### Step 3: Spain Consular Legalization
-With your MoFA sticker secured, your original documents must receive international diplomatic validation. Depending on your specific visa tier or ongoing state regularization procedures, documents are either routed through localized consular offices in Kathmandu or sent directly by specialized transit teams to the **Consular Section of the Embassy of Spain in New Delhi** to receive the final international legalization seals.
+With your MoFA sticker secured, your original documents must receive international diplomatic validation. Depending on your specific visa tier or ongoing state regularization procedures, documents go to the **Consular Section of the Embassy of Spain in New Delhi** (the Honorary Consul in Kathmandu was reported to have stopped legalising Nepali documents on 24 April 2026) to receive the final international legalization seals.
 
 ---
 
