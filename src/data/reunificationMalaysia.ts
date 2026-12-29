@@ -129,7 +129,17 @@ export const APPLICANT = [
   },
 ];
 
-export const SOURCES = [S.esd, S.policy, S.lts, S.att];
+export const SOURCES = [
+  S.esd,
+  S.policy,
+  S.lts,
+  S.att,
+  {
+    label: "Malaysia Budget 2027 speech: work for Category I spouses",
+    url: "https://belanjawan.mof.gov.my/pdf/belanjawan2027/ucapan/bs27.pdf",
+  },
+  { label: "Expatriate Services Division: refunds end in 2027", url: "https://esd.imi.gov.my/portal/" },
+];
 
 export const CIVIL_STEPS = [
   {
@@ -162,6 +172,11 @@ export const INCOME: [string, string][] = [
   ["Dependant Pass processing", "14 working days, as the guidebook states"],
   ["Pass and visa fees", "Check the current amount with Immigration or the sponsor"],
   ["Extra costs", "MOFA fee, translation, insurance and flights"],
+  [
+    "Spouse working, from 1 January 2027",
+    "Allowed for a Category I holder's spouse on a Dependant Pass. Conditions apply",
+  ],
+  ["Refused applications, from 1 January 2027", "No refunds for applications filed through ESD"],
 ];
 
 export const INCOME_SOURCE = [S.policy, S.vdr, S.att, S.esd];

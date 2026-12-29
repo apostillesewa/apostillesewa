@@ -45,7 +45,8 @@ export const SPONSOR = [
   { text: "Suitable accommodation", detail: "With a sworn residence statement." },
   {
     text: "Means of subsistence",
-    detail: "Based on the minimum wage of 920 euros a month in 2026.",
+    detail:
+      "Based on the minimum wage: 920 euros a month in 2026, and 970 euros approved from 1 January 2027.",
   },
   { text: "Criminal record of the family member", detail: "Certified." },
   { text: "Modelo 4 responsibility statement", detail: "Where it applies." },
@@ -61,7 +62,15 @@ export const APPLICANT = [
   { text: "Visa fee", detail: "110 euros. Children of the permit holder are exempt." },
 ];
 
-export const SOURCES = [S.aima, S.eu, S.fees];
+export const SOURCES = [
+  S.aima,
+  S.eu,
+  S.fees,
+  {
+    label: "Government of Portugal: minimum wage of 970 euros from 2027",
+    url: "https://portugal.gov.pt/gc25/governo/comunicados-do-conselho-de-ministros/comunicado-do-conselho-de-ministros-de-16-de-dezembro-de-2026",
+  },
+];
 
 export const CIVIL_STEPS = [
   { step: "Original record in Nepal", detail: "Names and dates matching the passports." },
@@ -78,9 +87,9 @@ export const CIVIL_STEPS = [
 ];
 
 export const INCOME: [string, string][] = [
-  ["Sponsor and spouse", "1,380 euros a month"],
-  ["Sponsor, spouse and one child", "1,656 euros a month"],
-  ["Sponsor, spouse and two children", "1,932 euros a month"],
+  ["Sponsor and spouse", "1,380 euros a month in 2026, 1,455 from 2027"],
+  ["Sponsor, spouse and one child", "1,656 euros a month in 2026, 1,746 from 2027"],
+  ["Sponsor, spouse and two children", "1,932 euros a month in 2026, 2,037 from 2027"],
 ];
 
 export const VERIFY = [

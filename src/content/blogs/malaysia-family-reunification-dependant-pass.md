@@ -20,7 +20,7 @@ The [guidebook](https://esd.imi.gov.my/portal/pdf/ESD_Online_Guidebook_V6_2025_(
 - Marriage or birth certificate, in English and attested
 - The employer's application
 
-The pass does not allow the holder to work. The stated processing time is 14 working days.
+On its own, the pass does not let the holder work. From 1 January 2027, the spouse of a Category I Employment Pass holder who holds a Dependant Pass will be allowed to work, subject to conditions ([Budget 2027 speech](https://belanjawan.mof.gov.my/pdf/belanjawan2027/ucapan/bs27.pdf)). For Category II and III, ask the sponsor's employer what is allowed. The stated processing time is 14 working days.
 
 ## All 8 parts
 

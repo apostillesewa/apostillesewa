@@ -33,13 +33,13 @@ Source: [AIMA](https://aima.gov.pt/pt/viver/reagrupamento-familiar-com-familiar-
 
 ## How much income?
 
-The reference is Portugal's minimum wage, **€920 a month in 2026**: 100% for the first adult, 50% for each further adult and 30% for each child.
+The reference is Portugal's minimum wage: 100% for the first adult, 50% for each further adult and 30% for each child. It is **€920 a month in 2026**. The government has [approved €970 from 1 January 2027](https://portugal.gov.pt/gc25/governo/comunicados-do-conselho-de-ministros/comunicado-do-conselho-de-ministros-de-16-de-dezembro-de-2026). When we checked on 29 December 2026, we had not seen it published in the official gazette.
 
-| Household | Reference per month |
-| --- | --- |
-| Sponsor and wife or husband | €1,380 |
-| Sponsor, spouse and one child | €1,656 |
-| Sponsor, spouse and two children | €1,932 |
+| Household | 2026, per month | From 2027, per month |
+| --- | --- | --- |
+| Sponsor and wife or husband | €1,380 | €1,455 |
+| Sponsor, spouse and one child | €1,656 | €1,746 |
+| Sponsor, spouse and two children | €1,932 | €2,037 |
 
 The law asks for means without social benefits, for at least 12 months. These are planning figures. AIMA judges how stable your income is.
 
