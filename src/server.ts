@@ -1,5 +1,5 @@
 import "./lib/error-capture";
-import { BLOG_REDIRECTS } from "./lib/redirects";
+import { BLOG_REDIRECTS, PATH_REDIRECTS } from "./lib/redirects";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
@@ -72,11 +72,17 @@ export default {
     // Make Cloudflare bindings (e.g. env.KV) reachable from server functions.
     (globalThis as { __cfEnv?: unknown }).__cfEnv = env;
     const url = new URL(request.url);
+    // Old http:// links go straight to https on the live domain.
+    const origin = url.hostname.endsWith("apostillesewa.com") ? `https://${url.host}` : url.origin;
     const slug = url.pathname.match(/^\/blog\/([^/]+)\/?$/)?.[1];
-    if (slug && BLOG_REDIRECTS[slug]) {
-      const to = BLOG_REDIRECTS[slug];
-      const path = to.startsWith("/") ? to : `/blog/${to}`;
-      return Response.redirect(`${url.origin}${path}${url.search}`, 301);
+    const blogTarget = slug ? BLOG_REDIRECTS[slug] : undefined;
+    const to = blogTarget
+      ? blogTarget.startsWith("/")
+        ? blogTarget
+        : `/blog/${blogTarget}`
+      : PATH_REDIRECTS[url.pathname.replace(/%24/gi, "$").replace(/\/$/, "")];
+    if (to) {
+      return Response.redirect(`${origin}${to}${url.search}`, 301);
     }
     try {
       const handler = await getServerEntry();
