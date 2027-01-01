@@ -31,12 +31,14 @@ Shram Swikriti is an official authorization issued under the Ministry of Labor, 
 
 Before starting your application, have clear scans (PDF or JPG) of:
 
-1. **Passport** — minimum 6 months of remaining validity
+1. **Passport** — valid for more than 90 days (more is safer)
 2. **Work Visa / Entry Permit** — issued by the destination country
 3. **Employment Offer Letter / Contract** — stamped or authenticated where required
 4. **Medical Fitness Certificate** — from a DoFE-approved medical institution
 5. **Pre-Departure Orientation Certificate** — required for first-time individual applicants
-6. **Bank Account Details** — a local Nepali account for salary and welfare fund integration
+6. **Employer email and self-declaration** — an email from the company's official address, plus your signed declaration (Gulf countries also need a Nepali embassy attestation letter)
+
+For the full, updated walkthrough, read our [10-part FEIMS guide](/blog/feims-guide-1-what-is-labour-approval).
 
 ## Step-by-Step Process on FEIMS
 
