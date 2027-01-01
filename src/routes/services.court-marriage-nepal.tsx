@@ -220,6 +220,10 @@ function CourtMarriagePage() {
               ["Using it in Italy", "/blog/nepal-marriage-certificate-italy-family-visa"],
               ["Using it in Portugal", "/blog/nepal-marriage-certificate-portugal-family-visa"],
               ["Using it in Poland", "/blog/nepal-marriage-certificate-poland-family-visa"],
+              ["Using it in France", "/blog/nepal-marriage-certificate-france-family-visa"],
+              ["Using it in Spain", "/blog/nepal-marriage-certificate-spain-family-visa"],
+              ["Using it in the Netherlands", "/blog/nepal-marriage-certificate-netherlands-partner-visa"],
+              ["Using it in Japan", "/blog/nepal-marriage-certificate-japan-spouse-visa"],
             ].map(([label, to]) => (
               <li key={to}>
                 <Link
