@@ -203,6 +203,15 @@ function CourtMarriagePage() {
                 "Using it in the United States",
                 "/blog/nepal-marriage-certificate-united-states-visa",
               ],
+              ["Using it in the United Kingdom", "/blog/nepal-marriage-certificate-uk-spouse-visa"],
+              [
+                "Using it in Canada",
+                "/blog/nepal-marriage-certificate-canada-spousal-sponsorship",
+              ],
+              [
+                "Using it in Australia",
+                "/blog/nepal-marriage-certificate-australia-partner-visa",
+              ],
             ].map(([label, to]) => (
               <li key={to}>
                 <Link
