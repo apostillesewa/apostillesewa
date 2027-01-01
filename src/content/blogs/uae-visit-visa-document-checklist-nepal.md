@@ -1,7 +1,7 @@
 ---
 title: "UAE Visit Visa From Nepal: Document Checklist"
 slug: "uae-visit-visa-document-checklist-nepal"
-excerpt: "What to prepare for a UAE visit visa from Nepal: passport, police report, ticket, stay, insurance and what Nepal immigration asks for at departure."
+excerpt: "What to prepare for a UAE visit visa from Nepal: passport, police report rule, ticket, stay, insurance and what Nepal immigration asks for at departure."
 cover_image_url: null
 category: "Embassy Updates"
 tags: ["uae visit visa from nepal", "uae visit visa documents", "police report for uae visa"]
@@ -10,7 +10,7 @@ date: "2026-12-26T00:00:00.000+05:45"
 ---
 ## The short answer
 
-You normally apply through a UAE airline, hotel or licensed tour agency, which files the visa for you ([UAE government](https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/tourist-visa)). Their checklist is the one that counts. Since November 2025, the UAE Embassy in Kathmandu has also required a Nepal Police clearance report from Nepalis applying for visit and work visas ([Kathmandu Post](https://kathmandupost.com/national/2025/11/26/uae-requires-police-clearance-report-for-nepali-visa-applicants)).
+You normally apply through a UAE airline, hotel or licensed tour agency, which files the visa for you ([UAE government](https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/tourist-visa)). Their checklist is the one that counts. From November 2025 a Nepal Police clearance report was required for both visit and work visas ([Kathmandu Post](https://kathmandupost.com/national/2025/11/26/uae-requires-police-clearance-report-for-nepali-visa-applicants)). In October 2026 it was reported that visit visas no longer need it, while work visas still do ([The Annapurna Express](https://theannapurnaexpress.com/story/67956/)). Confirm with your agency before you apply.
 
 ## Checklist
 
@@ -18,7 +18,7 @@ You normally apply through a UAE airline, hotel or licensed tour agency, which f
 | --- | --- |
 | Passport | Valid for at least six months |
 | Photo | As your agency specifies |
-| Police clearance report | Name and passport number match your passport. Ask whether your agency needs it attested |
+| Police clearance report | Ask whether your agency still needs it for a visit visa. If so, name and passport number must match |
 | Return ticket | Dates match your stay |
 | Proof of stay | Hotel booking, or your host's details |
 | Health insurance | Valid in the UAE. Ask whether your agency includes it |

@@ -49,7 +49,7 @@ export function visaNote(c: Country) {
   if (c.region === "Schengen")
     return `For a Schengen short-stay visa, travel medical insurance of at least EUR 30,000 is required. Long-stay rules for ${c.name} can differ.`;
   if (c.slug === "uae")
-    return "Since November 2025 the UAE Embassy in Kathmandu has required a Nepal Police clearance report for visit and work visas. Other requirements depend on who files your visa, such as a sponsor, airline or agency.";
+    return "A UAE work visa needs an authenticated Nepal Police clearance report. In October 2026 it was reported that visit visas no longer need one, so confirm before you apply. Other requirements depend on who files your visa, such as a sponsor, airline or agency.";
   return null;
 }
 

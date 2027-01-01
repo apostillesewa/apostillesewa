@@ -66,6 +66,7 @@ export function Footer() {
             items={[
               { label: "Court Marriage in Nepal", to: "/services/court-marriage-nepal" },
               { label: "MOFA Attestation", to: "/services/mofa-attestation" },
+              { label: "Gulf Employers", to: "/services/police-clearance-gulf-employers" },
               { label: "Embassy Legalization", to: "/services/embassy-legalization" },
               { label: "PCC Authentication", to: "/services/pcc-authentication" },
               { label: "Document Verification", to: "/services/document-verification" },

@@ -98,6 +98,52 @@ export const SERVICES: ServiceContent[] = [
     related: [ MARRY,MOFA, { label: "All destinations", to: "/destinations" }],
   },
   {
+    slug: "police-clearance-gulf-employers",
+    title: "Gulf Employers: Police Clearance",
+    h1: "Police clearance and attestation for Gulf employers",
+    metaTitle: "Police Clearance for Gulf Employers",
+    description:
+      "Nepal police clearance and attestation for Nepali staff of Gulf companies, including staff already abroad. Batch handling and corporate rates.",
+    intro:
+      "For HR teams and recruiters in the Gulf: we arrange Nepal police certificates and their attestation for your Nepali employees and candidates, without HR chasing each office. Many can be handled without the employee flying home.",
+    documents: [
+      "Company name, trade licence copy and a contact person",
+      "List of employees with nationality and current location",
+      "For each person: passport copy, citizenship certificate and photograph",
+      "Signed authorisation from each employee",
+      "Destination country, visa type and the authority that will receive the certificate",
+      "Delivery address for originals",
+    ],
+    steps: [
+      "Send the company details and the number of employees.",
+      "We confirm which certificate and stamps the receiving country asks for.",
+      "You get a written, itemised quote and a timeline before any work starts.",
+      "Each employee's details are checked against the passport.",
+      "Nepal Police certificate, MOFA attestation, then the destination's embassy step where needed.",
+      "One status list for the batch, scans first, then originals by courier.",
+    ],
+    pitfalls: [
+      "Confusing the Nepal police certificate with a UAE Good Conduct Certificate, which covers time spent in the UAE.",
+      "Sending a batch with names or passport numbers that do not match.",
+      "Promising a joining date before the embassy step is confirmed.",
+    ],
+    note: "This service covers Nepali documents. For employees of other nationalities, ask first: we confirm case by case. Processing times depend on Nepal Police, MOFA, embassies and couriers.",
+    bulkRate: true,
+    cta: {
+      label: "Ask for a corporate quote",
+      message:
+        "Hi Apostille Sewa, we are a Gulf company and need police clearance for employees. Company: ___ Number of employees: ___ Nationalities: ___ Destination country: ___",
+    },
+    related: [
+      { label: "Police certificate for UAE", to: "/destinations/uae/police-clearance-certificate" },
+      { label: "Police certificate for Saudi Arabia", to: "/destinations/saudi-arabia/police-clearance-certificate" },
+      { label: "Police certificate for Qatar", to: "/destinations/qatar/police-clearance-certificate" },
+      { label: "Police certificate for Kuwait", to: "/destinations/kuwait/police-clearance-certificate" },
+      { label: "Police certificate for Oman", to: "/destinations/oman/police-clearance-certificate" },
+      { label: "Police certificate for Bahrain", to: "/destinations/bahrain/police-clearance-certificate" },
+    ],
+  },
+  {
     slug: "pcc-authentication",
     title: "PCC Authentication",
     h1: "Police clearance (PCC) attestation in Nepal",
@@ -124,6 +170,7 @@ export const SERVICES: ServiceContent[] = [
       MOFA,
       EMB,
       UAE,
+      { label: "For Gulf employers", to: "/services/police-clearance-gulf-employers" },
     ],
   },
   {

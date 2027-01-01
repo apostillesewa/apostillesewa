@@ -1597,6 +1597,314 @@ export const COUNTRY_DOCUMENT_PAGES: CountryDocumentPage[] = [
       "germany-student-visa-document-legalization-nepal",
     ],
   },
+  {
+    country: "uae",
+    countryName: "UAE",
+    document: PCC,
+    h1: "Nepal police certificate for the UAE",
+    metaTitle: "Nepal Police Certificate for UAE",
+    description:
+      "Nepal police clearance for a UAE work visa: Nepal Police, MOFA, then UAE attestation. For applicants and employers. Free check on WhatsApp.",
+    answer:
+      "For a UAE work visa, get the certificate from Nepal Police, attest it at Nepal's MOFA, then complete the UAE attestation.",
+    checked: "1 January 2027",
+    rules: [
+      {
+        label: "Who needs it",
+        text: "UAE work visa applicants from Nepal. In October 2026 a Nepali newspaper reported that visit visas no longer need it. Confirm before you apply.",
+      },
+      {
+        label: "Which authority",
+        text: "The UAE application on mofa.gov.ae covers the UAE Embassy in Kathmandu and UAE MOFA.",
+      },
+      {
+        label: "Already in the UAE",
+        text: "You can apply to Nepal Police online. Someone in Nepal may be needed for the later steps, with your authorisation.",
+      },
+      {
+        label: "Not the same as UAE Good Conduct",
+        text: "A Nepal certificate covers your record in Nepal. A UAE Good Conduct Certificate comes from UAE police and covers your time there.",
+      },
+    ],
+    steps: [
+      APPLY,
+      MOFA,
+      {
+        step: "UAE attestation",
+        detail:
+          "Online application with UAE Pass, then the original is collected by the approved provider.",
+      },
+      {
+        step: "Receive the result",
+        detail: "Digital attestation by email and the original by courier.",
+      },
+    ],
+    mistakes: [
+      "Sending a Nepal certificate when the employer asked for the UAE Good Conduct Certificate.",
+      "Skipping Nepal MOFA attestation before the UAE step.",
+      "A passport number on the certificate that no longer matches.",
+    ],
+    sources: [
+      {
+        label: "UAE Ministry of Foreign Affairs: attestation",
+        url: "https://www.mofa.gov.ae/en/Missions/Kathmandu/Services/Services-for-Individuals/Attestation-Information",
+      },
+      {
+        label: "The Annapurna Express: UAE police clearance change",
+        url: "https://theannapurnaexpress.com/story/67956/",
+      },
+      { label: "Nepal Police", url: "https://opcr.nepalpolice.gov.np/" },
+    ],
+    guides: ["uae-work-visa-documents-from-nepal", "uae-document-attestation-guide-nepal"],
+  },
+  {
+    country: "saudi-arabia",
+    countryName: "Saudi Arabia",
+    document: PCC,
+    h1: "Nepal police certificate for Saudi Arabia",
+    metaTitle: "Nepal Police Certificate for Saudi",
+    description:
+      "Nepal police clearance for a Saudi work visa: Nepal Police, MOFA and the Saudi Embassy in Kathmandu where your checklist asks. Free check.",
+    answer:
+      "Get the certificate from Nepal Police and attest it at MOFA. Then take it to the Saudi Embassy in Kathmandu if your visa checklist asks for its stamp.",
+    checked: "1 January 2027",
+    rules: [
+      {
+        label: "Who needs it",
+        text: "It depends on the visa and job. Follow the list from your employer or agency.",
+      },
+      { label: "Which embassy", text: "Saudi Arabia has its own embassy in Kathmandu." },
+      {
+        label: "Skill verification",
+        text: "Some job categories also need a skill verification certificate. It is separate from the police certificate.",
+      },
+      {
+        label: "How recent",
+        text: "Employers often set an age limit. Confirm it before you order.",
+      },
+    ],
+    steps: [
+      APPLY,
+      MOFA,
+      {
+        step: "Saudi Embassy, Kathmandu",
+        detail: "Where your checklist asks for embassy attestation.",
+      },
+      { step: "Hand to employer or agency", detail: "With the rest of the visa file." },
+    ],
+    mistakes: [
+      "Ordering the certificate before the job category and checklist are confirmed.",
+      "Assuming the police certificate replaces a medical or skill certificate.",
+      "Name spelling that differs from the passport and visa papers.",
+    ],
+    sources: [
+      {
+        label: "Nepal MOFA: Nepal and Saudi Arabia",
+        url: "https://mofa.gov.np/content/1647/nepal--saudi-arabia-relations/",
+      },
+      { label: "Nepal Police", url: "https://opcr.nepalpolice.gov.np/" },
+    ],
+    guides: [],
+  },
+  {
+    country: "qatar",
+    countryName: "Qatar",
+    document: PCC,
+    h1: "Nepal police certificate for Qatar",
+    metaTitle: "Nepal Police Certificate for Qatar",
+    description:
+      "Nepal police clearance for Qatar: Nepal Police, MOFA and the Qatar Embassy in Kathmandu. How it differs from Qatar Visa Center steps.",
+    answer:
+      "Get the certificate from Nepal Police, attest it at MOFA, then have the Qatar Embassy in Kathmandu legalise it where your employer asks.",
+    checked: "1 January 2027",
+    rules: [
+      {
+        label: "Who needs it",
+        text: "Ask your employer. Requirements differ by job and visa type.",
+      },
+      {
+        label: "Which embassy",
+        text: "Qatar has an embassy in Kathmandu's valley, so the file does not need to go to India.",
+      },
+      {
+        label: "Qatar Visa Center",
+        text: "The Visa Center handles biometrics, medical and contract steps. It is not the place that attests documents.",
+      },
+      { label: "How recent", text: "Confirm the age limit with your employer before you order." },
+    ],
+    steps: [
+      APPLY,
+      MOFA,
+      { step: "Qatar Embassy", detail: "Legalisation of the MOFA-attested certificate." },
+      { step: "Send to employer", detail: "Scan first, then the original if asked." },
+    ],
+    mistakes: [
+      "Taking documents to the Qatar Visa Center for attestation.",
+      "Skipping MOFA before the embassy.",
+      "Letting the certificate grow old while the work permit is pending.",
+    ],
+    sources: [
+      {
+        label: "Nepal MOFA: Embassy of Qatar",
+        url: "https://mofa.gov.np/category/residential-diplomatic-missions/page/3/",
+      },
+      { label: "Nepal Police", url: "https://opcr.nepalpolice.gov.np/" },
+    ],
+    guides: ["qatar-document-attestation-guide-nepal"],
+  },
+  {
+    country: "kuwait",
+    countryName: "Kuwait",
+    document: PCC,
+    h1: "Nepal police certificate for Kuwait",
+    metaTitle: "Nepal Police Certificate for Kuwait",
+    description:
+      "Nepal police clearance for a Kuwait work or residence visa: Nepal Police, MOFA, then the Kuwait Embassy in Kathmandu. Free check.",
+    answer:
+      "Get the certificate from Nepal Police, attest it at MOFA, then have the Kuwait Embassy in Kathmandu legalise it.",
+    checked: "1 January 2027",
+    rules: [
+      {
+        label: "Who needs it",
+        text: "Commonly asked for work and residence visas. Your visa checklist decides.",
+      },
+      { label: "Which embassy", text: "Kuwait has its own embassy in Kathmandu." },
+      {
+        label: "With your job papers",
+        text: "Ask whether the employment contract or visa paper must be shown with the certificate.",
+      },
+      {
+        label: "Medical",
+        text: "The medical examination is a separate requirement with its own validity.",
+      },
+    ],
+    steps: [
+      APPLY,
+      MOFA,
+      {
+        step: "Kuwait Embassy, Kathmandu",
+        detail: "Legalisation of the MOFA-attested certificate.",
+      },
+      {
+        step: "Submit with the visa file",
+        detail: "Together with the medical report and job papers.",
+      },
+    ],
+    mistakes: [
+      "Going to the embassy without the supporting job papers it asks for.",
+      "Letting the medical report expire while the certificate is being attested.",
+      "Different spellings on the certificate and visa paper.",
+    ],
+    sources: [
+      {
+        label: "ILO guide for Nepali workers going to Kuwait",
+        url: "https://www.ilo.org/media/441531/download",
+      },
+      { label: "Nepal Police", url: "https://opcr.nepalpolice.gov.np/" },
+    ],
+    guides: ["kuwait-document-attestation-guide-nepal"],
+  },
+  {
+    country: "oman",
+    countryName: "Oman",
+    document: PCC,
+    h1: "Nepal police certificate for Oman",
+    metaTitle: "Nepal Police Certificate for Oman",
+    description:
+      "Nepal police clearance for Oman: Nepal Police and MOFA, then the Embassy of Oman in New Delhi where your checklist asks. Free check.",
+    answer:
+      "Get the certificate from Nepal Police and attest it at MOFA. Oman has no resident embassy in Nepal, so any embassy step goes through New Delhi.",
+    checked: "1 January 2027",
+    rules: [
+      {
+        label: "Who needs it",
+        text: "Not every Oman visa asks for it. Check with your employer first.",
+      },
+      { label: "Which embassy", text: "The Embassy of Oman in New Delhi is accredited to Nepal." },
+      {
+        label: "Apostille",
+        text: "Oman accepts apostilles from member countries, but Nepal cannot issue one.",
+      },
+      {
+        label: "Before sending originals",
+        text: "We confirm what the employer wants and whether the mission will accept the Nepali document.",
+      },
+    ],
+    steps: [
+      APPLY,
+      MOFA,
+      {
+        step: "Confirm the Oman step",
+        detail: "Check the employer's written list and the mission's current rule.",
+      },
+      {
+        step: "New Delhi, if required",
+        detail: "Courier or representative submission, then return to you.",
+      },
+    ],
+    mistakes: [
+      "Sending originals to New Delhi before anyone confirms the stamp is needed.",
+      "Assuming an apostille can be obtained in Nepal.",
+      "Not allowing time for travel to and from New Delhi.",
+    ],
+    sources: [
+      {
+        label: "Nepal MOFA: Nepal and Oman",
+        url: "https://mofa.gov.np/content/1646/nepal-oman-relations/",
+      },
+      { label: "Nepal Police", url: "https://opcr.nepalpolice.gov.np/" },
+    ],
+    guides: [],
+  },
+  {
+    country: "bahrain",
+    countryName: "Bahrain",
+    document: PCC,
+    h1: "Nepal police certificate for Bahrain",
+    metaTitle: "Nepal Police Certificate for Bahrain",
+    description:
+      "Nepal police clearance for Bahrain: Nepal Police and MOFA, then the Embassy of Bahrain in New Delhi where your checklist asks. Free check.",
+    answer:
+      "Get the certificate from Nepal Police and attest it at MOFA. Bahrain's embassy for Nepal is in New Delhi, so any embassy step is filed there.",
+    checked: "1 January 2027",
+    rules: [
+      {
+        label: "Who needs it",
+        text: "Follow your employer's or sponsor's checklist. It differs by permit type.",
+      },
+      {
+        label: "Which embassy",
+        text: "The Embassy of Bahrain in New Delhi is accredited to Nepal.",
+      },
+      { label: "Apostille", text: "Bahrain is an apostille country, but Nepal cannot issue one." },
+      {
+        label: "Before sending originals",
+        text: "We confirm the current requirement and whether the mission will accept the Nepali document.",
+      },
+    ],
+    steps: [
+      APPLY,
+      MOFA,
+      {
+        step: "Confirm the Bahrain step",
+        detail: "Check the written requirement before paying for travel or courier.",
+      },
+      { step: "New Delhi, if required", detail: "Legalisation, then return of the original." },
+    ],
+    mistakes: [
+      "Following a UAE or Qatar checklist for Bahrain.",
+      "Looking for a Bahrain embassy in Kathmandu.",
+      "Ordering the certificate too early for a New Delhi round trip.",
+    ],
+    sources: [
+      {
+        label: "Nepal MOFA: Nepal and Bahrain",
+        url: "https://mofa.gov.np/content/1645/nepal-bahrain-relations/",
+      },
+      { label: "Nepal Police", url: "https://opcr.nepalpolice.gov.np/" },
+    ],
+    guides: [],
+  },
 ];
 
 /** The country page that covers a general document page, if there is one. */
