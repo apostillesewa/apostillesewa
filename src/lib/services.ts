@@ -26,6 +26,7 @@ const MOFA = { label: "MOFA attestation", to: "/services/mofa-attestation" };
 const EMB = { label: "Embassy legalization", to: "/services/embassy-legalization" };
 const PCC = { label: "PCC authentication", to: "/services/pcc-authentication" };
 const UAE = { label: "UAE document attestation", to: "/destinations/uae" };
+const MARRY = { label: "Need to get married first?", to: "/services/court-marriage-nepal" };
 
 export const SERVICES: ServiceContent[] = [
   {
@@ -66,6 +67,7 @@ export const SERVICES: ServiceContent[] = [
       EMB,
       PCC,
       UAE,
+      MARRY,
     ],
   },
   {
@@ -93,7 +95,7 @@ export const SERVICES: ServiceContent[] = [
       "Assuming every country files in Kathmandu.",
       "Germany no longer legalizes Nepali documents.",
     ],
-    related: [MOFA, { label: "All destinations", to: "/destinations" }],
+    related: [ MARRY,MOFA, { label: "All destinations", to: "/destinations" }],
   },
   {
     slug: "pcc-authentication",

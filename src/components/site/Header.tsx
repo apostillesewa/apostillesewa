@@ -22,6 +22,12 @@ type DestinationItem = { label: string; slug: string };
 
 const SERVICES: ServiceItem[] = [
   {
+    label: "Court Marriage",
+    to: "/services/court-marriage-nepal",
+    description: "Foreigners marrying in Nepal",
+    icon: HeartHandshake,
+  },
+  {
     label: "MOFA Attestation",
     to: "/services/mofa-attestation",
     description: "Foreign Ministry attestation",

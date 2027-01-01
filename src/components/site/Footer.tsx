@@ -64,6 +64,7 @@ export function Footer() {
           <FooterCol
             title="Services"
             items={[
+              { label: "Court Marriage in Nepal", to: "/services/court-marriage-nepal" },
               { label: "MOFA Attestation", to: "/services/mofa-attestation" },
               { label: "Embassy Legalization", to: "/services/embassy-legalization" },
               { label: "PCC Authentication", to: "/services/pcc-authentication" },

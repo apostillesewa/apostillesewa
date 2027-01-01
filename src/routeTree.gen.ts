@@ -36,6 +36,7 @@ import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as VideosSlugRouteImport } from './routes/videos.$slug'
 import { Route as UsApostilleSlugRouteImport } from './routes/us-apostille.$slug'
 import { Route as UkApostilleSlugRouteImport } from './routes/uk-apostille.$slug'
+import { Route as ServicesCourtMarriageNepalRouteImport } from './routes/services.court-marriage-nepal'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as NrnDeskServiceRouteImport } from './routes/nrn-desk.$service'
 import { Route as FromCountryRouteImport } from './routes/from.$country'
@@ -186,6 +187,12 @@ const UkApostilleSlugRoute = UkApostilleSlugRouteImport.update({
   path: '/uk-apostille/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesCourtMarriageNepalRoute =
+  ServicesCourtMarriageNepalRouteImport.update({
+    id: '/services/court-marriage-nepal',
+    path: '/services/court-marriage-nepal',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesSlugRoute = ServicesSlugRouteImport.update({
   id: '/services/$slug',
   path: '/services/$slug',
@@ -282,6 +289,7 @@ export interface FileRoutesByFullPath {
   '/from/$country': typeof FromCountryRoute
   '/nrn-desk/$service': typeof NrnDeskServiceRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/services/court-marriage-nepal': typeof ServicesCourtMarriageNepalRoute
   '/uk-apostille/$slug': typeof UkApostilleSlugRoute
   '/us-apostille/$slug': typeof UsApostilleSlugRoute
   '/videos/$slug': typeof VideosSlugRoute
@@ -323,6 +331,7 @@ export interface FileRoutesByTo {
   '/from/$country': typeof FromCountryRoute
   '/nrn-desk/$service': typeof NrnDeskServiceRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/services/court-marriage-nepal': typeof ServicesCourtMarriageNepalRoute
   '/uk-apostille/$slug': typeof UkApostilleSlugRoute
   '/us-apostille/$slug': typeof UsApostilleSlugRoute
   '/videos/$slug': typeof VideosSlugRoute
@@ -366,6 +375,7 @@ export interface FileRoutesById {
   '/from/$country': typeof FromCountryRoute
   '/nrn-desk/$service': typeof NrnDeskServiceRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/services/court-marriage-nepal': typeof ServicesCourtMarriageNepalRoute
   '/uk-apostille/$slug': typeof UkApostilleSlugRoute
   '/us-apostille/$slug': typeof UsApostilleSlugRoute
   '/videos/$slug': typeof VideosSlugRoute
@@ -409,6 +419,7 @@ export interface FileRouteTypes {
     | '/from/$country'
     | '/nrn-desk/$service'
     | '/services/$slug'
+    | '/services/court-marriage-nepal'
     | '/uk-apostille/$slug'
     | '/us-apostille/$slug'
     | '/videos/$slug'
@@ -450,6 +461,7 @@ export interface FileRouteTypes {
     | '/from/$country'
     | '/nrn-desk/$service'
     | '/services/$slug'
+    | '/services/court-marriage-nepal'
     | '/uk-apostille/$slug'
     | '/us-apostille/$slug'
     | '/videos/$slug'
@@ -492,6 +504,7 @@ export interface FileRouteTypes {
     | '/from/$country'
     | '/nrn-desk/$service'
     | '/services/$slug'
+    | '/services/court-marriage-nepal'
     | '/uk-apostille/$slug'
     | '/us-apostille/$slug'
     | '/videos/$slug'
@@ -534,6 +547,7 @@ export interface RootRouteChildren {
   FromCountryRoute: typeof FromCountryRoute
   NrnDeskServiceRoute: typeof NrnDeskServiceRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
+  ServicesCourtMarriageNepalRoute: typeof ServicesCourtMarriageNepalRoute
   UkApostilleSlugRoute: typeof UkApostilleSlugRoute
   UsApostilleSlugRoute: typeof UsApostilleSlugRoute
   VideosSlugRoute: typeof VideosSlugRoute
@@ -740,6 +754,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UkApostilleSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/court-marriage-nepal': {
+      id: '/services/court-marriage-nepal'
+      path: '/services/court-marriage-nepal'
+      fullPath: '/services/court-marriage-nepal'
+      preLoaderRoute: typeof ServicesCourtMarriageNepalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/$slug': {
       id: '/services/$slug'
       path: '/services/$slug'
@@ -873,6 +894,7 @@ const rootRouteChildren: RootRouteChildren = {
   FromCountryRoute: FromCountryRoute,
   NrnDeskServiceRoute: NrnDeskServiceRoute,
   ServicesSlugRoute: ServicesSlugRoute,
+  ServicesCourtMarriageNepalRoute: ServicesCourtMarriageNepalRoute,
   UkApostilleSlugRoute: UkApostilleSlugRoute,
   UsApostilleSlugRoute: UsApostilleSlugRoute,
   VideosSlugRoute: VideosSlugRoute,

@@ -158,6 +158,17 @@ function DocumentPageView() {
               anything.
             </p>
             <div className="mt-4">{button}</div>
+            {d.slug === "marriage-and-divorce-certificate" && (
+              <p className="mt-8 text-sm text-foreground">
+                Need to get married first?{" "}
+                <Link
+                  to="/services/court-marriage-nepal"
+                  className="font-semibold text-primary underline"
+                >
+                  Court marriage registration in Nepal
+                </Link>
+              </p>
+            )}
             <PostLinks title="Related guides" posts={posts} />
             <h3 className="mt-8 text-sm font-semibold text-foreground">Other documents</h3>
             <ul className="mt-2 space-y-1 text-sm">

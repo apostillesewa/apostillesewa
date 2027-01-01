@@ -184,6 +184,25 @@ function CountryPage() {
               <VideoStrip videos={videos} />
               <PostLinks title={`${country.name} guides`} posts={related} />
 
+              <p className="mt-8 text-sm text-foreground">
+                Need to get married in Nepal first?{" "}
+                <Link
+                  to="/services/court-marriage-nepal"
+                  className="font-semibold text-primary underline"
+                >
+                  Start with court marriage registration
+                </Link>
+                . Already married?{" "}
+                <Link
+                  to="/documents/$document"
+                  params={{ document: "marriage-and-divorce-certificate" }}
+                  className="font-semibold text-primary underline"
+                >
+                  Legalise your marriage certificate
+                </Link>
+                .
+              </p>
+
               <div className="mt-10 flex flex-wrap gap-4 text-sm font-semibold text-primary">
                 <Link
                   to="/services/$slug"

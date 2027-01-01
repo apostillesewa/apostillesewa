@@ -12,6 +12,7 @@ import { MobileTabBar } from "@/components/site/MobileTabBar";
 import { HomeVisaSupport } from "@/components/site/VisaSupport";
 import { LatestArticles } from "@/components/site/LatestArticles";
 import { NepalisAbroad } from "@/components/site/NepalisAbroad";
+import { HomeCourtMarriage } from "@/components/site/HomeCourtMarriage";
 
 
 export const Route = createFileRoute("/")({
@@ -49,6 +50,7 @@ function Index() {
         <AuthorityStrip />
         <Process />
         <Destinations />
+        <HomeCourtMarriage />
         <HomeVisaSupport />
         <NepalisAbroad />
         <ScreeningCTA />
