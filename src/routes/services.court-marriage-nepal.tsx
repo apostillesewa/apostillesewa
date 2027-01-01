@@ -212,6 +212,14 @@ function CourtMarriagePage() {
                 "Using it in Australia",
                 "/blog/nepal-marriage-certificate-australia-partner-visa",
               ],
+              ["Using it in India", "/blog/nepal-marriage-certificate-india"],
+              ["Using it in the UAE", "/blog/nepal-marriage-certificate-uae-spouse-visa"],
+              ["Using it in Saudi Arabia", "/blog/nepal-marriage-certificate-saudi-family-visa"],
+              ["Using it in Qatar", "/blog/nepal-marriage-certificate-qatar-family-visa"],
+              ["Using it in Germany", "/blog/nepal-marriage-certificate-germany-spouse-visa"],
+              ["Using it in Italy", "/blog/nepal-marriage-certificate-italy-family-visa"],
+              ["Using it in Portugal", "/blog/nepal-marriage-certificate-portugal-family-visa"],
+              ["Using it in Poland", "/blog/nepal-marriage-certificate-poland-family-visa"],
             ].map(([label, to]) => (
               <li key={to}>
                 <Link
