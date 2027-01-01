@@ -74,6 +74,16 @@ export default {
     const url = new URL(request.url);
     // Old http:// links go straight to https on the live domain.
     const origin = url.hostname.endsWith("apostillesewa.com") ? `https://${url.host}` : url.origin;
+    // One permanent hop for www, http and trailing-slash addresses.
+    if (request.method === "GET" || request.method === "HEAD") {
+      const live = url.hostname === "apostillesewa.com" || url.hostname === "www.apostillesewa.com";
+      const path = url.pathname.replace(/\/+$/, "") || "/";
+      const wrongHost = live && (url.protocol === "http:" || url.hostname.startsWith("www."));
+      if (wrongHost || (path !== url.pathname && !path.startsWith("//"))) {
+        const base = live ? "https://apostillesewa.com" : url.origin;
+        return Response.redirect(`${base}${path}${url.search}`, 301);
+      }
+    }
     const slug = url.pathname.match(/^\/blog\/([^/]+)\/?$/)?.[1];
     const blogTarget = slug ? BLOG_REDIRECTS[slug] : undefined;
     const to = blogTarget
