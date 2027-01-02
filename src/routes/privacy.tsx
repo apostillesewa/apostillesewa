@@ -8,7 +8,7 @@ import { EMAIL, SITE_URL, OG_IMAGE } from "@/lib/contact";
 const TITLE = "Privacy Policy — Apostille Sewa";
 const DESCRIPTION =
   "What personal information Apostille Sewa collects through its forms and WhatsApp, how it is stored and used, and how to ask us to correct or delete it.";
-const UPDATED = "December 2026";
+const UPDATED = "January 2027";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -39,9 +39,10 @@ const SECTIONS: { h: string; body: React.ReactNode }[] = [
     h: "What we collect",
     body: (
       <>
-        When you use a form on this site (contact, country reservation, document pre-screening, NRN Desk request or
-        newsletter) we collect what you type: your name, email address, phone / WhatsApp number, country, and the
-        message or service description you write. For the pre-screening form we record the name of the file you
+        When you use a form on this site (contact, country reservation, document pre-screening, NRN Desk request,
+        family eligibility check or newsletter) we collect what you type: your name, email address, phone / WhatsApp number, country, and the
+        message or service description you write. The eligibility check also saves your answers about passport
+        country, residence permit, family, income and home. For the pre-screening form we record the name of the file you
         selected. Messages you send us on WhatsApp are handled through WhatsApp under its own terms.
       </>
     ),

@@ -573,11 +573,20 @@ function InquiriesPanel({
                   <td className="px-4 py-3">
                     <div className="font-medium text-foreground">{i.name}</div>
                     {i.country && <div className="text-[11px] text-muted-foreground">{i.country}</div>}
-                    {i.message && <div className="mt-1 max-w-xs text-xs text-muted-foreground line-clamp-2">{i.message}</div>}
+                    {i.message && (
+                      <details className="mt-1 max-w-xs text-xs text-muted-foreground">
+                        <summary className="cursor-pointer">{i.message.split("\n")[0].slice(0, 90)}</summary>
+                        <div className="mt-1 whitespace-pre-line">{i.message}</div>
+                      </details>
+                    )}
+                    <div className="mt-1 space-y-0.5 text-xs md:hidden">
+                      {i.email && <a className="block break-all text-primary" href={`mailto:${i.email}`}>{i.email}</a>}
+                      {i.phone && <a className="block text-primary" href={`https://wa.me/${i.phone.replace(/\D/g, "")}`} target="_blank" rel="noreferrer">WhatsApp {i.phone}</a>}
+                    </div>
                   </td>
                   <td className="hidden px-4 py-3 text-xs text-muted-foreground md:table-cell">
                     {i.email && <div><a className="hover:text-foreground" href={`mailto:${i.email}`}>{i.email}</a></div>}
-                    {i.phone && <div><a className="hover:text-foreground" href={`tel:${i.phone}`}>{i.phone}</a></div>}
+                    {i.phone && <div><a className="hover:text-foreground" href={`tel:${i.phone}`}>{i.phone}</a> · <a className="text-primary" href={`https://wa.me/${i.phone.replace(/\D/g, "")}`} target="_blank" rel="noreferrer">WhatsApp</a></div>}
                   </td>
                   <td className="hidden px-4 py-3 text-xs text-muted-foreground md:table-cell">{i.source}</td>
                   <td className="px-4 py-3">

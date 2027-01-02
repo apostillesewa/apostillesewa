@@ -1,0 +1,23 @@
+import * as denmark from "./denmark";
+import * as lithuania from "./lithuania";
+import * as portugal from "./portugal";
+import * as romania from "./romania";
+import type { CountryCheck } from "./common";
+
+const check = (m: typeof denmark | typeof lithuania | typeof portugal | typeof romania): CountryCheck => ({
+  checked: m.CHECKED,
+  visibleQuestions: m.visibleQuestions,
+  helpFor: m.helpFor,
+  assess: m.assess,
+});
+
+/** Countries with a live eligibility check. Add the next one here. */
+export const CHECKS = {
+  denmark: { name: "Denmark", flag: "DK", ...check(denmark) },
+  lithuania: { name: "Lithuania", flag: "LT", ...check(lithuania) },
+  portugal: { name: "Portugal", flag: "PT", ...check(portugal) },
+  romania: { name: "Romania", flag: "RO", ...check(romania) },
+} as const;
+
+export type CheckSlug = keyof typeof CHECKS;
+export const CHECK_SLUGS = Object.keys(CHECKS) as CheckSlug[];

@@ -40,6 +40,7 @@ import { Route as ServicesCourtMarriageNepalRouteImport } from './routes/service
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as NrnDeskServiceRouteImport } from './routes/nrn-desk.$service'
 import { Route as FromCountryRouteImport } from './routes/from.$country'
+import { Route as FamilyReunificationScoreRouteImport } from './routes/family-reunification.score'
 import { Route as FamilyReunificationCheckRouteImport } from './routes/family-reunification.check'
 import { Route as FamilyReunificationCountryRouteImport } from './routes/family-reunification.$country'
 import { Route as DocumentsDocumentRouteImport } from './routes/documents.$document'
@@ -208,6 +209,12 @@ const FromCountryRoute = FromCountryRouteImport.update({
   path: '/from/$country',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FamilyReunificationScoreRoute =
+  FamilyReunificationScoreRouteImport.update({
+    id: '/family-reunification/score',
+    path: '/family-reunification/score',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const FamilyReunificationCheckRoute =
   FamilyReunificationCheckRouteImport.update({
     id: '/family-reunification/check',
@@ -286,6 +293,7 @@ export interface FileRoutesByFullPath {
   '/documents/$document': typeof DocumentsDocumentRoute
   '/family-reunification/$country': typeof FamilyReunificationCountryRoute
   '/family-reunification/check': typeof FamilyReunificationCheckRoute
+  '/family-reunification/score': typeof FamilyReunificationScoreRoute
   '/from/$country': typeof FromCountryRoute
   '/nrn-desk/$service': typeof NrnDeskServiceRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -328,6 +336,7 @@ export interface FileRoutesByTo {
   '/documents/$document': typeof DocumentsDocumentRoute
   '/family-reunification/$country': typeof FamilyReunificationCountryRoute
   '/family-reunification/check': typeof FamilyReunificationCheckRoute
+  '/family-reunification/score': typeof FamilyReunificationScoreRoute
   '/from/$country': typeof FromCountryRoute
   '/nrn-desk/$service': typeof NrnDeskServiceRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -372,6 +381,7 @@ export interface FileRoutesById {
   '/documents/$document': typeof DocumentsDocumentRoute
   '/family-reunification/$country': typeof FamilyReunificationCountryRoute
   '/family-reunification/check': typeof FamilyReunificationCheckRoute
+  '/family-reunification/score': typeof FamilyReunificationScoreRoute
   '/from/$country': typeof FromCountryRoute
   '/nrn-desk/$service': typeof NrnDeskServiceRoute
   '/services/$slug': typeof ServicesSlugRoute
@@ -416,6 +426,7 @@ export interface FileRouteTypes {
     | '/documents/$document'
     | '/family-reunification/$country'
     | '/family-reunification/check'
+    | '/family-reunification/score'
     | '/from/$country'
     | '/nrn-desk/$service'
     | '/services/$slug'
@@ -458,6 +469,7 @@ export interface FileRouteTypes {
     | '/documents/$document'
     | '/family-reunification/$country'
     | '/family-reunification/check'
+    | '/family-reunification/score'
     | '/from/$country'
     | '/nrn-desk/$service'
     | '/services/$slug'
@@ -501,6 +513,7 @@ export interface FileRouteTypes {
     | '/documents/$document'
     | '/family-reunification/$country'
     | '/family-reunification/check'
+    | '/family-reunification/score'
     | '/from/$country'
     | '/nrn-desk/$service'
     | '/services/$slug'
@@ -544,6 +557,7 @@ export interface RootRouteChildren {
   DocumentsDocumentRoute: typeof DocumentsDocumentRoute
   FamilyReunificationCountryRoute: typeof FamilyReunificationCountryRoute
   FamilyReunificationCheckRoute: typeof FamilyReunificationCheckRoute
+  FamilyReunificationScoreRoute: typeof FamilyReunificationScoreRoute
   FromCountryRoute: typeof FromCountryRoute
   NrnDeskServiceRoute: typeof NrnDeskServiceRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
@@ -782,6 +796,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FromCountryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/family-reunification/score': {
+      id: '/family-reunification/score'
+      path: '/family-reunification/score'
+      fullPath: '/family-reunification/score'
+      preLoaderRoute: typeof FamilyReunificationScoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/family-reunification/check': {
       id: '/family-reunification/check'
       path: '/family-reunification/check'
@@ -891,6 +912,7 @@ const rootRouteChildren: RootRouteChildren = {
   DocumentsDocumentRoute: DocumentsDocumentRoute,
   FamilyReunificationCountryRoute: FamilyReunificationCountryRoute,
   FamilyReunificationCheckRoute: FamilyReunificationCheckRoute,
+  FamilyReunificationScoreRoute: FamilyReunificationScoreRoute,
   FromCountryRoute: FromCountryRoute,
   NrnDeskServiceRoute: NrnDeskServiceRoute,
   ServicesSlugRoute: ServicesSlugRoute,

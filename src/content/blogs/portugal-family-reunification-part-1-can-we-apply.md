@@ -27,7 +27,7 @@ Words used in every part:
 
 | Family member | Condition |
 | --- | --- |
-| Husband, wife or partner | Legal marriage, or a proven partnership of more than two years |
+| Husband, wife or partner | Legal marriage, or a proven partnership of more than two years. Both must be 18 or older |
 | Child under 18 | Yours, your spouse's, or legally adopted |
 | Adult child | Unmarried, depends on you and is studying (usually in Portugal) |
 | Parent, yours or your spouse's | Depends on you |

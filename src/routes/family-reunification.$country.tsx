@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { CHECK_SLUGS, type CheckSlug } from "@/lib/score";
 import { ArrowLeft } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -109,6 +110,15 @@ function DestinationPage() {
                 : `We can check and prepare your documents and take in your ${d.name} family case now. We have not yet published ${d.name}'s visa or reunification rules, so check them with the official authority.`}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
+              {CHECK_SLUGS.includes(d.slug as CheckSlug) && (
+                <Link
+                  to="/family-reunification/score"
+                  search={{ country: d.slug as CheckSlug }}
+                  className="inline-flex min-h-11 items-center rounded-xl bg-primary px-5 text-sm font-bold text-primary-foreground"
+                >
+                  See your eligibility score
+                </Link>
+              )}
               {d.hasGuide && (
                 <Link
                   to="/family-reunification/check"
