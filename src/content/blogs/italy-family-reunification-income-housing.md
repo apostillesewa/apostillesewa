@@ -1,7 +1,7 @@
 ---
 title: "Italy Family: Income and housing"
 slug: "italy-family-reunification-income-housing"
-excerpt: "The 2026 income figures and the housing certificate."
+excerpt: "The 2027 income figures and the housing certificate."
 cover_image_url: null
 category: "Family Reunification"
 tags: ["italy family reunification", "italy spouse visa nepal", "nulla osta"]
@@ -11,17 +11,17 @@ date: "2026-12-29T21:59:30.000+00:00"
 
 *Part 2 of 10: Italy family reunion from Nepal.*
 
-> Rules, fees and checklists change. Check with the office concerned before you pay or apply. Last checked 29 December 2026.
+> Rules, fees and checklists change. Check with the office concerned before you pay or apply. Last checked 2 January 2027.
 
 ## Income
 
-The base is the social allowance: **7,101.12 euros a year** in 2026. Add half of it for each relative ([Prefecture](https://prefettura.interno.gov.it/it/prefetture/belluno/ricongiungimento-familiare)).
+The base is the social allowance: **7,328.36 euros a year** in 2027 (INPS circular 134 of 30 December 2026). Add half of it for each relative ([Prefecture](https://prefettura.interno.gov.it/it/prefetture/belluno/ricongiungimento-familiare)).
 
 | Bringing | Yearly income at least |
 | --- | --- |
-| 1 relative | 10,651.68 euros |
-| 2 relatives | 14,202.24 euros |
-| 3 relatives | 17,752.80 euros |
+| 1 relative | 10,992.54 euros |
+| 2 relatives | 14,656.72 euros |
+| 3 relatives | 18,320.90 euros |
 
 For two or more children under 14, at least double the allowance is required. Income of family members already living with the sponsor can count.
 

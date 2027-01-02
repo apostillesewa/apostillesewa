@@ -1,6 +1,6 @@
 // Italy guide content. Sources are linked on the page.
 
-export const CHECKED = "29 December 2026";
+export const CHECKED = "2 January 2027";
 
 const S = {
   con: {
@@ -20,7 +20,7 @@ const S = {
     url: "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/family-member-italy_en",
   },
   pre: {
-    label: "Italian Prefecture (Belluno): two-year rule and income 2026",
+    label: "Italian Prefecture (Belluno): two-year rule and income formula",
     url: "https://prefettura.interno.gov.it/it/prefetture/belluno/ricongiungimento-familiare",
   },
   fir: {
@@ -69,7 +69,7 @@ export const SPONSOR = [
   },
   {
     text: "Income",
-    detail: "At least 10,651.68 euros a year to bring one family member.",
+    detail: "At least 10,992.54 euros a year (2027) to bring one family member.",
   },
   {
     text: "Suitable housing",
@@ -148,8 +148,8 @@ export const CIVIL_STEPS = [
 export const CIVIL_SOURCE = [S.leg];
 
 export const INCOME: [string, string][] = [
-  ["Income to bring one relative", "10,651.68 euros a year (2026)"],
-  ["Income to bring two relatives", "14,202.24 euros a year"],
+  ["Income to bring one relative", "10,992.54 euros a year (2027)"],
+  ["Income to bring two relatives", "14,656.72 euros a year (2027)"],
   ["Visa fee", "116 euros (INR 12,410) by demand draft, not refunded"],
   ["Demand draft at the VFS bank counter", "About NPR 2,053 extra"],
   ["VFS service and courier", "NPR 855 and NPR 1,540, in cash"],

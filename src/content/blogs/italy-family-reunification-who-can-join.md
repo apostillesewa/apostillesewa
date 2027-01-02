@@ -11,7 +11,7 @@ date: "2026-12-29T22:59:30.000+00:00"
 
 *Part 1 of 10: Italy family reunion from Nepal.*
 
-> Rules, fees and checklists change. Check with the office concerned before you pay or apply. Last checked 29 December 2026.
+> Rules, fees and checklists change. Check with the office concerned before you pay or apply. Last checked 2 January 2027.
 
 - **Sponsor:** the family member living in Italy
 - **Applicant:** the family member in Nepal
@@ -30,7 +30,7 @@ Source: [Prefecture questions and answers](https://prefettura.interno.gov.it/sit
 
 ## The two-year rule
 
-Since late 2024 most sponsors need **2 years of continuous legal residence** before asking to bring a spouse, adult child or parent. It does not apply to minor children, and there are exceptions such as EU Blue Card holders and protection status ([Prefecture](https://prefettura.interno.gov.it/it/prefetture/belluno/ricongiungimento-familiare)).
+Since late 2024 most sponsors need **2 years of continuous legal residence** before asking to bring a spouse, adult child or parent. It does not apply to minor children, and there are exceptions for protection status and, since 28 November 2026 (Law 218/2026), holders of the EU Blue Card, research, intra-company transfer and some other qualified-work permits ([Prefecture](https://prefettura.interno.gov.it/it/prefetture/belluno/ricongiungimento-familiare)).
 
 Some older web pages, including the [EU portal](https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/family-member-italy_en), do not mention this rule yet.
 

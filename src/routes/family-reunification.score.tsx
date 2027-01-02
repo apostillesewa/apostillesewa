@@ -23,7 +23,7 @@ const CODES = [
   ["+977", "Nepal"], ["+370", "Lithuania"], ["+91", "India"], ["+880", "Bangladesh"], ["+94", "Sri Lanka"], ["+92", "Pakistan"],
   ["+63", "Philippines"], ["+234", "Nigeria"], ["+971", "UAE"], ["+974", "Qatar"], ["+966", "Saudi Arabia"], ["+965", "Kuwait"], ["+968", "Oman"], ["+973", "Bahrain"],
 ];
-const NEXT = ["italy"];
+const NEXT = ["austria", "belgium", "sweden"];
 
 export const Route = createFileRoute("/family-reunification/score")({
   validateSearch: (s: Record<string, unknown>): { country?: CheckSlug } =>
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/family-reunification/score")({
   head: () => ({
     ...pageMeta(
       pageTitle("Family Eligibility Check: Can They Join You?"),
-      "Free check for non-EU families: answer simple questions and see which conditions you meet to bring your family to Denmark, Germany, Lithuania, Poland, Portugal or Romania.",
+      "Free check for non-EU families: answer simple questions and see which conditions you meet to bring your family to Denmark, France, Germany, Italy and more.",
       PATH,
     ),
     scripts: [breadcrumbs([["Home", "/"], ["Family Reunification", HUB_PATH], ["Eligibility check", PATH]])],
