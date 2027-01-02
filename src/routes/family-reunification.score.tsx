@@ -8,6 +8,7 @@ import { MobileTabBar } from "@/components/site/MobileTabBar";
 import { WhatsAppButton } from "@/components/site/Shared";
 import { Flag } from "@/components/site/Flag";
 import { Scene } from "@/components/site/score/Scene";
+import { ShareCheck } from "@/components/site/score/ShareCheck";
 import { DESTINATIONS, HUB_PATH } from "@/data/reunificationDestinations";
 import { CHECKS, CHECK_SLUGS, type CheckSlug } from "@/lib/score";
 import type { Answers, Result } from "@/lib/score/common";
@@ -246,6 +247,7 @@ function ResultView({ country, result, onRestart }: { country: CheckSlug; result
       {result.verdict !== "eu" && (
         <WhatsAppButton message={`Hi Apostille Sewa, I did the ${CHECKS[country].name} family check: ${result.met} of ${result.total} conditions met. Please help me.`} page={PATH} service="family-reunification" label="Get help on WhatsApp" />
       )}
+      <ShareCheck country={country} />
       <p className="text-xs text-muted-foreground">
         A first check, not a decision or legal advice. Rules last checked {CHECKS[country].checked}.{" "}
         <Link to="/family-reunification/$country" params={{ country }} className="underline">Read the {CHECKS[country].name} guide</Link>
