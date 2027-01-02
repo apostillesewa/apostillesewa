@@ -11,6 +11,7 @@ import { getPublishedPostBundled } from "@/lib/blog-bundled";
 import { countryForPost, relatedToPost, serviceForPost } from "@/lib/related";
 import { breadcrumbs, jsonLd, pageMeta, pageTitle } from "@/lib/seo";
 import { PostLinks, WhatsAppButton } from "@/components/site/Shared";
+import { ScoreBox } from "@/components/site/score/ScoreBox";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: async ({ params }) => {
@@ -125,6 +126,8 @@ function PostPage() {
           style={{ color: "#111827" }}
           dangerouslySetInnerHTML={{ __html: html }}
         />
+
+        {post.category === "Family Reunification" && <ScoreBox slug={post.slug} />}
 
         <div className="mt-10">
           <WhatsAppButton message={message} page={`blog:${post.slug}`} service={service.slug} />

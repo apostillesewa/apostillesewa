@@ -8,13 +8,13 @@ import * as poland from "./poland";
 import * as portugal from "./portugal";
 import * as romania from "./romania";
 import * as spain from "./spain";
-import type { CountryCheck } from "./common";
+import { withPolice, type CountryCheck } from "./common";
 
 const check = (m: typeof denmark | typeof france | typeof germany | typeof italy | typeof netherlands | typeof poland | typeof lithuania | typeof portugal | typeof romania | typeof spain): CountryCheck => ({
   checked: m.CHECKED,
   visibleQuestions: m.visibleQuestions,
   helpFor: m.helpFor,
-  assess: m.assess,
+  assess: (a) => withPolice(m.assess(a), a),
 });
 
 /** Countries with a live eligibility check. Add the next one here. */

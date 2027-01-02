@@ -64,12 +64,36 @@ export type CountryCheck = {
   assess: (a: Answers) => Result;
 };
 
+// Anyone who has lived abroad for long usually needs a police clearance from there too.
+export const ABROAD_QUESTIONS: Question[] = [
+  {
+    id: "abroad",
+    title: "Has the family member joining you lived or worked in another country for more than 2 years?",
+    ne: "आउने सदस्य २ वर्षभन्दा बढी अर्को देशमा बस्नु वा काम गर्नुभएको छ?",
+    help: "For example, someone from Nepal who has worked in the Maldives.",
+    options: YES_NO_UNSURE.slice(0, 2),
+  },
+  { id: "abroadCountry", title: "Which country was that?", ne: "कुन देश?", input: "text" },
+];
+
+/** Adds the police clearance line to the document list. */
+export function withPolice(r: Result, a: Answers): Result {
+  if (a.abroad !== "yes" || !r.documents.length) return r;
+  const home = (a.nationality === "other" ? a.nationalityOther : a.nationality) || "your home country";
+  const line = `Police clearance from ${home} and from ${a.abroadCountry || "the other country"}, each legalised twice: by that country's foreign ministry, then the embassy (an apostille can replace this where it is accepted)`;
+  return { ...r, documents: [...r.documents, line] };
+}
+
 export function askable(questions: Question[], a: Answers) {
   // Stop early when there is no route to score.
   const list = questions.filter((q) => !q.when || q.when(a));
   if (a.nationality === "eu") return list.slice(0, 1);
   if (a.sponsor === "none") return list.filter((q) => ["nationality", "nationalityOther", "livesIn", "sponsor", "timing"].includes(q.id));
-  return list;
+  // Ask about time abroad for adults only, just before the last question.
+  const at = list.findIndex((q) => q.id === "timing");
+  if (at < 0 || !a.joining || a.joining === "child") return list;
+  const abroad = ABROAD_QUESTIONS.slice(0, a.abroad === "yes" ? 2 : 1);
+  return [...list.slice(0, at), ...abroad, ...list.slice(at)];
 }
 
 export const EU_RESULT: Result = {

@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { CHECK_SLUGS, type CheckSlug } from "@/lib/score";
+import { PoliceNote } from "@/components/site/score/ScoreBox";
 import { ArrowLeft } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
@@ -138,6 +139,14 @@ function DestinationPage() {
         </section>
 
         <NepaliSummary slug={d.slug} />
+
+        {d.hasGuide && (
+          <div className="mx-auto max-w-3xl px-4 pt-8 sm:px-6">
+            <div className="rounded-2xl border border-primary/30 bg-primary/5 p-5">
+              <PoliceNote />
+            </div>
+          </div>
+        )}
 
         {d.slug === "mexico" ? (
           <MexicoGuide />
