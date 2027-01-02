@@ -119,7 +119,7 @@ function DestinationPage() {
                   See your eligibility score
                 </Link>
               )}
-              {d.hasGuide && (
+              {d.hasGuide && !CHECK_SLUGS.includes(d.slug as CheckSlug) && (
                 <Link
                   to="/family-reunification/check"
                   search={{ country: d.slug }}

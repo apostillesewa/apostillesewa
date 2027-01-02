@@ -70,10 +70,10 @@ function HubPage() {
             </ol>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <Link
-                to="/family-reunification/check"
+                to="/family-reunification/score"
                 className="inline-flex min-h-11 items-center rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground"
               >
-                Can my family join me? Check in 3 questions
+                Can my family join me? See your score
               </Link>
               <WhatsAppButton
                 message={MESSAGE}

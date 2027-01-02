@@ -15,6 +15,7 @@ import {
   type Choice,
   type Verdict,
 } from "@/lib/eligibility";
+import { CHECK_SLUGS, type CheckSlug } from "@/lib/score";
 import { breadcrumbs, pageMeta, pageTitle } from "@/lib/seo";
 
 const PATH = `${HUB_PATH}/check`;
@@ -179,6 +180,15 @@ function CheckPage() {
         </section>
 
         <div className="mx-auto max-w-3xl space-y-8 px-4 py-10 sm:px-6">
+          {(!country || CHECK_SLUGS.includes(country as CheckSlug)) && (
+            <Link
+              to="/family-reunification/score"
+              search={country ? { country: country as CheckSlug } : {}}
+              className="block rounded-2xl border border-primary/40 bg-primary/5 p-4 text-sm font-semibold text-primary"
+            >
+              New: see your eligibility score, with a document list →
+            </Link>
+          )}
           <div>
             <label htmlFor="country" className="text-base font-bold text-foreground">
               1. Which country?{" "}

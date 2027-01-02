@@ -105,6 +105,11 @@ function ScorePage() {
                 </Link>
               ))}
             </div>
+            <p className="mt-3 text-sm">
+              <Link to="/family-reunification/check" className="font-semibold text-primary underline">
+                Another country? Answer 3 quick questions
+              </Link>
+            </p>
             <p className="mt-5 text-xs text-muted-foreground">Free. You give your WhatsApp number and email to see your final result.</p>
           </section>
         )}
